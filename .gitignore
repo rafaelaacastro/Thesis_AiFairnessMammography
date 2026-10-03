@@ -236,6 +236,9 @@ data/processed/*
 !data/processed/.gitkeep
 !data/processed/target_women_50plus.csv.gz
 !data/processed/target_women_50plusEvenYears.csv.gz
+!data/processed/target_women_50plusEvenYears_clean.csv.gz
+
+
 # macOS system files
 
 .DS_Store
