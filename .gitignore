@@ -237,6 +237,8 @@ data/processed/*
 !data/processed/target_women_50plus.csv.gz
 !data/processed/target_women_50plusEvenYears.csv.gz
 !data/processed/target_women_50plusEvenYears_clean.csv.gz
+!data/processed/feature_engineered_dataset.csv.gz
+!data/processed/model_ready_dataset.csv.gz
 
 
 # macOS system files

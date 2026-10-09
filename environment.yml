@@ -1,0 +1,24 @@
+name: meps-thesis
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.11.16
+  - numpy=2.4.6
+  - pandas=2.3.3
+  - scipy=1.17.1
+  - scikit-learn=1.9.1
+  - pyarrow=23.0.1
+  - imbalanced-learn=0.14.2
+  - matplotlib=3.11.2
+  - ipykernel=7.3.0
+  - pip
+  - pip:
+      - xgboost==3.2.0
+      - lightgbm==4.7.0
+      - catboost==1.2.10
+      - ipumspy==0.8.2
+      - plotly==7.1.0
+      - pyyaml==6.0.3
+      - shap==0.51.0
