@@ -3,7 +3,8 @@
 Loaders read the saved artifacts from Notebooks 10-14 and always align on
 MEPSID + YEAR, never on row order. Metric functions take y_true, y_prob and an
 optional sample_weight, and return tidy DataFrames. Bootstrap CIs use fixed
-seeds; pass groups (e.g. MEPSID) to resample whole women rather than rows.
+seeds; pass groups (e.g. MEPSID) to resample whole women rather than rows and
+to make the CIs independent of row order.
 """
 
 from pathlib import Path
@@ -137,8 +138,11 @@ def _as_weights(sample_weight, n):
 
 
 def _bootstrap_counts(n, groups, n_bootstrap, random_state):
-    """Yield per-row resample counts; with groups, whole groups are resampled."""
-    codes = np.arange(n) if groups is None else pd.factorize(np.asarray(groups))[0]
+    """Yield per-row resample counts; with groups, whole groups are resampled.
+
+    Groups are numbered in sorted order, so resamples do not depend on row order.
+    """
+    codes = np.arange(n) if groups is None else pd.factorize(np.asarray(groups), sort=True)[0]
     assert len(codes) == n, "groups must have one entry per row."
     n_groups = codes.max() + 1
     rng = np.random.default_rng(random_state)
