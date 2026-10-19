@@ -27,7 +27,7 @@ from src.modelling_utils import (
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 DATA_PATH = DATA_DIR / "model_ready_dataset.csv.gz"
-ARTIFACT_DIR = DATA_DIR / "t3_1"
+ARTIFACT_DIR = DATA_DIR / "model_development_results"
 
 KEYS = [ID_COL, YEAR_COL]
 WEIGHT_COL = "SAQWEIGHT"
