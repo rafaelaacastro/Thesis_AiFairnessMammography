@@ -77,6 +77,18 @@ def load_oof(algorithm):
     assert oof_path.exists(), f"Missing OOF predictions: {oof_path}"
 
     oof = pd.read_csv(oof_path)
+    prediction_column_aliases = {
+        "catboost": {"predicted_probability": "prediction"},
+        "xgboost": {"p_oof": "prediction"},
+    }
+    oof = oof.rename(columns=prediction_column_aliases.get(algorithm, {}))
+    columns_are_unique = oof.columns.is_unique
+    if (
+        columns_are_unique
+        and len(oof.columns) == len(OOF_COLUMNS)
+        and set(oof.columns) == set(OOF_COLUMNS)
+    ):
+        oof = oof[OOF_COLUMNS]
     assert oof.columns.tolist() == OOF_COLUMNS, f"Unexpected OOF columns for {algorithm}."
     oof[YEAR_COL] = oof[YEAR_COL].astype(int)
 
