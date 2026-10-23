@@ -457,20 +457,26 @@ NOTEBOOK16_VALUES = {
 }
 
 
-def check_matches_notebook16(fairness_df=None, n_bootstrap=ev.N_BOOTSTRAP, random_state=RANDOM_STATE):
-    """Whole-sample results vs Notebook 16 for logistic regression and random forest.
+def check_matches_notebook16(
+    fairness_df=None, algorithms=("logistic_regression", "random_forest"),
+    n_bootstrap=ev.N_BOOTSTRAP, random_state=RANDOM_STATE,
+):
+    """Whole-sample results vs Notebook 16 for the given algorithms.
 
-    Needs the saved OOF files in evaluation.ARTIFACT_DIR; run it in the project
-    environment. If fairness_df is given (development years only), its
+    Notebook 16 printed values exist for logistic regression and random forest
+    only. Needs the saved OOF files in evaluation.ARTIFACT_DIR; run it in the
+    project environment. If fairness_df is given (development years only), its
     <algorithm>_prediction columns must also equal the saved OOF predictions.
     """
+    unknown = sorted(set(algorithms) - {algorithm for algorithm, _ in NOTEBOOK16_VALUES})
+    assert not unknown, f"No Notebook 16 values for: {unknown}"
     results = []
 
     def record(check, passed, detail):
         results.append({"Check": check, "Passed": bool(passed), "Detail": detail})
         assert passed, f"{check}: {detail}"
 
-    for algorithm in ("logistic_regression", "random_forest"):
+    for algorithm in algorithms:
         oof = ev.add_weights(ev.load_oof(algorithm))
 
         if fairness_df is not None:
