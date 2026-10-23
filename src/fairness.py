@@ -2,7 +2,8 @@
 
 Functions take a DataFrame with MEPSID, YEAR, OVERDUE, one prediction column per
 model, the group columns and (for weighted analyses) SAQWEIGHT, whatever its
-source. Only development years are accepted; any test-year row is an error.
+source. By default only development years are accepted and any test-year row
+is an error; allow_test=True accepts data from the test year only, never a mix.
 
 Every metric uses one top-k% cut-off per model, set on all rows (weighted when a
 weight column is given) and applied to every group. Inside the bootstrap the
@@ -47,15 +48,21 @@ METRICS = (
 
 # Helpers
 
-def _prepare(df, prediction_cols, group_col, reference, weight_col):
+def _prepare(df, prediction_cols, group_col, reference, weight_col, allow_test=False):
     """Validate the input and return arrays; the reference group is code 0."""
     required = [ID_COL, YEAR_COL, OUTCOME_COL, group_col, *prediction_cols]
     required += [weight_col] if weight_col else []
     missing = [column for column in required if column not in df.columns]
     assert not missing, f"Missing columns: {missing}"
-    assert df[YEAR_COL].isin(DEVELOPMENT_YEARS).all(), (
-        f"Only development years {DEVELOPMENT_YEARS} are allowed; filter out the test year."
-    )
+    if allow_test and df[YEAR_COL].eq(ev.TEST_YEAR).any():
+        assert df[YEAR_COL].eq(ev.TEST_YEAR).all(), (
+            f"Test-year data must contain {ev.TEST_YEAR} rows only, not a mix with development years."
+        )
+    else:
+        assert df[YEAR_COL].isin(DEVELOPMENT_YEARS).all(), (
+            f"Only development years {DEVELOPMENT_YEARS} are allowed; filter out the test year "
+            "(or pass allow_test=True for test-year data only)."
+        )
     assert not df.duplicated([ID_COL, YEAR_COL]).any(), "Duplicate woman-year observations."
     assert df[OUTCOME_COL].isin([0, 1]).all(), "The outcome must be non-missing and binary."
     assert df[group_col].notna().all(), f"Missing {group_col} values."
@@ -130,7 +137,7 @@ def _sample_status(y_true, codes, n_groups):
 
 def group_metrics(
     df, prediction_col, group_col, reference=None, weight_col=None,
-    top_fraction=TOP_FRACTION, n_bootstrap=ev.N_BOOTSTRAP, random_state=RANDOM_STATE,
+    top_fraction=TOP_FRACTION, n_bootstrap=ev.N_BOOTSTRAP, random_state=RANDOM_STATE, allow_test=False,
 ):
     """Per-group metrics and differences from the reference group, with 95% CIs.
 
@@ -142,7 +149,7 @@ def group_metrics(
     """
     reference = REFERENCE_GROUPS[group_col] if reference is None else reference
     y_true, (y_prob,), weights, codes, groups, ids = _prepare(
-        df, [prediction_col], group_col, reference, weight_col,
+        df, [prediction_col], group_col, reference, weight_col, allow_test,
     )
     n_groups, n_metrics = len(groups), len(METRICS)
 
@@ -187,7 +194,7 @@ def group_metrics(
 
 def compare_group_gaps(
     df, candidate_col, group_col, benchmark_col=BENCHMARK_COL, reference=None, weight_col=None,
-    top_fraction=TOP_FRACTION, n_bootstrap=ev.N_BOOTSTRAP, random_state=RANDOM_STATE,
+    top_fraction=TOP_FRACTION, n_bootstrap=ev.N_BOOTSTRAP, random_state=RANDOM_STATE, allow_test=False,
 ):
     """Difference of differences: candidate gap − benchmark gap, on the same resamples.
 
@@ -196,7 +203,7 @@ def compare_group_gaps(
     """
     reference = REFERENCE_GROUPS[group_col] if reference is None else reference
     y_true, (p_candidate, p_benchmark), weights, codes, groups, ids = _prepare(
-        df, [candidate_col, benchmark_col], group_col, reference, weight_col,
+        df, [candidate_col, benchmark_col], group_col, reference, weight_col, allow_test,
     )
     n_groups, n_metrics = len(groups), len(METRICS)
 
@@ -436,14 +443,21 @@ def run_self_checks(n_bootstrap=200, random_state=RANDOM_STATE):
         same = False
     record("Row order does not change results", same, "weighted, race/ethnicity")
 
-    # 9. The test year is rejected.
+    # 9. The test year is rejected unless allow_test=True, and never mixed with development years.
+    def raises(frame, **kwargs):
+        try:
+            group_metrics(frame, "benchmark_prediction", "RACE_ETHNICITY", n_bootstrap=10, **kwargs)
+            return False
+        except AssertionError:
+            return True
+
     test_row = df.iloc[:1].assign(**{YEAR_COL: ev.TEST_YEAR, ID_COL: -1})
-    try:
-        group_metrics(pd.concat([df, test_row]), "benchmark_prediction", "RACE_ETHNICITY", n_bootstrap=10)
-        rejected = False
-    except AssertionError:
-        rejected = True
-    record(f"{ev.TEST_YEAR} rows are rejected", rejected, "AssertionError raised")
+    test_only = df.drop_duplicates(ID_COL).assign(**{YEAR_COL: ev.TEST_YEAR})
+    record(f"{ev.TEST_YEAR} rows are rejected by default", raises(pd.concat([df, test_row])),
+           "AssertionError raised")
+    record(f"allow_test=True: {ev.TEST_YEAR}-only data accepted, mixed data rejected",
+           not raises(test_only, allow_test=True) and raises(pd.concat([df, test_row]), allow_test=True),
+           f"{len(test_only):,} test-year rows accepted; development + test-year mix rejected")
 
     return pd.DataFrame(results)
 
