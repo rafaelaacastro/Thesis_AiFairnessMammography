@@ -162,7 +162,7 @@ def _bootstrap_counts(n, groups, n_bootstrap, random_state):
         yield np.bincount(rng.integers(0, n_groups, n_groups), minlength=n_groups)[codes]
 
 
-def _bootstrap(score_fn, y_true, weights, groups, n_bootstrap, random_state):
+def bootstrap(score_fn, y_true, weights, groups, n_bootstrap, random_state):
     """Return an (n_bootstrap, n_scores) array; single-class resamples are redrawn."""
     draws = []
     counts = _bootstrap_counts(len(y_true), groups, 10 * n_bootstrap, random_state)
@@ -171,6 +171,9 @@ def _bootstrap(score_fn, y_true, weights, groups, n_bootstrap, random_state):
         if resample_weights[y_true == 1].sum() > 0 and resample_weights[y_true == 0].sum() > 0:
             draws.append(score_fn(resample_weights))
     return np.asarray(draws)
+
+
+_bootstrap = bootstrap  # Original name, kept for existing callers.
 
 
 def _ci(draws):
@@ -283,11 +286,14 @@ def _confusion(y_true, flagged, weights):
     return tp, fp, fn, tn
 
 
-def _weighted_top_cutoff(y_prob, weights, fraction):
+def weighted_top_cutoff(y_prob, weights, fraction):
     """Smallest prediction among the top `fraction` of (weighted) predicted risk."""
     order = np.argsort(-y_prob, kind="stable")
     share = np.cumsum(weights[order]) / weights.sum()
     return y_prob[order][np.searchsorted(share, fraction)]
+
+
+_weighted_top_cutoff = weighted_top_cutoff  # Original name, kept for existing callers.
 
 
 def operating_points(y_true, y_prob, threshold, sample_weight=None, top_fractions=TOP_FRACTIONS):
