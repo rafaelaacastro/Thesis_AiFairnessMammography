@@ -240,7 +240,7 @@ data/processed/*
 !data/processed/feature_engineered_dataset.csv.gz
 !data/processed/model_ready_dataset.csv.gz
 !data/processed/fairness_analysis_dataset.csv.gz
-
+!data/processed/fairness_analysis_dataset_v2_with_folds.csv.gz
 
 # macOS system files
 
