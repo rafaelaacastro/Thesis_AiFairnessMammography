@@ -1,0 +1,16 @@
+check,passed
+registry.json hash unchanged (ccce1aca…),True
+registry_addendum_1.json hash unchanged,True
+registry_addendum_2.json hash = hash in the header,True
+results_long_H00…H04 and _ALL byte-identical to the start,True
+"row counts H00 256, H01 944, H02 758, H03 626, H04 142, ALL 2584 unchanged",True
+confirmatory rows of H01–H03 unchanged,True
+"acceptance test, cohort 9,322/7,967 and fingerprint hold",True
+"roles: A2-1, A2-4 DESCRIPTIVE; A2-2, A2-3, A2-5 EXPLORATORY-NEW",True
+"levels: A2-5 = 2, all others = 1 (one integer per row)",True
+"no p-values (p_boot, p_holm empty), no family",True
+"all rows carry the stage prefix, registry hash and fingerprint",True
+intervals present (A2-2 simulation r* rows and the control row carry none),True
+A2-4 rows are copies of existing rows; none recomputed,True
+"A2-5: 10 fits (in this run or recorded for the cache), asserts confirmed",True
+runtime within the 20 min budget,True

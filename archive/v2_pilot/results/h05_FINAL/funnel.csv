@@ -1,0 +1,7 @@
+step,2018,2020,2022,total
+"women 50-74, 2018/2020/2022 (raw IPUMS extract)",4834,4846,4232,13912
+BRSTCNRM != 2,4628,4685,4083,13396
+"CNBRES != 2 (= population of A2-1, 13,132 rows)",4566,4579,3987,13132
+"group variables present (unknown: race 0, income 0, age 0)",4566,4579,3987,13132
+"valid MMGR2YR in {1, 2}",3632,3107,2585,9324
+race-consistent = cohort,3631,3106,2585,9322

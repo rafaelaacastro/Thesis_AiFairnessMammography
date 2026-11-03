@@ -1,0 +1,20 @@
+check,passed
+registry.json hash unchanged (ccce1aca…),True
+"addendum 1 and 2 hashes unchanged, addendum 3 = hash in the header",True
+results_long_H00…H05 and _ALL byte-identical to the start,True
+"row counts H00 256, H01 944, H02 758, H03 626, H04 142, H05 1944, ALL 2584 unchanged",True
+confirmatory rows of H01–H03 unchanged,True
+"acceptance test, cohort 9,322/7,967 and fingerprint hold",True
+roles: A3-1 and A3-2 EXPLORATORY-NEW,True
+"levels: A3-1 = 2, A3-2 = 1 (one integer per row)",True
+"no p-values (p_boot, p_holm empty), no family",True
+"all rows carry the stage prefix, registry hash and fingerprint",True
+intervals present in every row (except the not-estimable class cells),True
+part 1 rows unchanged (estimates equal the part-1 file),True
+"part 2: (iii) 8 class cells, (iv) 4 cells + 3 gap rows",True
+A3-1: no new fit (scores from the d1_oof cache),True
+A3-1: base_refit overall FNR equals the H02 row,True
+"A3-1: only base_refit, noPOV, noBOTH; deltas on the same draw",True
+"A3-2: five-year bands partition the cohort, four adjacent contrasts present",True
+stage consistency: bootstrap file of this stage,True
+runtime within the 20 min budget,True

@@ -1,0 +1,9 @@
+age group,COVERTYPE code,label,cohort rows,share of age group,overdue,not overdue,both >= 30,"population rows (A2-1 pop., 2018/20/22)"
+50-64,1,Private,3930,0.6985424813366513,782,3148,True,5632
+50-64,2,Medicaid and other public,1279,0.2273373622467117,380,899,True,1930
+50-64,3,Other coverage,0,0.0,0,0,False,0
+50-64,4,Uninsured,417,0.07412015641663704,247,170,True,683
+65-74,1,Private,1765,0.47754329004329005,267,1498,True,2222
+65-74,2,Medicaid and other public,1914,0.5178571428571429,418,1496,True,2627
+65-74,3,Other coverage,0,0.0,0,0,False,0
+65-74,4,Uninsured,17,0.0045995670995671,9,8,False,38

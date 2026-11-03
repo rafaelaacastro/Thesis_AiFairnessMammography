@@ -1,0 +1,6 @@
+item,key result,expectation met?
+A2-1,outcome contrasts with interval ≠ 0: 50 of 168; largest code-8 race difference: Non-Hispanic Black (+0.008); predictor nonresponse: 14 of 96 intervals exclude 0,code 8 largest for NH Black: yes; further predictors differ beyond SPKENGWELL/USCTRVLTIM: yes
+A2-2,"r* (symmetric) 8.0 % [3.0, 13.5]; analytic max deviation 0.0007",yes
+A2-3,"interaction +0.231 [+0.147, +0.308]",interaction includes 0: no; advantage in both ages: yes; older low-income higher FNR: yes
+A2-4,"R1 PPV 0.392-0.494; selection vs AUROC reading: {'selection change larger': 4, 'not distinguishable': 2}",PPV band: yes; selection larger where separable: yes
+A2-5,"age-specific − base_refit +0.001 [-0.010, +0.011]; − Phase-4 +0.002 [-0.009, +0.012]",yes (no clear improvement)

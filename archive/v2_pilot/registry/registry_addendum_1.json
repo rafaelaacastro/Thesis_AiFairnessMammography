@@ -1,0 +1,102 @@
+{
+  "date": "2026-10-26",
+  "file": "registry_addendum_1.json",
+  "frozen_by": "Person B",
+  "items": [
+    {
+      "chosen": "after seeing the FINAL results (data-informed)",
+      "entries_in_F-GAP_or_F-DATA": false,
+      "expectation": "Intervention - control AUROC about -0.006 with an interval that includes 0; the ratio of the effects clearly below 1 (the intervention effect is a small fraction of the built-in effect). Reading if so: no detectable harm for the ranking inside the group; the AUROC sees no level shift (selection rate +0.022 and FPR +0.024 are reported next to it). +/-0.02 is only a draft margin, not registered.",
+      "family": null,
+      "hyp_id": "L1-AUROC",
+      "limit": "Positive control failed on the registered FNR criterion; the AUROC reaction is post hoc. One group, one dose, removal only. No equivalence claim.",
+      "method": "No fit. Hispanic AUROC per (arm, seed) from the L1 cache; intervention - control (seeds averaged inside each replicate, single seeds and range reported) and positive control - intervention (seeds 42-44); output: lower 95 % interval end and the ratio of the two effects (intervention effect / positive-control effect), same joint bootstrap draw.",
+      "p_values": "none (intervals only; no p_holm, never 'significant')",
+      "question": "Does the 25 % removal harm the ranking inside the Hispanic group, and how large is that effect relative to the built-in effect of the positive control?",
+      "role": "EXPLORATORY-NEW",
+      "title": "L1 follow-up: Hispanic AUROC as a detection measure"
+    },
+    {
+      "chosen": "after seeing the FINAL results (data-informed)",
+      "entries_in_F-GAP_or_F-DATA": false,
+      "expectation": "noRACE makes the gap more negative (advantage grows) and raises the Hispanic selection rate; noPOV leaves the Hispanic gap about unchanged; noBOTH lies in between (seen descriptively in H02, so data-informed). The registered verdict of F-GAP-1 (inconclusive after Holm) is not changed by this item.",
+      "family": null,
+      "hyp_id": "D1-VAR",
+      "limit": "Descriptive only; removing a variable changes the whole fitted model, not one pathway; non-causal.",
+      "method": "No fit. Variants from the D1 cache; evaluation under R1 (round), joint bootstrap draw; changes inside each replicate. Sign: the gap is negative (Hispanic has the lower FNR), a gap that grows in absolute value means that the advantage grows.",
+      "p_values": "none (intervals only; no p_holm, never 'significant')",
+      "question": "How does the Hispanic - NH White FNR gap, the Hispanic selection rate and the Hispanic AUROC change per variant (noBOTH first, then noRACE, noPOV) relative to base_refit?",
+      "role": "EXPLORATORY-NEW",
+      "title": "D1 follow-up: Hispanic FNR gap per variant"
+    },
+    {
+      "chosen": "after seeing the FINAL results (data-informed)",
+      "entries_in_F-GAP_or_F-DATA": false,
+      "expectation": "65-74 higher than 50-64 (worse ranking relative to the available room).",
+      "family": null,
+      "hyp_id": "N1",
+      "limit": "Depends on the quota (20 %), so it is not on the scale of the quota-free AUROC; the formula changes branch at q = p (the value is continuous there because 1 - PPV = FNR when q = p; the derivative is not); level-1 accounting, no causal statement.",
+      "method": "normalised rank loss = rank_loss / (1 - floor), floor = max(0, 1 - q/p). Control: equals 1 - PPV where floor > 0 and equals FNR where floor = 0 (1e-9); division by zero is handled. Joint bootstrap draw, unweighted and weighted. Comparison with C2 in plain words.",
+      "p_values": "none (intervals only; no p_holm, never 'significant')",
+      "question": "How large is the rank loss relative to the room above the floor, per group and as a gap (group - reference) for age, income and Hispanic?",
+      "role": "EXPLORATORY-NEW",
+      "title": "A1 follow-up: normalised rank loss"
+    },
+    {
+      "chosen": "after seeing the FINAL results (data-informed)",
+      "entries_in_F-GAP_or_F-DATA": false,
+      "expectation": "Cost larger than in F1 (in-sample -0.010 age, -0.006 income), probably still inside +/-0.03. The FNR gap will not be exactly 0.",
+      "family": null,
+      "hyp_id": "N2",
+      "limit": "Thresholds from nine folds are noisy; realised capacity differs slightly from 1864; the interval contains no training variance and no survey design; whether to equalise is a value judgement.",
+      "method": "No fit. For each test fold k: group thresholds for equal FNR from the other nine folds (r4_caps logic, capacity 20 % of that training data, replicate weights), applied to fold k; the selections of all folds are combined. Compared with R1 at the same realised total k_cf and at k = 1864. Age and income. Leakage test: the thresholds of fold k do not change when labels and scores of fold k are changed.",
+      "p_values": "none (intervals only; no p_holm, never 'significant')",
+      "question": "How much of the F1 cost (in-sample thresholds) remains when the group thresholds are learned out of fold?",
+      "role": "EXPLORATORY-NEW",
+      "title": "F1 follow-up: cross-validated R4"
+    },
+    {
+      "chosen": "after seeing the FINAL results (data-informed)",
+      "entries_in_F-GAP_or_F-DATA": false,
+      "expectation": "Rough estimate from the interval widths: NH Asian about 0.14, Other about 0.19; large groups (age, income) far smaller.",
+      "family": null,
+      "hyp_id": "G2",
+      "limit": "Normal approximation; depends on group sizes and prevalence; says what cannot be seen, not what is absent.",
+      "method": "SD of the bootstrap draws of each gap; MDE = 2.8 x SD (alpha 0.05 two-sided, power 0.8). Groups with < 30 overdue rows are flagged. The power of an observed effect is never computed.",
+      "p_values": "none (intervals only; no p_holm, never 'significant')",
+      "question": "Which FNR gaps (group - reference, R1) can these data detect at all?",
+      "role": "EXPLORATORY-NEW",
+      "title": "Smallest detectable FNR gap"
+    }
+  ],
+  "reason": "after seeing the FINAL results (data-informed; chosen after H00-H03 and H99 had been run)",
+  "registry_reference": {
+    "file": "registry.json",
+    "sha256": "ccce1acaadd119c981202f18aa83760602af36e1772af5c6851afa8154c9466c"
+  },
+  "retroactive_records": [
+    {
+      "change": "H01 D4: the 12 ECE group-contrast rows were removed (ECE bootstrap draws are biased upward; the point value can lie outside its interval); ECE rows keep a note 'order of magnitude only'.",
+      "estimates_changed": false,
+      "files": "results_long_H01.parquet 956 -> 944 rows"
+    },
+    {
+      "change": "H03: one EXPLORATORY-NEW row 'l1_seed_inclusive' (each replicate uses the contrast of one randomly chosen seed) added; AUROC as additional detection measure described as EXPLORATORY-NEW.",
+      "estimates_changed": false,
+      "files": "results_long_H03.parquet 625 -> 626 rows"
+    },
+    {
+      "change": "H02 section 5.3: check whether a refit including the excluded woman's two rows reproduces the canonical Phase-4 OOF (10 extra fits; max |difference| 9.7e-17); written to results/h02_phase4_check.json.",
+      "estimates_changed": false,
+      "files": "no results_long change (758 rows)"
+    }
+  ],
+  "rules": [
+    "every item is EXPLORATORY-NEW",
+    "no entries in F-GAP or F-DATA",
+    "no p_holm, no p_boot, never the word 'significant', intervals only",
+    "registry.json and H00-H03 with their results_long files are not changed (row counts at the start: H00 256, H01 944, H02 758, H03 626)",
+    "no new fits; only the caches d1_oof, l1_oof and the cohort cache are read"
+  ],
+  "stage": "FINAL (B = 2000)"
+}

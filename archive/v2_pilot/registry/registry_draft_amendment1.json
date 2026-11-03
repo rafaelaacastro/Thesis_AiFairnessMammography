@@ -1,0 +1,355 @@
+{
+  "amendments": [
+    {
+      "amendment": 1,
+      "changed_items": [
+        "removed: F-T11, T11.1",
+        "added: L1 (F-DATA-1), L1-PC, L1-PLC",
+        "changed: A1 wording, R3 definition, C2 level note, D4 mask note, operating-point note, stage rule, margins"
+      ],
+      "date": "2026-10-26",
+      "decisions_entered_by_B": {
+        "F1_sensitivity_margin": 0.03,
+        "L1_FNR_margin": 0.03,
+        "L1_dose_remaining_share": 0.25,
+        "L1_seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "positive_control_criterion": "delta FNR Hispanic (positive control - intervention) > 0 AND the 95% CI excludes 0; Hispanic AUROC reported in addition"
+      },
+      "old_hash": "f03f36132feb8a00fbbdcd2de4c5e8a7b6cdb3d78dd32db8c02749ca3677795f",
+      "reason": "hypothesis_plan_v0.md v0.3: lever 1 is tested by us (L1, family F-DATA); notebook_plan_v2.md v2.1 (stages, SHARED 1.1)",
+      "statement": "no hypothesis results (A1, F1, D4, C2, D1, L1) had been computed before this amendment"
+    }
+  ],
+  "bootstrap": {
+    "interval": "percentile 2.5/97.5",
+    "limits": "no training variance (L1 reports the seed range separately), no survey design (PSU/strata)",
+    "p_boot": "min(1, 2*min(#(d<=0)+1, #(d>=0)+1)/(B+1))",
+    "seed": 20261026,
+    "unit": "woman (MEPSID)"
+  },
+  "canonical_oof": {
+    "acceptance_result": [
+      {
+        "all_pass": false,
+        "candidate": "phase4_lightgbm",
+        "k": 1865,
+        "k_rule": "ceil",
+        "max_abs_dev_rates": 0.0074
+      },
+      {
+        "all_pass": true,
+        "candidate": "phase4_lightgbm",
+        "k": 1864,
+        "k_rule": "round",
+        "max_abs_dev_rates": 0.0049
+      },
+      {
+        "all_pass": false,
+        "candidate": "four_model_lightgbm",
+        "k": 1865,
+        "k_rule": "ceil",
+        "max_abs_dev_rates": 0.0074
+      },
+      {
+        "all_pass": true,
+        "candidate": "four_model_lightgbm",
+        "k": 1864,
+        "k_rule": "round",
+        "max_abs_dev_rates": 0.0049
+      },
+      {
+        "all_pass": true,
+        "candidate": "t11_baseline_seed42",
+        "k": 1865,
+        "k_rule": "ceil",
+        "max_abs_dev_rates": 0.0008
+      },
+      {
+        "all_pass": true,
+        "candidate": "t11_baseline_seed42",
+        "k": 1864,
+        "k_rule": "round",
+        "max_abs_dev_rates": 0.0
+      }
+    ],
+    "candidate": "phase4_lightgbm",
+    "decided_by": "acceptance test, plan order phase4(ceil, round) -> four_model(ceil, round); first pass wins",
+    "file": "lightgbm_oof_predictions.csv.gz",
+    "provenance_note": "The acceptance reference values come from a different fit (T11.1 baseline refit, frac 1.0, seed 42), which reproduces them exactly. The Phase-4 file fails with ceil (Hispanic FNR 0.4790) and passes with round only narrowly (max deviation 0.0049, tolerance 0.005).",
+    "sha256": "4e3b75ba1d8c18cb14f694323015c12ef47a022b22e4e265e43d1a5b61ea9514"
+  },
+  "cohort": {
+    "development_years": [
+      2018,
+      2020,
+      2022
+    ],
+    "excluded_women": [
+      "2320938102"
+    ],
+    "rows": 9322,
+    "test_year_2024": "untouched (ID overlap check only)",
+    "women": 7967
+  },
+  "families": {
+    "F-DATA": {
+      "alpha": 0.05,
+      "correction": "none needed (single test); p_holm = p_boot",
+      "role": "CONFIRMATORY",
+      "tests": [
+        {
+          "contrast": "intervention - control",
+          "hyp_id": "L1",
+          "metric": "FNR Hispanic at R1 (unweighted)",
+          "notebook": "H03",
+          "test_id": "F-DATA-1"
+        }
+      ]
+    },
+    "F-GAP": {
+      "alpha": 0.05,
+      "correction": "Holm over exactly these 4 tests (applied in H99)",
+      "role": "CONFIRMATORY",
+      "tests": [
+        {
+          "contrast": "noBOTH - base_refit",
+          "hyp_id": "D1",
+          "metric": "FNR gap Hispanic - NH White (unweighted)",
+          "notebook": "H02",
+          "test_id": "F-GAP-1"
+        },
+        {
+          "contrast": "noBOTH - base_refit",
+          "hyp_id": "D1",
+          "metric": "FNR gap <200% FPL - >=200% FPL (unweighted)",
+          "notebook": "H02",
+          "test_id": "F-GAP-2"
+        },
+        {
+          "contrast": "R4 (equal FNR) - R1",
+          "hyp_id": "F1",
+          "metric": "overall sensitivity (unweighted), dimension age",
+          "notebook": "H01",
+          "test_id": "F-GAP-3"
+        },
+        {
+          "contrast": "R4 (equal FNR) - R1",
+          "hyp_id": "F1",
+          "metric": "overall sensitivity (unweighted), dimension income",
+          "notebook": "H01",
+          "test_id": "F-GAP-4"
+        }
+      ]
+    },
+    "error_control_note": "error control applies per family, not across families (5 confirmatory tests in total); stated as a limitation"
+  },
+  "frozen_at": "2026-10-26",
+  "frozen_by": "Person B",
+  "governing_documents": [
+    "hypothesis_plan_v0.md (v0.3)",
+    "notebook_plan_v2.md (v2.1)"
+  ],
+  "groups": {
+    "age": {
+      "column": "AGE_GROUP",
+      "groups": [
+        "50-64",
+        "65-74"
+      ],
+      "reference": "50-64"
+    },
+    "income": {
+      "column": "INCOME_GROUP",
+      "groups": [
+        "<200% FPL",
+        "≥200% FPL"
+      ],
+      "reference": "≥200% FPL"
+    },
+    "race": {
+      "column": "RACE_GROUP",
+      "groups": [
+        "Hispanic",
+        "Non-Hispanic White",
+        "Non-Hispanic Black",
+        "Non-Hispanic Asian",
+        "Non-Hispanic Other/Multiple"
+      ],
+      "reference": "Non-Hispanic White"
+    }
+  },
+  "items": [
+    {
+      "contrast": "gap = delta floor + delta rank_loss; rules R1, R2, R3 (one dimension at a time)",
+      "decision_rule": "descriptive, intervals only. q is itself a model output, so the floor share is NOT model-independent; level-1 accounting without a causal statement. R3 = selection RATE proportional to prevalence: k_g = k * P_g / sum_h P_h with replicate-weighted P_g (overdue count), largest-remainder rounding so that sum k_g = k. The earlier 'Hispanic gap flips under group-specific top-20%' diagnostic (issue T1) is recomputed here and not reused. First check the hand calculation 65-74 (floor about 0.42).",
+      "expected_direction": "the selection-rate share explains most of the signed gaps; the ranking share is small or opposite",
+      "family": null,
+      "hyp_id": "A1",
+      "level": "1",
+      "margin": null,
+      "metric": "floor = max(0, 1 - q/p) (selection-rate share); rank_loss = FNR - floor (ranking share)",
+      "notebook": "H01",
+      "role": "DESCRIPTIVE",
+      "status": "frozen",
+      "title": "Lever 3 (decision): decomposition of FNR gaps into selection-rate share and ranking share"
+    },
+    {
+      "contrast": "R4 (group thresholds, equal FNR, total capacity 20%) - R1; age and income confirmatory (F-GAP-3/4), race EXPLORATORY",
+      "decision_rule": "CI within +/-0.03 -> negligible; Holm-adjusted p < 0.05 (H99, FINAL only) and CI outside the margin -> cost; otherwise inconclusive",
+      "expected_direction": "delta sensitivity <= 0 (a cost), size unknown",
+      "family": "F-GAP",
+      "hyp_id": "F1",
+      "level": "2",
+      "margin": 0.03,
+      "metric": "overall sensitivity; PPV, FPR, selection per group",
+      "notebook": "H01",
+      "role": "CONFIRMATORY",
+      "status": "frozen",
+      "title": "Lever 3 (decision): price of equal miss rates"
+    },
+    {
+      "contrast": "group vs reference",
+      "decision_rule": "intervals only, no significance. The call region is defined per replicate (mask = group AND selected in replicate b, 2-D mask B x N). Calibration-in-the-large is NaN for one-class masks; n_boot = number of valid replicates, flagged if < 90% of B.",
+      "expected_direction": "similar across groups; small groups (NH Asian, Other) too noisy",
+      "family": null,
+      "hyp_id": "D4",
+      "level": "1",
+      "margin": null,
+      "metric": "mean score vs observed rate (difference, O/E), calibration-in-the-large, calibration slope, ECE per group in the R1-selected region",
+      "notebook": "H01",
+      "role": "EXPLORATORY",
+      "status": "frozen",
+      "title": "Calibration in the call region"
+    },
+    {
+      "contrast": "pairwise decomposition of pooled AUROC",
+      "decision_rule": "intervals only; data-informed (seen in Phase 9). The registry keeps the range 1-3; every results_long row of C2 carries level = 1.",
+      "expected_direction": "within-group ranking weaker in 65-74; cross pairs lift the pooled AUROC",
+      "family": null,
+      "hyp_id": "C2",
+      "level": "1-3",
+      "margin": null,
+      "metric": "AUROC by pair type and pair share; within-group delta AUROC (65-74 - 50-64); contribution of cross pairs",
+      "notebook": "H01",
+      "role": "EXPLORATORY",
+      "status": "frozen",
+      "title": "Age diagnosis: AUROC within vs between age groups"
+    },
+    {
+      "contrast": "noBOTH - base_refit (same folds, identical model random_state); noRACE, noPOV descriptive; noAGE EXPLORATORY",
+      "decision_rule": "Holm-adjusted p < 0.05 (H99, FINAL only) -> gap changes; otherwise inconclusive (no 'no change' claim)",
+      "expected_direction": "two-sided; prior: Hispanic gap barely changes (proxies), income gap may move towards 0",
+      "family": "F-GAP",
+      "hyp_id": "D1",
+      "level": "2-3",
+      "margin": null,
+      "metric": "FNR gaps (Hispanic, income) at R1, unweighted",
+      "notebook": "H02",
+      "role": "CONFIRMATORY",
+      "status": "frozen",
+      "title": "Lever 2 (variables): remove RACE_ETHNICITY and POVCAT"
+    },
+    {
+      "contrast": "intervention - control (baseline = base_refit from H02)",
+      "decision_rule": "'harm' only if delta > 0, p_boot < 0.05 and the positive control passed; 'no clear harm' only with its interval; 'negligible' only if the whole CI lies within +/-0.03; confirmatory only from FINAL",
+      "design": {
+        "arms": "baseline (base_refit), intervention, control (same number of non-Hispanic women removed)",
+        "data_informed": "group and dose chosen after seeing Phase 9",
+        "fits": {
+          "intervention_and_control": 100,
+          "placebo": 0,
+          "positive_control": 30,
+          "total": 130
+        },
+        "remaining_share": 0.25,
+        "removal": "by woman, nested, training folds only; held-out folds stay complete",
+        "secondary": "Hispanic AUROC, selection, FPR; spillover to other groups; change in the Hispanic FNR gap (EXPLORATORY/DESCRIPTIVE)",
+        "seeds": [
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "target_group": "Hispanic"
+      },
+      "expected_direction": "no clear harm to the FNR (delta <= 0 or about 0); selection rate and FPR may rise; interpretable only if the positive control passes",
+      "family": "F-DATA",
+      "hyp_id": "L1",
+      "level": "2",
+      "margin": 0.03,
+      "metric": "FNR Hispanic at R1 (unweighted); seeds averaged inside each replicate, seed range reported separately",
+      "notebook": "H03",
+      "role": "CONFIRMATORY",
+      "status": "frozen",
+      "title": "Lever 1 (data): lean test, 25% of Hispanic women remain in training"
+    },
+    {
+      "analysis": "validity_check",
+      "contrast": "positive control - intervention (same seeds 42-44; label RNG seed s + 20000)",
+      "decision_rule": "delta FNR Hispanic (positive control - intervention) > 0 AND the 95% CI excludes 0; Hispanic AUROC reported in addition. If it fails, a 'no effect' result in L1 is not interpretable and is reported as such.",
+      "expected_direction": "FNR rises",
+      "family": null,
+      "hyp_id": "L1-PC",
+      "level": "2",
+      "margin": null,
+      "metric": "delta FNR Hispanic (positive control - intervention); AUROC Hispanic in addition",
+      "notebook": "H03",
+      "role": "EXPLORATORY",
+      "status": "frozen",
+      "title": "L1 validity check: positive control (permuted labels of the remaining Hispanic training rows)"
+    },
+    {
+      "analysis": "validity_check",
+      "contrast": "control seed s - control seed (s + 1) mod 5 over the seed list; no extra fits",
+      "decision_rule": "interval only; a clear placebo 'effect' makes L1 unusable",
+      "expected_direction": "about 0",
+      "family": null,
+      "hyp_id": "L1-PLC",
+      "level": "2",
+      "margin": null,
+      "metric": "delta FNR Hispanic (pseudo-intervention - pseudo-control)",
+      "notebook": "H03",
+      "role": "EXPLORATORY",
+      "status": "frozen",
+      "title": "L1 validity check: placebo (control vs control)"
+    }
+  ],
+  "language_rules": "'significant' only for CONFIRMATORY rows after correction and only from FINAL; non-causal language throughout",
+  "margins": {
+    "F1_sensitivity": 0.03,
+    "L1_FNR": 0.03,
+    "rule": "'negligible' / 'no difference' only if the whole 95% CI lies within +/-margin; otherwise inconclusive"
+  },
+  "min_overdue_rule": "< 30 overdue rows in a group -> flag_lt30, no interpretation",
+  "model": "LightGBM (only model for hypothesis tests)",
+  "note": "fixed before computation; no team vote",
+  "operating_point": {
+    "bootstrap_selection": "k_b = round(0.20 * sum_i W[b,i]) half-up; row selected if cumulative weight before it < k_b (whole row incl. copies)",
+    "k": 1864,
+    "k_rule": "round",
+    "rank_order": "score desc, MEPSID asc (string), YEAR asc",
+    "rule": "R1 global top-20% over all pooled OOF rows, one cut-off for all (reference rule of this thesis; link to a 'Phase-5 operating point' is unconfirmed and not claimed)",
+    "selection_rate": 0.2,
+    "sensitivity_run": "R1 with ceil (k = 1865) planned in H99; statements must not change",
+    "weights_in_selection": false
+  },
+  "stages": {
+    "DEV": {
+      "B": 200,
+      "use": "development; no confirmatory p-values are reported"
+    },
+    "FINAL": {
+      "B": 2000,
+      "use": "drawn once at the end of the core analyses (H00 §15b), manifest key bootstrap_counts_final; all notebooks re-run with RUN_STAGE='FINAL'"
+    },
+    "rule": "each file is drawn once and never changed; results of different stages are never mixed; notes start with '[DEV B=200]' or '[FINAL B=2000]'; confirmatory statements only from FINAL; H99 rejects CONFIRMATORY rows with a DEV prefix"
+  },
+  "version": "v2 (Amendment 1)"
+}

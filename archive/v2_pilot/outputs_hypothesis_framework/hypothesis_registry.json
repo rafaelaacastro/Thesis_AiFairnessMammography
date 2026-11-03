@@ -1,0 +1,54 @@
+[
+  {
+    "direction": "two-sided",
+    "equivalence_margin": null,
+    "family": "confirmatory",
+    "group_a": "65-74",
+    "group_b": "50-64",
+    "group_col": "AGE_GROUP",
+    "id": "A1_FNR_GAP",
+    "metric": "FNR",
+    "notes": "Use only if these age labels exist and the contrast was pre-specified.",
+    "question": "Does the observed FNR gap between age groups persist under a common top-k selection rule?",
+    "status": "draft"
+  },
+  {
+    "direction": "two-sided",
+    "equivalence_margin": null,
+    "family": "exploratory",
+    "group_a": "65-74",
+    "group_b": "50-64",
+    "group_col": "AGE_GROUP",
+    "id": "A2_CAPACITY_SENSITIVITY",
+    "metric": "FNR",
+    "notes": "Requires repeated evaluation over pre-specified k values; not tested by the single-k runner below.",
+    "question": "Does the age-group FNR gap vary across outreach capacity levels?",
+    "status": "draft"
+  },
+  {
+    "direction": "two-sided",
+    "equivalence_margin": null,
+    "family": "exploratory",
+    "group_a": "65-74",
+    "group_b": "50-64",
+    "group_col": "AGE_GROUP",
+    "id": "C2_WITHIN_GROUP_AUROC",
+    "metric": "AUROC",
+    "notes": "AUROC contrasts are supported by the metric helper; require adequate positives and negatives.",
+    "question": "Does ranking performance differ between age groups?",
+    "status": "draft"
+  },
+  {
+    "direction": "two-sided",
+    "equivalence_margin": null,
+    "family": "exploratory",
+    "group_a": "65-74",
+    "group_b": "50-64",
+    "group_col": "AGE_GROUP",
+    "id": "A3_OUTREACH_RATIO",
+    "metric": "OUTREACH_RATIO",
+    "notes": "Ratio metric is descriptive; bootstrap CI is more informative than a standalone p-value.",
+    "question": "Is a group's share of selected contacts proportional to its share of observed overdue cases?",
+    "status": "draft"
+  }
+]

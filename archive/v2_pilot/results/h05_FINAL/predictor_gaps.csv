@@ -1,0 +1,385 @@
+weighted,predictor,class,dimension,group,reference,difference,ci_lo,ci_hi,interval excludes 0,abs difference >= 0.05 (nonresponse only),class present in the cohort
+False,USCTRVLTIM_GROUPED,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.12409236874110775,0.09901552483170703,0.14951410182985067,True,,True
+False,USCTRVLTIM_GROUPED,NIU_SKIP,age,65-74,50-64,-0.08078400299783166,-0.09529000188763437,-0.06622109976206053,True,,True
+False,USCTRVLTIM_GROUPED,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.060964460172807725,0.023620628852607507,0.10015664062191992,True,,True
+False,USCTRVLTIM_GROUPED,NIU_SKIP,income,<200% FPL,≥200% FPL,0.04547946593461047,0.028982785930441124,0.06149231936257929,True,,True
+False,USCTRVLTIM_GROUPED,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.03954124686129655,0.01864179882028621,0.0613696523418498,True,,True
+False,USCTRVLTIM_GROUPED,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.012027864026598015,-0.05092981305174029,0.030727023673689003,False,,True
+False,EXERMODVIG5D,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0032164138481685267,0.000905969989188868,0.005603219322236226,True,,True
+False,EXERMODVIG5D,NIU_SKIP,race,Hispanic,Non-Hispanic White,-0.002219187435984978,-0.0034638754885417183,-0.00102195066635175,True,,True
+False,EXERMODVIG5D,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,-0.002219187435984978,-0.0034638754885417183,-0.00102195066635175,True,,True
+False,EXERMODVIG5D,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.002219187435984978,-0.0034638754885417183,-0.00102195066635175,True,,True
+False,ANYLMT,NIU_SKIP,income,<200% FPL,≥200% FPL,0.001511396292171268,0.00017186857508593332,0.0030862055441082236,True,,True
+False,EXERMODVIG5D,NIU_SKIP,age,65-74,50-64,0.0014614044564275634,-0.00045073753570750943,0.003487148296635498,False,,True
+False,ANYLMT,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0007356128129320636,-0.0010207857851601192,0.0031814317158214253,False,,True
+False,ANYLMT,NIU_SKIP,race,Hispanic,Non-Hispanic White,-0.0006828269033799932,-0.0013782175318690039,-0.0001675477253000523,True,,True
+False,ANYLMT,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,-0.0006828269033799932,-0.0013782175318690039,-0.0001675477253000523,True,,True
+False,ANYLMT,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.0006828269033799932,-0.0013782175318690039,-0.0001675477253000523,True,,True
+False,EXERMODVIG5D,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0006176919966391359,-0.002060518939821596,0.0038748742976906897,False,,True
+False,ANYLMT,NIU_SKIP,age,65-74,50-64,0.0002784497763168222,-0.0007349966125554117,0.001459741799989465,False,,True
+False,AGE,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,RACE_ETHNICITY,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,MARSTAT,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,REGIONMEPS,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,POVCAT,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,HIDEG,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,FAMSIZE_GROUPED,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,NCHILD_GROUPED,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,COVERTYPE,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,HEALTH,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,K6SUM_GROUPED,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,USUALPL,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,SPKENGWELL,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,AGE,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,RACE_ETHNICITY,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,MARSTAT,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,REGIONMEPS,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,POVCAT,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,HIDEG,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,FAMSIZE_GROUPED,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,NCHILD_GROUPED,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,COVERTYPE,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,HEALTH,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,K6SUM_GROUPED,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,USUALPL,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,SPKENGWELL,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,AGE,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,RACE_ETHNICITY,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,MARSTAT,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,REGIONMEPS,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,POVCAT,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,HIDEG,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,FAMSIZE_GROUPED,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,NCHILD_GROUPED,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,COVERTYPE,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,HEALTH,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,K6SUM_GROUPED,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,USUALPL,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,SPKENGWELL,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,AGE,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,RACE_ETHNICITY,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,MARSTAT,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,REGIONMEPS,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,POVCAT,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,HIDEG,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,FAMSIZE_GROUPED,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,NCHILD_GROUPED,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,COVERTYPE,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,HEALTH,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,K6SUM_GROUPED,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,USUALPL,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,SPKENGWELL,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+False,AGE,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,RACE_ETHNICITY,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,MARSTAT,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,REGIONMEPS,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,POVCAT,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,HIDEG,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,FAMSIZE_GROUPED,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,NCHILD_GROUPED,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,COVERTYPE,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,HEALTH,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,K6SUM_GROUPED,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,USUALPL,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,SPKENGWELL,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+False,AGE,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,RACE_ETHNICITY,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,MARSTAT,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,REGIONMEPS,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,POVCAT,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,HIDEG,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,FAMSIZE_GROUPED,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,NCHILD_GROUPED,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,COVERTYPE,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,HEALTH,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,K6SUM_GROUPED,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,USUALPL,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,SPKENGWELL,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+False,SPKENGWELL,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.05171241558076187,-0.0036813958649042607,0.11254407094509218,False,True,True
+False,K6SUM_GROUPED,NONRESP,race,Hispanic,Non-Hispanic White,0.038797933051373606,0.023837752837579024,0.05426840818150201,True,False,True
+False,K6SUM_GROUPED,NONRESP,income,<200% FPL,≥200% FPL,0.031162732893687997,0.020764527949973664,0.041081637959109414,True,False,True
+False,K6SUM_GROUPED,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.030739075374888916,0.016248787280029098,0.044397102169321245,True,False,True
+False,SPKENGWELL,NONRESP,age,65-74,50-64,-0.02977075359762882,-0.0458241865105773,-0.013685707108777938,True,False,True
+False,SPKENGWELL,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0241350253880854,-0.00030152621750445665,0.048648662322848917,False,False,True
+False,USUALPL,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.023582149328991255,0.007507684183262917,0.04242344451654326,True,False,True
+False,SPKENGWELL,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,-0.022765547443338502,-0.06023741238477368,0.01520237012929835,False,False,True
+False,HIDEG,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.017011581794784254,0.003649931174934807,0.0322112333047074,True,False,True
+False,SPKENGWELL,NONRESP,race,Hispanic,Non-Hispanic White,0.015639530574728833,-0.008172153797690788,0.040704309008641165,False,False,True
+False,EXERMODVIG5D,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0144370289150931,0.002857268927597671,0.027276965268223995,True,False,True
+False,SPKENGWELL,NONRESP,income,<200% FPL,≥200% FPL,0.012411128288467715,-0.005040563486474763,0.030477444893977825,False,False,True
+False,K6SUM_GROUPED,NONRESP,age,65-74,50-64,0.010339672177567663,0.0009736782979019407,0.019527305659304918,True,False,True
+False,K6SUM_GROUPED,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.009469299051921107,-0.00954803934752107,0.02962938604063156,False,False,True
+False,HIDEG,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.008419110436355447,0.0024247649345187717,0.015064759063933068,True,False,True
+False,USUALPL,NONRESP,race,Hispanic,Non-Hispanic White,0.007010153708952931,-2.9474621780666565e-05,0.01455611219576979,False,False,True
+False,HIDEG,NONRESP,race,Hispanic,Non-Hispanic White,0.005609994058676944,0.001274648248385585,0.0104899153796238,True,False,True
+False,USUALPL,NONRESP,income,<200% FPL,≥200% FPL,-0.003909735233871952,-0.008681985391075321,0.00083227482890858,False,False,True
+False,K6SUM_GROUPED,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.003757013262374039,-0.02392993528162466,0.01977824638880702,False,False,True
+False,HEALTH,NONRESP,age,65-74,50-64,0.0037223781669213606,-0.0015549224250299611,0.009191401553287506,False,False,True
+False,HIDEG,NONRESP,income,<200% FPL,≥200% FPL,0.0033942562191397975,-0.00021826255657570012,0.007706952976908207,False,False,True
+False,USUALPL,NONRESP,age,65-74,50-64,-0.0029567615107963484,-0.007541694974693927,0.0013945888928925331,False,False,True
+False,USCTRVLTIM_GROUPED,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.00269256566155515,-0.00012116242314988242,0.0065613224709018345,False,False,True
+False,ANYLMT,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.002389894161829976,-0.0037453342950122155,-0.0012170531607151333,True,False,True
+False,EXERMODVIG5D,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.002389894161829976,-0.003746609959264978,-0.001196785775346213,True,False,True
+False,HIDEG,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.002219187435984978,-0.0037408763029102136,-0.0010157182652782255,True,False,True
+False,HEALTH,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.002145190099889078,-0.01245588071159303,0.02158136434917512,False,False,True
+False,HEALTH,NONRESP,race,Hispanic,Non-Hispanic White,0.0020596586594479813,-0.005664609944332176,0.009855188933278412,False,False,True
+False,HEALTH,NONRESP,income,<200% FPL,≥200% FPL,0.001995581382278509,-0.003359219159833521,0.007325741751499812,False,False,True
+False,ANYLMT,NONRESP,race,Hispanic,Non-Hispanic White,0.0018805684716219815,-0.0014364151388316742,0.005947701795487042,False,False,True
+False,ANYLMT,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0018654249871061942,-0.001539490895542046,0.005734394012955203,False,False,True
+False,HEALTH,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.001804731202563227,-0.010136588867633162,0.014680759920047162,False,False,True
+False,USCTRVLTIM_GROUPED,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0015503125246211624,-0.0013783954114265976,0.007180826152694184,False,False,True
+False,USUALPL,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.001488005837730436,-0.011234580817527663,0.01303874163016938,False,False,True
+False,EXERMODVIG5D,NONRESP,age,65-74,50-64,-0.001390421404641099,-0.0034509335689594405,0.0008430970591874336,False,False,True
+False,USUALPL,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0012758209056415552,-0.0044971594774131,0.007638887433178947,False,False,True
+False,EXERMODVIG5D,NONRESP,race,Hispanic,Non-Hispanic White,0.0011688246993799881,-0.0018960762782614508,0.004670958864108885,False,False,True
+False,ANYLMT,NONRESP,age,65-74,50-64,0.0010288695189157333,-0.0010875074080331278,0.003257479800820178,False,False,True
+False,EXERMODVIG5D,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,-0.0009714544455179193,-0.0030687929618475524,0.0014703274845231117,False,False,True
+False,USCTRVLTIM_GROUPED,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.0008535336292249915,-0.0016872298088980492,-0.00017122775173312156,True,False,True
+False,HEALTH,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,-0.0008377947112392821,-0.007883821363280082,0.006385981712647934,False,False,True
+False,ANYLMT,NONRESP,income,<200% FPL,≥200% FPL,-0.0008238270781105329,-0.00298932892429715,0.0014482773024694741,False,False,True
+False,USCTRVLTIM_GROUPED,NONRESP,race,Hispanic,Non-Hispanic White,0.0005699539152589943,-0.0011923519986134234,0.002914913869943816,False,False,True
+False,EXERMODVIG5D,NONRESP,income,<200% FPL,≥200% FPL,0.000493947950234744,-0.001802244664480528,0.003205847493454581,False,False,True
+False,USCTRVLTIM_GROUPED,NONRESP,income,<200% FPL,≥200% FPL,0.00040502676474910904,-0.0012286686951150283,0.0023443686588232216,False,False,True
+False,HIDEG,NONRESP,age,65-74,50-64,-0.00028450930512786184,-0.0036021410620428783,0.0030606641847431264,False,False,True
+False,USCTRVLTIM_GROUPED,NONRESP,age,65-74,50-64,-6.915557484345257e-05,-0.0016178476936484852,0.0014657056863615894,False,False,True
+False,ANYLMT,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,1.3951992016177864e-05,-0.003411863086566307,0.005687119681600934,False,False,True
+False,AGE,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,RACE_ETHNICITY,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,MARSTAT,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,REGIONMEPS,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,POVCAT,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,FAMSIZE_GROUPED,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,NCHILD_GROUPED,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,COVERTYPE,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,AGE,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,RACE_ETHNICITY,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,MARSTAT,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,REGIONMEPS,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,POVCAT,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,FAMSIZE_GROUPED,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,NCHILD_GROUPED,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,COVERTYPE,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,AGE,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,RACE_ETHNICITY,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,MARSTAT,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,REGIONMEPS,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,POVCAT,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,FAMSIZE_GROUPED,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,NCHILD_GROUPED,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,COVERTYPE,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,AGE,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,RACE_ETHNICITY,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,MARSTAT,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,REGIONMEPS,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,POVCAT,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,FAMSIZE_GROUPED,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,NCHILD_GROUPED,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,COVERTYPE,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+False,AGE,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+False,RACE_ETHNICITY,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+False,MARSTAT,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+False,REGIONMEPS,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+False,POVCAT,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+False,FAMSIZE_GROUPED,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+False,NCHILD_GROUPED,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+False,COVERTYPE,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+False,AGE,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+False,RACE_ETHNICITY,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+False,MARSTAT,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+False,REGIONMEPS,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+False,POVCAT,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+False,FAMSIZE_GROUPED,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+False,NCHILD_GROUPED,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+False,COVERTYPE,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+True,USCTRVLTIM_GROUPED,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.1093394512121402,0.07873261207023984,0.13940267138968992,True,,True
+True,USCTRVLTIM_GROUPED,NIU_SKIP,age,65-74,50-64,-0.08648035798024516,-0.10330594267562512,-0.06876658529088443,True,,True
+True,USCTRVLTIM_GROUPED,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.060643322278624484,0.01509489675038464,0.10905873858546919,True,,True
+True,USCTRVLTIM_GROUPED,NIU_SKIP,income,<200% FPL,≥200% FPL,0.035259445977654624,0.014924838417883435,0.05568637165579969,True,,True
+True,USCTRVLTIM_GROUPED,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.03286669911262963,0.004627622306868577,0.06319328953679872,True,,True
+True,USCTRVLTIM_GROUPED,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.01406869413118357,-0.062493357422689765,0.03811290480336601,False,,True
+True,EXERMODVIG5D,NIU_SKIP,age,65-74,50-64,0.002309959818021982,5.4320235868952836e-05,0.00512472941692834,True,,True
+True,EXERMODVIG5D,NIU_SKIP,race,Hispanic,Non-Hispanic White,-0.0018330077148294485,-0.0032867466727698733,-0.0006608245175639271,True,,True
+True,EXERMODVIG5D,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,-0.0018330077148294485,-0.0032867466727698733,-0.0006608245175639271,True,,True
+True,EXERMODVIG5D,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.0018330077148294485,-0.0032867466727698733,-0.0006608245175639271,True,,True
+True,EXERMODVIG5D,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0015819805424096627,-0.00029278787586304146,0.0035431124892629576,False,,True
+True,ANYLMT,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0010376623315873446,-0.00020348076620867544,0.002319028876185623,False,,True
+True,ANYLMT,NIU_SKIP,age,65-74,50-64,0.0006887260944568785,-0.0003426318451523921,0.0021827987120174148,False,,True
+True,ANYLMT,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0006222109598292641,-0.0008454730801259549,0.0026800549926643386,False,,True
+True,ANYLMT,NIU_SKIP,race,Hispanic,Non-Hispanic White,-0.0005466485041338945,-0.0012513385138620053,-7.385361775882813e-05,True,,True
+True,ANYLMT,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,-0.0005466485041338945,-0.0012513385138620053,-7.385361775882813e-05,True,,True
+True,ANYLMT,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.0005466485041338945,-0.0012513385138620053,-7.385361775882813e-05,True,,True
+True,EXERMODVIG5D,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,-3.646516568559552e-05,-0.002171817297832846,0.0024495894722497574,False,,True
+True,AGE,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,RACE_ETHNICITY,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,MARSTAT,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,REGIONMEPS,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,POVCAT,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,HIDEG,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,FAMSIZE_GROUPED,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,NCHILD_GROUPED,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,COVERTYPE,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,HEALTH,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,K6SUM_GROUPED,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,USUALPL,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,SPKENGWELL,NIU_SKIP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,AGE,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,RACE_ETHNICITY,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,MARSTAT,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,REGIONMEPS,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,POVCAT,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,HIDEG,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,FAMSIZE_GROUPED,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,NCHILD_GROUPED,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,COVERTYPE,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,HEALTH,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,K6SUM_GROUPED,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,USUALPL,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,SPKENGWELL,NIU_SKIP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,AGE,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,RACE_ETHNICITY,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,MARSTAT,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,REGIONMEPS,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,POVCAT,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,HIDEG,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,FAMSIZE_GROUPED,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,NCHILD_GROUPED,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,COVERTYPE,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,HEALTH,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,K6SUM_GROUPED,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,USUALPL,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,SPKENGWELL,NIU_SKIP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,AGE,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,RACE_ETHNICITY,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,MARSTAT,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,REGIONMEPS,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,POVCAT,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,HIDEG,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,FAMSIZE_GROUPED,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,NCHILD_GROUPED,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,COVERTYPE,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,HEALTH,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,K6SUM_GROUPED,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,USUALPL,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,SPKENGWELL,NIU_SKIP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,,False
+True,AGE,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,RACE_ETHNICITY,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,MARSTAT,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,REGIONMEPS,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,POVCAT,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,HIDEG,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,FAMSIZE_GROUPED,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,NCHILD_GROUPED,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,COVERTYPE,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,HEALTH,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,K6SUM_GROUPED,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,USUALPL,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,SPKENGWELL,NIU_SKIP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,,False
+True,AGE,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,RACE_ETHNICITY,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,MARSTAT,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,REGIONMEPS,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,POVCAT,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,HIDEG,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,FAMSIZE_GROUPED,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,NCHILD_GROUPED,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,COVERTYPE,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,HEALTH,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,K6SUM_GROUPED,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,USUALPL,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,SPKENGWELL,NIU_SKIP,age,65-74,50-64,0.0,0.0,0.0,False,,False
+True,SPKENGWELL,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.03215920251142432,-0.02124449908287419,0.0969485098597871,False,False,True
+True,K6SUM_GROUPED,NONRESP,race,Hispanic,Non-Hispanic White,0.027138116916028597,0.012679205644574084,0.04272403307806728,True,False,True
+True,K6SUM_GROUPED,NONRESP,income,<200% FPL,≥200% FPL,0.026358355513588567,0.014589539940570849,0.03849885570032476,True,False,True
+True,K6SUM_GROUPED,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.022577737543591922,0.007316137125881586,0.03882183265752483,True,False,True
+True,HIDEG,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0182843864687053,0.003241468878044401,0.03889678713242165,True,False,True
+True,SPKENGWELL,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,-0.0172179098911317,-0.05602637967950017,0.02350602335964178,False,False,True
+True,EXERMODVIG5D,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.016058246936757052,0.002438294490143367,0.03269759225400355,True,False,True
+True,SPKENGWELL,NONRESP,age,65-74,50-64,-0.014160476616751072,-0.031069585305989363,0.002625452578965299,False,False,True
+True,USUALPL,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.013847027420981917,-0.003560787606501449,0.03648285067889367,False,False,True
+True,K6SUM_GROUPED,NONRESP,age,65-74,50-64,0.011685159194940849,0.0016247951619358142,0.021080339783929387,True,False,True
+True,USUALPL,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.010252325944954,-0.018854054982904943,0.001049487795123265,False,False,True
+True,HIDEG,NONRESP,race,Hispanic,Non-Hispanic White,0.00875867443106189,0.001664928092437418,0.018151604809972605,True,False,True
+True,USUALPL,NONRESP,income,<200% FPL,≥200% FPL,-0.008627397482432955,-0.015837808836358647,-0.0019935798125649386,True,False,True
+True,HEALTH,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.00805547931725462,-0.019270090966609133,0.0066579348474224195,False,False,True
+True,SPKENGWELL,NONRESP,income,<200% FPL,≥200% FPL,0.007238579656618338,-0.009954036081616564,0.02473124500228099,False,False,True
+True,USUALPL,NONRESP,age,65-74,50-64,-0.006995924870221349,-0.014411557218616715,0.0006029049420032052,False,False,True
+True,USUALPL,NONRESP,race,Hispanic,Non-Hispanic White,0.006715664646455642,-0.004130008945331049,0.018442112429776884,False,False,True
+True,HIDEG,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.006039700242045553,0.0011767517645025593,0.012389953848377953,True,False,True
+True,HIDEG,NONRESP,income,<200% FPL,≥200% FPL,0.005851770691874386,0.0007710475374717444,0.012100553210762602,True,False,True
+True,HEALTH,NONRESP,race,Hispanic,Non-Hispanic White,0.005046614508695799,-0.007293849414013651,0.018175244103203772,False,False,True
+True,HEALTH,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,-0.0042708088009847,-0.017328351226098503,0.010839746026131686,False,False,True
+True,ANYLMT,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0033788966443488973,-0.001582748392176275,0.009697820927550296,False,False,True
+True,K6SUM_GROUPED,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.0031523268216714084,-0.02451710045627962,0.02356897425067122,False,False,True
+True,ANYLMT,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.002468779709562193,-0.004198923749518931,-0.001144370818297029,True,False,True
+True,EXERMODVIG5D,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.0023686959650523675,-0.003922183639112488,-0.0010508357165800542,True,False,True
+True,USUALPL,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,-0.002132662275242366,-0.011348452792077449,0.008616818621686978,False,False,True
+True,ANYLMT,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,-0.002039459660337741,-0.0039112524529829286,-0.0003952140297233234,True,False,True
+True,HEALTH,NONRESP,income,<200% FPL,≥200% FPL,0.0018665500634572549,-0.007641796977121458,0.013824388598011187,False,False,True
+True,USCTRVLTIM_GROUPED,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0018502392135544227,-0.0010825910913585754,0.006812141326078051,False,False,True
+True,EXERMODVIG5D,NONRESP,age,65-74,50-64,-0.001836279062417322,-0.0042220636521459656,0.000473985996187681,False,False,True
+True,EXERMODVIG5D,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,-0.0016056486765298533,-0.0034932951173768834,0.0002096363094953413,False,False,True
+True,HIDEG,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.0015103308199613536,-0.0025734865442899775,-0.0006238433185049906,True,False,True
+True,ANYLMT,NONRESP,age,65-74,50-64,0.001260666775379888,-0.0013258838402586647,0.004250948734131952,False,False,True
+True,USCTRVLTIM_GROUPED,NONRESP,age,65-74,50-64,-0.0009890432488218895,-0.0024804485924223687,0.00028251636587493177,False,False,True
+True,HIDEG,NONRESP,age,65-74,50-64,-0.0009497245180224508,-0.004064859503194174,0.0019172278071317031,False,False,True
+True,USCTRVLTIM_GROUPED,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,-0.0009379266455512624,-0.0019157991205558823,-0.0001743199186194731,True,False,True
+True,USCTRVLTIM_GROUPED,NONRESP,income,<200% FPL,≥200% FPL,-0.0009098721981130079,-0.002167199682073355,0.00016199268228822992,False,False,True
+True,SPKENGWELL,NONRESP,race,Hispanic,Non-Hispanic White,-0.0009049311509626845,-0.02486946080056111,0.025644114910577234,False,False,True
+True,HEALTH,NONRESP,age,65-74,50-64,-0.0007054045776085441,-0.00897186678785716,0.007632444622765082,False,False,True
+True,SPKENGWELL,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0006752719939924212,-0.022112766575353368,0.024872149339399297,False,False,True
+True,ANYLMT,NONRESP,race,Hispanic,Non-Hispanic White,0.0006661480688268124,-0.0022378974614754668,0.0038569269051409913,False,False,True
+True,EXERMODVIG5D,NONRESP,income,<200% FPL,≥200% FPL,0.0005849424768858942,-0.002176028842736679,0.0038367764746496088,False,False,True
+True,USCTRVLTIM_GROUPED,NONRESP,race,Hispanic,Non-Hispanic White,0.0005177330302878283,-0.0014453388137454137,0.003191482525862716,False,False,True
+True,USCTRVLTIM_GROUPED,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,-0.0003970595248278874,-0.0016817888899273486,0.0011337513538978126,False,False,True
+True,ANYLMT,NONRESP,income,<200% FPL,≥200% FPL,0.00038279821746683767,-0.0025567859078797195,0.0037351518267452156,False,False,True
+True,K6SUM_GROUPED,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,-0.0003604336440484468,-0.016840153587364886,0.017185117965646503,False,False,True
+True,HEALTH,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,-0.0002960502513295743,-0.012442116499237856,0.012990317400944609,False,False,True
+True,EXERMODVIG5D,NONRESP,race,Hispanic,Non-Hispanic White,0.0002179200662996133,-0.0025391068344992112,0.0036140099072103343,False,False,True
+True,AGE,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,RACE_ETHNICITY,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,MARSTAT,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,REGIONMEPS,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,POVCAT,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,FAMSIZE_GROUPED,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,NCHILD_GROUPED,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,COVERTYPE,NONRESP,race,Hispanic,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,AGE,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,RACE_ETHNICITY,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,MARSTAT,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,REGIONMEPS,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,POVCAT,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,FAMSIZE_GROUPED,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,NCHILD_GROUPED,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,COVERTYPE,NONRESP,race,Non-Hispanic Black,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,AGE,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,RACE_ETHNICITY,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,MARSTAT,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,REGIONMEPS,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,POVCAT,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,FAMSIZE_GROUPED,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,NCHILD_GROUPED,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,COVERTYPE,NONRESP,race,Non-Hispanic Asian,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,AGE,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,RACE_ETHNICITY,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,MARSTAT,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,REGIONMEPS,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,POVCAT,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,FAMSIZE_GROUPED,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,NCHILD_GROUPED,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,COVERTYPE,NONRESP,race,Non-Hispanic Other/Multiple,Non-Hispanic White,0.0,0.0,0.0,False,False,False
+True,AGE,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+True,RACE_ETHNICITY,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+True,MARSTAT,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+True,REGIONMEPS,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+True,POVCAT,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+True,FAMSIZE_GROUPED,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+True,NCHILD_GROUPED,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+True,COVERTYPE,NONRESP,income,<200% FPL,≥200% FPL,0.0,0.0,0.0,False,False,False
+True,AGE,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+True,RACE_ETHNICITY,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+True,MARSTAT,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+True,REGIONMEPS,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+True,POVCAT,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+True,FAMSIZE_GROUPED,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+True,NCHILD_GROUPED,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False
+True,COVERTYPE,NONRESP,age,65-74,50-64,0.0,0.0,0.0,False,False,False

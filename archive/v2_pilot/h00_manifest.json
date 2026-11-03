@@ -1,0 +1,39 @@
+{
+  "created_by": "H00_framework_core",
+  "plan_version": "notebook_plan_v2.md v2.1",
+  "loader_fingerprint": "659d4fc16692b243",
+  "core_fingerprint": "0500375853f3231b",
+  "core_inputs": {
+    "schema": "h00-core-v1.0",
+    "loader_fingerprint": "659d4fc16692b243",
+    "canonical_oof": "phase4_lightgbm",
+    "canonical_oof_sha256": "4e3b75ba1d8c18cb14f694323015c12ef47a022b22e4e265e43d1a5b61ea9514",
+    "k_rule": "round",
+    "selection_rate": 0.2,
+    "excluded_women": [
+      "2320938102"
+    ],
+    "cohort_keys_sha256": "85403e34d21d53fc7d36dd2032b0ae3e291c36fddd64f5b6d92e2f8c458dc39d",
+    "scores_sha256": "5d7eca591fb71c0e1debfcc8217db06f3d82e12a1dace3d05befd32d9c468d81"
+  },
+  "registry_hash": "ccce1acaadd119c981202f18aa83760602af36e1772af5c6851afa8154c9466c",
+  "shared_version": "1.1",
+  "run_stage_h00": "FINAL",
+  "canonical_oof": "phase4_lightgbm",
+  "k_rule": "round",
+  "selection_rate": 0.2,
+  "boot_seed": 20261026,
+  "B_dev": 200,
+  "B_final": 2000,
+  "expected_rows": 9322,
+  "expected_women": 7967,
+  "paths": {
+    "cohort_cache": "/Users/a.bauer/MEPS/MEPS_Thesis/data/processed/model_development_results/hypothesis_framework/cache/h00_cohort_0500375853f3231b.parquet",
+    "bootstrap_counts": "/Users/a.bauer/MEPS/MEPS_Thesis/data/processed/model_development_results/hypothesis_framework/cache/boot_counts_B200_0500375853f3231b.npz",
+    "bootstrap_counts_final": "/Users/a.bauer/MEPS/MEPS_Thesis/data/processed/model_development_results/hypothesis_framework/cache/boot_counts_B2000_0500375853f3231b.npz",
+    "canonical_oof_file": "/Users/a.bauer/MEPS/MEPS_Thesis/data/processed/model_development_results/lightgbm/lightgbm_oof_predictions.csv.gz",
+    "registry": "/Users/a.bauer/MEPS/MEPS_Thesis/data/processed/model_development_results/hypothesis_framework/registry/registry.json",
+    "results_long_H00": "/Users/a.bauer/MEPS/MEPS_Thesis/data/processed/model_development_results/hypothesis_framework/results/results_long_H00.parquet"
+  },
+  "note": "bootstrap_counts = DEV file (B = 200); bootstrap_counts_final = FINAL file (B = 2000, H00 \u00a715b); each file is drawn once and never changed"
+}

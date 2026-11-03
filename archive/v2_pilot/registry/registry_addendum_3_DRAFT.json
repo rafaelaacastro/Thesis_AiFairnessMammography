@@ -1,0 +1,120 @@
+{
+ "addendum_1_reference": {
+  "file": "registry_addendum_1.json",
+  "sha256": "72c9ec1c8bf07c1a3ddc65d2c285c62cd3bfa2eca73c673b7c0db5562198a739"
+ },
+ "addendum_2_reference": {
+  "file": "registry_addendum_2.json",
+  "sha256": "d0232df715a67942fad781b1bff43f8ee11645abc6e13b6da079a2c86d4aace5"
+ },
+ "append_only": true,
+ "date": "2026-10-28",
+ "decisions": {
+  "F1": "PROPOSED: A3-2(ii) adds one descriptive contrast (65-69 minus 60-64 cell AUROC, same draw) as the only way to read 'no visible jump at 65'; no finer bands",
+  "F2": "PROPOSED: A3-2(iv) propensity model = unpenalised logistic regression on the 16 predictors (non-response codes as own categories) plus YEAR, refitted in every draw of the A2-1 population draw (exception to the joint H00 draw, as in A2-1); weights 1/p, clipped at the 99th percentile, rescaled to mean 1; no SAQWEIGHT in this variant",
+  "F3": "PROPOSED: a cell with an AUROC that cannot be estimated gets a results_long row with empty estimate/interval, flag_lt30 = True and the note 'not estimable'",
+  "F4": "PROPOSED: the COVERTYPE stop is built in as a hard stop: H06 part 1 (A3-1, A3-2 i, ii and the COVERTYPE coding table) is run and reported first; part 2 (A3-2 iii, iv) runs only after Person B confirms the coding",
+  "F5": "PROPOSED: roles are EXPLORATORY-NEW for both items as instructed; 'descriptive' for A3-2 is a reading rule, not the role",
+  "procedure": "DEV (B=200) first, then FINAL (B=2000); notes start with [DEV B=200] / [FINAL B=2000]; part 1 / part 2 split per F4",
+  "results_files": "H06 rows go to results_long_H06.parquet; results_long_ADDENDA.parquet is rebuilt as H04 + H05 + H06 in stage FINAL only; results_long_ALL unchanged"
+ },
+ "file": "registry_addendum_3_DRAFT.json",
+ "items": [
+  {
+   "expectation_english": "Dropping income lowers the selection rate of low-income women more in 50-64 than in 65-74; their FNR rises more in 50-64.",
+   "expectation_verbatim": "Weglassen von Einkommen senkt die Auswahlrate der Frauen mit niedrigem Einkommen in 50-64 stärker als in 65-74; ihre FNR steigt in 50-64 stärker.",
+   "family": null,
+   "hyp_id": "A3-1",
+   "limit": "base_refit and the dropped-variable fits share hyperparameters and folds (H02); the delta between cells is not a causal effect of income",
+   "method": "A2-3 cells (income x age: <200% FPL / >=200% FPL x 50-64 / 65-74) under base_refit (d1_oof cache, R1 global top 20 %): per cell rows, overdue, prevalence, selection rate, FNR, cell AUROC, and the A2-3 contrasts a-e. Then, from the d1_oof cache without any new fit, per cell the difference noPOV minus base_refit and noBOTH minus base_refit in selection rate and in FNR. Same person draw (joint H00 draw of the stage) for all variants; weighted (SAQWEIGHT) and unweighted; cells with fewer than 30 overdue women flagged. Intervals only.",
+   "parameters": {
+    "cells": "INCOME_x_AGE static masks as in A2-3",
+    "deltas": [
+     "noPOV - base_refit",
+     "noBOTH - base_refit"
+    ],
+    "draw": "joint H00 draw of the stage, seed 20261026",
+    "metrics_delta": [
+     "selection rate",
+     "FNR"
+    ],
+    "new_fits": 0,
+    "scenarios": [
+     "base_refit",
+     "noPOV",
+     "noBOTH"
+    ],
+    "weighted": "unweighted and SAQWEIGHT-weighted"
+   },
+   "question": "Does dropping the income variable(s) lower the selection of low-income women more in 50-64 than in 65-74, and does their FNR rise more in 50-64?",
+   "reading_rule_verbatim": "interval only; no p-values; no 'significant'; 'more' is read only where the two cell deltas have separated intervals, otherwise 'not distinguishable'",
+   "registry_level_range": "2",
+   "role": "EXPLORATORY-NEW",
+   "row_level": 2,
+   "title": "Income x age under base_refit and under dropped income variables"
+  },
+  {
+   "expectations_english": {
+    "i": "The gap points in the same direction in every year (65-74 lower), intervals wide, no clear dependence on year.",
+    "ii": "AUROC declines gradually with age, no visible jump at 65.",
+    "iii": "The cell 'not Medicare' in 65-74 is too small (< 30 overdue).",
+    "iv": "The weighted gap deviates by at most 0.02 from the unweighted one (-0.048)."
+   },
+   "expectations_verbatim": {
+    "i": "Die Lücke ist in jedem Jahr positiv in dieselbe Richtung (65-74 niedriger), Intervalle breit, keine klare Abhängigkeit vom Jahr.",
+    "ii": "Die AUROC fällt mit dem Alter allmählich, kein erkennbarer Sprung bei 65.",
+    "iii": "Die Zelle \"nicht Medicare\" in 65-74 ist zu klein (< 30 Überfällige).",
+    "iv": "Die gewichtete Lücke weicht um höchstens 0,02 von der ungewichteten (-0,048) ab."
+   },
+   "family": null,
+   "hyp_id": "A3-2",
+   "limit": "year, band and class cells are small; wide intervals are expected; (iv) corrects only for selection on observed characteristics",
+   "method": "Phase-4 scores (canonical OOF), joint H00 draw, unweighted unless stated; all descriptive. Cell AUROC = AUROC within the group.",
+   "parameters": {
+    "age_bands": [
+     "50-54",
+     "55-59",
+     "60-64",
+     "65-69",
+     "70-74"
+    ],
+    "draw": "joint H00 draw for i-iii; own A2-1 population draw (seed 20261027) for iv, see F2",
+    "min_per_class_iii": "30 overdue and 30 not overdue",
+    "years": [
+     2018,
+     2020,
+     2022
+    ]
+   },
+   "question": "How robust is the within-group AUROC gap (65-74 minus 50-64, unweighted -0.048) to survey year, finer age bands, insurance type and selection into the cohort?",
+   "reading_rule_verbatim": "descriptive pattern with intervals; no p-values; no 'significant'; a sub-item expectation is called met only if the stated condition holds in the printed numbers",
+   "registry_level_range": "1",
+   "role": "EXPLORATORY-NEW",
+   "row_level": 1,
+   "sub_items": {
+    "i": "cell AUROC per age group (50-64, 65-74) and their difference separately for YEAR 2018, 2020, 2022; the share of valid outcomes per year is copied from the A2-1 rows (not recomputed).",
+    "ii": "cell AUROC with interval for the five-year bands 50-54, 55-59, 60-64, 65-69, 70-74; no finer bands; plus the contrast 65-69 minus 60-64 if F1 is confirmed.",
+    "iii": "STEP 1: print the COVERTYPE coding (values, frequencies, label) by age group and STOP until Person B confirms. STEP 2 (after confirmation): cell AUROC per COVERTYPE class within each age group, only where >= 30 overdue and >= 30 not overdue women exist, otherwise 'not estimable'.",
+    "iv": "optional, only after i-iii: inclusion probability (cohort vs. the 13,132-row population of A2-1) from the 16 predictors plus YEAR, inverse-probability weights, weighted cell AUROC per age group and weighted gap. Note to be printed with the result: this captures selection on observed characteristics only."
+   },
+   "title": "Robustness of the age AUROC gap"
+  }
+ ],
+ "reason": "two further data-informed exploratory items requested by Person B on 28 Oct 2026 after the weighted/unweighted comparison (A) of existing rows; expectations fixed before any H06 computation",
+ "registry_reference": {
+  "file": "registry.json",
+  "sha256": "ccce1acaadd119c981202f18aa83760602af36e1772af5c6851afa8154c9466c"
+ },
+ "rules": [
+  "roles: A3-1 and A3-2 EXPLORATORY-NEW",
+  "no p-values (p_boot and p_holm empty), only 95 % percentile intervals, never the word 'significant'",
+  "every results_long row carries exactly one integer level: A3-1 = 2, A3-2 = 1",
+  "DEV (B = 200) first, then FINAL (B = 2000); notes start with [DEV B=200] / [FINAL B=2000]; joint H00 draw of the stage (exception A3-2 iv: A2-1 population draw)",
+  "H00-H05 and H99 are not changed; registry.json, registry_addendum_1.json and registry_addendum_2.json unchanged; SHARED 1.1; no entries in F-GAP or F-DATA",
+  "stop rules: registry hash ccce1aca..., addendum 1 hash 72c9ec1c..., addendum 2 hash d0232df7..., row counts H00 256, H01 944, H02 758, H03 626, H04 142, H05 1944, ALL 2584, acceptance test, cohort 9,322 / 7,967 and fingerprint must hold; otherwise stop and report",
+  "wording rules: results are 'data-informed, exploratory', never 'confirmed'",
+  "results of H04, H05 and H06 are combined in results_long_ADDENDA.parquet (stage FINAL only); results_long_ALL is unchanged",
+  "part (A) of the request, the weighted/unweighted table from existing rows, is a report table only (h06_A_weighting_table.csv/.md), writes no results_long rows and needs no registry entry"
+ ],
+ "status": "DRAFT - not frozen; waits for Person B's confirmation of the diff and of decisions F1-F5"
+}

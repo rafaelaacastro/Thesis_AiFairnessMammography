@@ -1,0 +1,12 @@
+step,seconds
+load + gates,0.2
+gates + snapshot,0.0
+A2-1 data + dictionary,1.1
+A2-1 outcome coding,8.0
+A2-1 predictors,1.2
+A2-3,6.4
+A2-4,0.1
+A2-2,3.2
+A2-5,4.0
+write results,0.0
+total H05,24.3

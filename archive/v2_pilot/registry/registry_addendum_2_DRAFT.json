@@ -1,0 +1,201 @@
+{
+  "addendum_1_reference": {
+    "file": "registry_addendum_1.json",
+    "sha256": "72c9ec1c8bf07c1a3ddc65d2c285c62cd3bfa2eca73c673b7c0db5562198a739"
+  },
+  "date": "2026-10-27",
+  "decisions": {
+    "E1": "data dictionary first; Person B confirms the code lists before any share is computed",
+    "E2": "yes",
+    "E3": "no (option recorded in A2-5)",
+    "E4": "A2-2 = 1, A2-5 = 2",
+    "E5": "closed: the ceil table exists in H99"
+  },
+  "file": "registry_addendum_2.json",
+  "frozen_by": "Person B",
+  "items": [
+    {
+      "expectation_verbatim": "the outcome-coding shares differ by group; the largest difference is expected for NH Black women (coding effect of code 8). Among the 16 predictors, some don't-know/refused shares are expected to differ by group beyond the two already known; direction not predicted.",
+      "family": null,
+      "hyp_id": "A2-1",
+      "limit": "descriptive; no re-analysis planned; a difference with an interval that excludes 0 is named as a limitation of that group's results",
+      "method_hypothesis_md": "development years only. Share without a valid outcome per group (race, income, age, year) and difference to the reference, with bootstrap intervals. For each of the 16 predictors: share coded as missing, don't-know or refused, by group, with bootstrap intervals for the largest gaps.",
+      "parameters": {
+        "A21_BOOT_SEED": 20261027,
+        "B_by_stage": {
+          "DEV": 200,
+          "FINAL": 2000
+        },
+        "contrasts": "16 predictors x 6 group-vs-reference contrasts = 96 (all, sorted by absolute size)",
+        "flags": [
+          "interval excludes 0",
+          "|difference| >= 0.05"
+        ],
+        "outcome_codes_reported_separately": [
+          "0",
+          "8",
+          "all other codes"
+        ],
+        "own_person_draw": "drawn once per stage, saved with the fingerprint, never changed; predictor shares inside the cohort use the shared H00 draw",
+        "population_outside_cohort": "women 50-74 in 2018/2020/2022 after the cohort-construction filters of notebook 01 (SEX == 2, BRSTCNRM != 2, CNBRES != 2): 13,132 rows; valid MMGR2YR in {1, 2}: 9,324; race-consistent cohort: 9,322",
+        "predictor_missing_codes": "PENDING_E1_CONFIRMATION",
+        "predictors": 16,
+        "reference_count_without_any_difference": "about 5 of 96 intervals would exclude 0 by chance (the 96 comparisons are not independent)",
+        "source_file": "MEPS_Thesis/data/processed/target_women_50plusEvenYears.csv.gz (raw codes; key MEPSID + YEAR, unique)",
+        "unit": "MEPSID",
+        "unknown_group_category": "'unknown' is reported if a group variable is missing (none found in the funnel)",
+        "weighted": "SAQWEIGHT-weighted in parallel for the predictor part only"
+      },
+      "plan_additions_by_Person_B_E1": "intervals for ALL predictor x group gaps (not only the largest); 'largest' is used only as a sort order",
+      "question": "Do women without a valid outcome (`MMGR2YR` other than 1 or 2, including code 8) and cohort exclusions differ by group? Does missingness or \"don't know\"/\"refused\" coding (8/9, where it applies) in *any* of the 16 predictors differ by group — not only the two already known (`SPKENGWELL` 19 %, `USCTRVLTIM_GROUPED` 15 %)?",
+      "reading_rule_verbatim": "a difference whose interval excludes 0 is named as a limitation for that group's results. No re-analysis is planned.",
+      "registry_level_range": "1",
+      "role": "DESCRIPTIVE",
+      "row_level": 1,
+      "title": "Label coverage by group"
+    },
+    {
+      "expectation_verbatim": "r* of about 8 % for symmetric flips (analytic approximation for random flips; range 5–10 %).",
+      "family": null,
+      "hyp_id": "A2-2",
+      "limit": "random flips independent of score and features; one-sided variants are sensitivity, not an estimate of the error rate; the result says only whether label noise is a plausible explanation",
+      "method_hypothesis_md": "existing scores, no refit. Flip a share r of the 50–64 labels at random (r = 0 to 25 % in steps of 1 %, 200 random draws per step); record the AUROC. Find r* where the AUROC reaches 0.656, and the r values for the interval ends of the C2 difference (AUROC 0.626 and 0.685). Main variant: symmetric flips. Sensitivity variant: flips from 0 to 1 only.",
+      "parameters": {
+        "A22_SEED": 20261028,
+        "analytic_control": "A_obs(r) = [pi(1-pi)((1-r)^2 A + r^2 (1-A)) + 0.5 r(1-r)(pi^2 + (1-pi)^2)] / [(pi(1-r)+(1-pi)r)(pi r+(1-pi)(1-r))]; check pi = 0.25, A = 0.704, r = 0.08 gives 0.656; report the maximum deviation to the simulation; analytic r* by root search",
+        "data": "Phase-4 scores, unweighted, rows 50-64 (prevalence about 0.25; within-cell AUROC 0.704) and 65-74 (0.656); no refit",
+        "draws_per_step": 200,
+        "grid_for_one_sided": "up to 25 % of the class; if the curve does not reach 0.656: 'not reached' (no extrapolation)",
+        "grid_r": "0 to 25 % in steps of 1 %",
+        "interpolation": "linear between grid points",
+        "interval_of_simulation": "2.5/97.5 percentile over the 200 flip draws (flip randomness, not person bootstrap)",
+        "mirror_table": "clean 50-64 labels and noise rate r in 65-74 (2, 5, 8, 10 %): implied 'true' AUROC 65-74 (analytic inversion, pi of 65-74)",
+        "r_star_uncertainty": "per bootstrap replicate with the replicate AUROC of 50-64, the replicate prevalence and the replicate 65-74 AUROC as target; percentile interval; NaN replicates counted and reported",
+        "targets": [
+          0.656,
+          0.626,
+          0.685
+        ],
+        "variants": {
+          "i_symmetric": "main",
+          "ii_only_0_to_1": "share of the negatives; also report the share of ALL 50-64 labels that change",
+          "iii_only_1_to_0": "share of the positives (E2: yes); also report the share of ALL 50-64 labels that change"
+        }
+      },
+      "plan_additions_by_Person_B_E2": "variant iii (only 1 -> 0) and the mirror table are included",
+      "question": "How much random misclassification of the outcome in the 50–64 group would bring its within-group AUROC down to the 65–74 value?",
+      "reading_rule_verbatim": "r* is compared with published misreporting rates of self-reported mammography. The result says whether label noise is a *plausible* explanation of the age gap. It is never read as evidence that label noise *is* the cause.",
+      "registry_level_range": "1-3",
+      "role": "EXPLORATORY-NEW",
+      "row_level": 1,
+      "title": "Label-noise sensitivity for the age gap"
+    },
+    {
+      "expectation_verbatim": "the interaction interval includes 0 (no clear compounding). The low-income advantage is present in both age groups; low-income older women still have a higher FNR than low-income younger women.",
+      "family": null,
+      "hyp_id": "A2-3",
+      "limit": "the interaction is defined on the FNR-difference scale and depends on the scale (not transferable to ratios)",
+      "method_hypothesis_md": "2 × 2 cells (income × age) under R1: FNR, selection rate, prevalence, within-cell AUROC, number of overdue women. Interaction contrast = (FNR low-income 65–74 − FNR high-income 65–74) − (FNR low-income 50–64 − FNR high-income 50–64), with bootstrap interval. Cells with fewer than 30 overdue women are flagged.",
+      "parameters": {
+        "cells": "<200% FPL / >=200% FPL x 50-64 / 65-74 under R1 (Phase-4 file, global top 20 %)",
+        "contrasts": {
+          "a": "income gap in 65-74 (low - high)",
+          "b": "income gap in 50-64",
+          "c_primary": "interaction = a - b",
+          "control": "c = d - e to 1e-9",
+          "d": "age gap at low income (65-74 - 50-64)",
+          "e": "age gap at high income"
+        },
+        "dimension": "INCOME_x_AGE (static masks)",
+        "per_cell": [
+          "rows",
+          "overdue",
+          "prevalence",
+          "selection rate",
+          "FNR",
+          "cell AUROC"
+        ],
+        "same_for": "selection rate (secondary)",
+        "weighted": "unweighted and SAQWEIGHT-weighted"
+      },
+      "question": "Are low-income older women missed more than the two separate gaps suggest?",
+      "reading_rule_verbatim": "descriptive pattern with interval; no \"significant\".",
+      "registry_level_range": "1",
+      "role": "EXPLORATORY-NEW",
+      "row_level": 1,
+      "title": "Income × age"
+    },
+    {
+      "expectation_verbatim": "see the three items of method_hypothesis_md (expectations are part of the items)",
+      "family": null,
+      "hyp_id": "A2-4",
+      "method_hypothesis_md": "1. **PPV and FPR by group under R1 and R4**, with intervals. Expectation: PPV roughly equal across groups under R1 (about 0.40–0.44); unequal under R4 (known for age).\n2. **Group FNR under R4.** Expectation: about 0.62 in every group of a dimension (equal by construction; level derived from overall sensitivity).\n3. **Selection vs ranking across interventions:** for L1 and each D1 variant, the change in the target group's selection rate next to the change in its within-group AUROC and in overall AUROC. Expectation: the selection change is larger in absolute size than the AUROC change in every intervention.",
+      "parameters": {
+        "baselines": "R1 parts use the canonical Phase-4 file; D1/L1 parts use base_refit; never across baselines",
+        "c_columns": [
+          "delta selection rate of the target group",
+          "delta cell AUROC of the target group",
+          "delta overall AUROC"
+        ],
+        "c_no_quotient": true,
+        "c_targets_fixed_in_advance": {
+          "L1": "Hispanic (intervention - control)",
+          "noAGE": "age 65-74",
+          "noBOTH": "Hispanic and income <200% FPL (two rows)",
+          "noPOV": "income <200% FPL",
+          "noRACE": "Hispanic"
+        },
+        "source": "existing rows of results_long_H01..H04 are copied (note: 'from H0x'); only missing rows are recomputed with the same engine / r4_caps function from the caches (note: 'recomputed'); no new fits"
+      },
+      "question": "Reporting tables (numbers from existing runs)",
+      "reading_rule_verbatim": "tables only; a statement is read only where intervals separate, otherwise 'not distinguishable'",
+      "registry_level_range": "1",
+      "role": "DESCRIPTIVE",
+      "row_level": 1,
+      "title": "Reporting tables (numbers from existing runs)"
+    },
+    {
+      "expectation_verbatim": "no clear improvement; AUROC change close to zero or slightly negative. The smaller, age-restricted training sample works against any gain from specialisation, and Schuch et al. found no gain from race-specific models under a similar logic.",
+      "family": null,
+      "hyp_id": "A2-5",
+      "limit": "small training set with inherited hyperparameters; a negative result mixes 'less data' and 'specialisation'",
+      "method_hypothesis_md": "same folds and predictors; LightGBM refit per fold using only 65–74 training rows; out-of-fold scores for the held-out 65–74 rows; within-group AUROC compared with the pooled model's 65–74 AUROC (0.656, §4.6).",
+      "parameters": {
+        "E3_size_matched_control": "OFF (decision of Person B); option noted: +30 fits with 3 seeds only if the result is negative",
+        "asserts": "every 65-74 cohort row predicted exactly once; keys unique; per fold: training rows, women, overdue",
+        "cache": "a25_oof_{fingerprint}.parquet",
+        "contrasts": [
+          "age-specific - base_refit (primary, same pipeline)",
+          "age-specific - Phase-4 file (0.656; reference of the hypothesis md)"
+        ],
+        "fits": 10,
+        "hyperparameters": "identical to base_refit incl. random_state (assert), same 16 predictors, same folds",
+        "no_mixing": "no R1 comparison of age-specific and pooled scores (different scales)",
+        "prediction": "held-out 65-74 rows only",
+        "training": "training folds only, AGE_GROUP == '65-74' rows only",
+        "weighted": "unweighted and weighted"
+      },
+      "question": "Does a model trained only on women 65–74 rank this group better than the pooled model does?",
+      "reading_rule_verbatim": "a clear improvement (interval excludes 0, positive) would support aggregation (one pooled model fits 65–74 worse) as a contributing mechanism. No improvement does not rule out label noise or missing information (§4.6); it only excludes aggregation as the dominant driver. Exploratory; never \"significant\".",
+      "registry_level_range": "2-3",
+      "role": "EXPLORATORY-NEW",
+      "row_level": 2,
+      "title": "Age-specific model (aggregation)"
+    }
+  ],
+  "reason": "committed analyses of hypothesis_plan v1.0 section 6, expectations fixed on 27 Oct 2026 before computing; decisions of Person B on 27 Oct 2026: E2 yes (variant 'only 1 -> 0' and mirror table), E3 no, E4 as proposed (A2-2 row level 1, A2-5 row level 2)",
+  "registry_reference": {
+    "file": "registry.json",
+    "sha256": "ccce1acaadd119c981202f18aa83760602af36e1772af5c6851afa8154c9466c"
+  },
+  "rules": [
+    "roles: A2-1 and A2-4 DESCRIPTIVE; A2-2, A2-3, A2-5 EXPLORATORY-NEW",
+    "no p-values (p_boot and p_holm empty), only 95 % percentile intervals, never the word 'significant'",
+    "every results_long row carries exactly one integer level: A2-1 = 1, A2-2 = 1, A2-3 = 1, A2-4 = 1, A2-5 = 2; the registry keeps the ranges of the hypothesis md",
+    "DEV (B = 200) first, then FINAL (B = 2000); notes start with [DEV B=200] / [FINAL B=2000]; joint H00 draw of the stage (exception A2-1: own person draw for women outside the cohort)",
+    "H00-H04 and H99 are not changed; registry.json and registry_addendum_1.json unchanged; SHARED 1.1; no entries in F-GAP or F-DATA",
+    "stop rules: registry hash ccce1acaadd119c9..., addendum 1 hash, row counts H00 256, H01 944, H02 758, H03 626, H04 142, ALL 2584, acceptance test, cohort 9,322 / 7,967 and fingerprint must hold; otherwise stop and report",
+    "wording rules: hypothesis md section 9 / plan section 16; A2 results are 'data-informed, exploratory', never 'confirmed'"
+  ],
+  "status": "DRAFT (code lists of A2-1 pending the confirmation of the data dictionary, E1)"
+}

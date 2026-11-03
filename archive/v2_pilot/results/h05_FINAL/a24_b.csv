@@ -1,0 +1,10 @@
+dimension,group,FNR R4,bisection residual (point / mean over replicates in H01),FNR spread R4 (point)
+age,50-64,"0.625 [0.607, 0.643]",1,9.408434456958936e-05
+age,65-74,"0.625 [0.607, 0.642]",1,9.408434456958936e-05
+income,<200% FPL,"0.622 [0.603, 0.639]",2,5.489498589195119e-05
+income,≥200% FPL,"0.622 [0.603, 0.639]",2,5.489498589195119e-05
+race,Hispanic,"0.612 [0.595, 0.632]",0,0.002821869488536133
+race,Non-Hispanic White,"0.612 [0.597, 0.633]",0,0.002821869488536133
+race,Non-Hispanic Black,"0.612 [0.594, 0.632]",0,0.002821869488536133
+race,Non-Hispanic Asian,"0.610 [0.580, 0.628]",0,0.002821869488536133
+race,Non-Hispanic Other/Multiple,"0.612 [0.565, 0.625]",0,0.002821869488536133

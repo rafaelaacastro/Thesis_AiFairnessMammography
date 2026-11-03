@@ -1,0 +1,8 @@
+item,value
+predictors observed for every woman,"AGE, RACE_ETHNICITY, REGIONMEPS, POVCAT, FAMSIZE_GROUPED, NCHILD_GROUPED, COVERTYPE"
+dropped for separation,none
+final predictors (+ YEAR),"AGE, RACE_ETHNICITY, REGIONMEPS, POVCAT, FAMSIZE_GROUPED, NCHILD_GROUPED, COVERTYPE"
+converged (iterations),True (5)
+minimum / maximum p (cohort rows),0.3037 / 0.9326
+"effective sample size of 1/p weights (cohort rows, unclipped)","9,068 of 9,322"
+estimation,unpenalised logistic regression via IRLS with a 1e-6 ridge on the non-intercept coefficients as numerical guard only; refitted in every draw

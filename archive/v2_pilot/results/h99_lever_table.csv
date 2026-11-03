@@ -1,0 +1,6 @@
+intervention,age 65-74 − 50-64,income <200% − ≥200% FPL,Hispanic − NH White,cost: Δ sensitivity (pp),cost: Δ AUROC (pp)
+"Baseline A: global top 20 %, canonical Phase-4 OOF (H00/H01; reference of lever 3), level of the gap in pp","+26.2 [+21.9, +30.1]","-22.4 [-27.0, -17.8]","-17.2 [-23.2, -11.4]",-,-
+"Baseline B: base_refit (H02/H03; reference of levers 1 and 2), level of the gap in pp","+25.6 [+21.5, +29.8]","-22.1 [-26.7, -17.7]","-16.7 [-22.9, -11.1]",-,-
+"Lever 1 data: 25 % of Hispanic women remain in training, vs control (L1; relative to baseline B)",not tested,not tested,"-1.6 [-3.8, +0.8]","+0.1 [-0.6, +0.7]","-0.1 [-0.3, +0.1]"
+"Lever 2 variables: without RACE_ETHNICITY and POVCAT, vs base_refit (D1 noBOTH; relative to baseline B)","-2.6 [-5.1, -0.2]","+6.8 [+4.5, +9.6]","-3.3 [-6.6, +0.2]","-0.2 [-1.2, +0.8]","-1.2 [-1.8, -0.6]"
+"Lever 3 decision: equal-FNR thresholds R4 within the dimension, vs R1 (F1; relative to baseline A)","-26.2 [-30.1, -22.0]","+22.4 [+17.8, +27.0]","+17.3 [+11.2, +23.0]","age: -1.0 [-2.4, +0.3]; income: -0.6 [-1.9, +0.6]; race: +0.4 [-0.8, +1.1]",0 (scores unchanged)

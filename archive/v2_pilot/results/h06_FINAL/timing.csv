@@ -1,0 +1,10 @@
+step,seconds
+load + gates,0.4
+gates + snapshot,0.1
+A3-1,38.4
+"A3-2 (i), (ii)",8.8
+COVERTYPE coding,0.1
+A3-2 (iii),4.1
+A3-2 (iv),24.5
+write results,0.1
+total H06,76.7
