@@ -1,0 +1,19 @@
+estimand,dimension,group,q,p,q/p,"A1 floor max(0, 1 − q/p)",FNR under R1
+unweighted,age,50-64,0.258,0.251,1.028,0.000,0.537
+unweighted,age,65-74,0.108,0.193,0.560,0.440,0.765
+unweighted,income,<200% FPL,0.380,0.319,1.192,0.000,0.464
+unweighted,income,≥200% FPL,0.117,0.187,0.624,0.376,0.729
+unweighted,race,Hispanic,0.367,0.292,1.257,0.000,0.462
+unweighted,race,Non-Hispanic Asian,0.228,0.265,0.863,0.137,0.558
+unweighted,race,Non-Hispanic Black,0.197,0.218,0.905,0.095,0.645
+unweighted,race,Non-Hispanic Other/Multiple,0.302,0.292,1.034,0.000,0.525
+unweighted,race,Non-Hispanic White,0.155,0.211,0.735,0.265,0.662
+weighted,age,50-64,0.248,0.237,1.044,0.000,0.545
+weighted,age,65-74,0.107,0.192,0.556,0.444,0.772
+weighted,income,<200% FPL,0.426,0.317,1.342,0.000,0.424
+weighted,income,≥200% FPL,0.130,0.193,0.675,0.325,0.707
+weighted,race,Hispanic,0.352,0.268,1.310,0.000,0.464
+weighted,race,Non-Hispanic Asian,0.267,0.295,0.906,0.094,0.508
+weighted,race,Non-Hispanic Black,0.182,0.187,0.976,0.024,0.645
+weighted,race,Non-Hispanic Other/Multiple,0.315,0.294,1.072,0.000,0.486
+weighted,race,Non-Hispanic White,0.166,0.211,0.784,0.216,0.659

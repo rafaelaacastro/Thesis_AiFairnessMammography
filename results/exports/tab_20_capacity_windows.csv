@@ -1,0 +1,33 @@
+quotas,estimand,capacity,R4 − R1,95 % CI,Holm p,verdict
+age,unweighted,0.05,-0.005,[-0.017; 0.006],0.0020,equivalent
+age,unweighted,0.10,-0.020,[-0.033; -0.007],0.0610,not shown
+age,unweighted,0.15,-0.014,[-0.029; 0.001],0.0180,equivalent
+age,unweighted,0.20,-0.008,[-0.023; 0.007],0.0030,equivalent
+age,unweighted,0.25,+0.001,[-0.014; 0.017],0.0020,equivalent
+age,unweighted,0.30,-0.015,[-0.030; 0.002],0.0520,not shown
+age,unweighted,0.35,-0.012,[-0.027; 0.003],0.0200,equivalent
+age,unweighted,0.40,-0.016,[-0.029; -0.003],0.0380,equivalent
+age,weighted,0.05,-0.007,[-0.020; 0.006],7.9e-04,equivalent
+age,weighted,0.10,-0.022,[-0.038; -0.005],0.1718,not shown
+age,weighted,0.15,-0.007,[-0.025; 0.011],0.0126,equivalent
+age,weighted,0.20,-0.004,[-0.019; 0.011],0.0013,equivalent
+age,weighted,0.25,-0.018,[-0.037; 0.001],0.1718,not shown
+age,weighted,0.30,-0.014,[-0.034; 0.006],0.1683,not shown
+age,weighted,0.35,-0.011,[-0.029; 0.008],0.0662,not shown
+age,weighted,0.40,-0.010,[-0.030; 0.011],0.0822,not shown
+income,unweighted,0.05,-0.009,[-0.022; 0.003],0.0025,equivalent
+income,unweighted,0.10,-0.011,[-0.026; 0.004],0.0080,equivalent
+income,unweighted,0.15,-0.005,[-0.021; 0.011],0.0020,equivalent
+income,unweighted,0.20,-0.001,[-0.018; 0.016],0.0030,equivalent
+income,unweighted,0.25,-0.007,[-0.025; 0.011],0.0045,equivalent
+income,unweighted,0.30,-0.025,[-0.044; -0.007],0.3270,not shown
+income,unweighted,0.35,-0.038,[-0.060; -0.018],0.8085,not shown
+income,unweighted,0.40,-0.051,[-0.071; -0.029],0.9700,not shown
+income,weighted,0.05,-0.017,[-0.032; -0.002],0.0842,not shown
+income,weighted,0.10,-0.009,[-0.028; 0.010],0.0431,equivalent
+income,weighted,0.15,-0.003,[-0.022; 0.016],0.0088,equivalent
+income,weighted,0.20,+0.013,[-0.011; 0.036],0.1499,not shown
+income,weighted,0.25,-0.004,[-0.024; 0.015],0.0141,equivalent
+income,weighted,0.30,-0.014,[-0.035; 0.008],0.1683,not shown
+income,weighted,0.35,-0.033,[-0.055; -0.011],0.6113,not shown
+income,weighted,0.40,-0.045,[-0.065; -0.025],0.9286,not shown

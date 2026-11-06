@@ -1,0 +1,10 @@
+analysis_id,status,rows,groups (first six),reason
+B.a.1.year,not estimable,64,"Non-Hispanic Asian, Non-Hispanic Other/Multiple",group too small for the metric (fewer than the registered minimum of overdue women or of rows)
+B.a.12.a,not estimable,8,"65-74: 0to1 (simulation), 65-74: 1 -> 0 only (under-reporting) (analytic), 65-74: 1to0 (simulation), 65-74: sym (simulation)",group too small for the metric (fewer than the registered minimum of overdue women or of rows)
+B.a.2.b.year,not estimable,16,"Non-Hispanic Asian, Non-Hispanic Other/Multiple",group too small for the metric (fewer than the registered minimum of overdue women or of rows)
+C.1.inputs,not beneficial,4,"G (65-74): TP lost elsewhere per additional TP in G, G (65-74): extra contacts per additional TP in G",the option does not move the target in the intended direction
+C.1.inputs,undefined,6,"G (65-74): TP lost elsewhere per additional TP in G, G (65-74): extra contacts per additional TP in G",denominator is zero (no value exists)
+C.1.switch,not beneficial,2,"G (65-74): TP lost elsewhere per additional TP in G, G (65-74): extra contacts per additional TP in G",the option does not move the target in the intended direction
+C.1.switch,undefined,2,"G (65-74): TP lost elsewhere per additional TP in G, G (65-74): extra contacts per additional TP in G",denominator is zero (no value exists)
+C.2,already attained,4,65-74: contacts per regained TP_G,the target (gap reduction) is already attained without intervention
+C.2,undefined,2,65-74: contacts per regained TP_G (damaged),denominator is zero (no value exists)

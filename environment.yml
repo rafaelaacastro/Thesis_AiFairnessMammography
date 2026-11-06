@@ -9,7 +9,7 @@ dependencies:
   - pandas=2.3.3
   - scipy=1.17.1
   - scikit-learn=1.9.1
-  - pyarrow=23.0.1
+  - pyarrow=25.0.0  # installed version used for all stored results (pin adjusted from 23.0.1)
   - imbalanced-learn=0.14.2
   - matplotlib=3.11.2
   - ipykernel=7.3.0

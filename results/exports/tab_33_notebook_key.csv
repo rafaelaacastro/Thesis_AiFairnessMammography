@@ -1,0 +1,12 @@
+name,file,content
+N08,N08_endpoint_validity.ipynb,positive controls: damage to the scores and response of the endpoints (B.a.8)
+N10,(analysis contract `analyses/contracts/N10.md`),"analysis contract for the sensitivity analyses (rounding, capacity sweep, alternative model); computed in N15 and N18"
+N15,N15_cap_sensitivity.ipynb,"capacity sweep and conventions: round versus ceil, pooled versus per-fold capacity"
+N16,N16_ba5_option4.ipynb,option 4 (leaving out inputs) and the final Holm adjustment of the Mitigation family
+N17,N17_ba7_labelflip.ipynb,label flip with refit
+N18,N18_ext_lightgbm.ipynb,LightGBM with an extended lower search range
+N21,N21_handover_report.ipynb,report with the cross-inference intervals
+N22,N22_addendum_AB.ipynb,"2024 minus development, label-flip clarification, equivalence over capacity 5–40 %"
+N23,N23_addendum_CDE.ipynb,"origin of the age AUROC gap (predictor groups removed), positive controls for further groups, logistic regression"
+N26,N26_addendum2.ipynb,"inverse inclusion weights, decomposition of the weighted–unweighted difference, positive controls at other capacities, reference price, alternative margins, group placebo"
+N28,N28_team_results.ipynb,this file

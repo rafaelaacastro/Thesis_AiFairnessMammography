@@ -1,0 +1,12 @@
+step,restriction,2018,2020,2022,2018-2022,2024
+S0,all rows of the MEPS extract in the study years,"30,461","27,805","22,431","80,697","19,140"
+S1,even survey years (development years and test year),"30,461","27,805","22,431","80,697","19,140"
+S2,women,"15,867","14,547","11,823","42,237","9,957"
+S3,age 50–74,"4,834","4,846","4,232","13,912","3,471"
+S4,without prior breast cancer,"4,628","4,685","4,083","13,396","3,312"
+S5,after the registered exclusion by the variable CNBRES (target population),"4,566","4,579","3,987","13,132","3,253"
+S6,in the self-administered questionnaire universe,"4,067","3,476","2,790","10,333","2,648"
+S7,valid answer to the mammography question,"3,632","3,107","2,585","9,324","2,466"
+S8,of which with positive SAQ weight,"3,632","3,107","2,585","9,324","2,466"
+S9,after the rule on contradictory race/ethnicity labels (development years),"3,631","3,106","2,585","9,322",–
+S10,first valid row of each woman (analysis cohort; development years),"3,631","2,227","2,109","7,967",–

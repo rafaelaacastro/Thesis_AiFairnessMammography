@@ -1,0 +1,7 @@
+dimension,estimand,difference [95 % CI]
+age,unweighted,+0.000 [-0.008; 0.008]
+age,weighted,+0.002 [-0.010; 0.013]
+income,unweighted,-0.003 [-0.011; 0.004]
+income,weighted,+0.001 [-0.013; 0.014]
+race,unweighted,-0.010 [-0.020; 0.001]
+race,weighted,-0.012 [-0.026; 0.002]
