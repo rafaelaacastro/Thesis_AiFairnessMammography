@@ -6,6 +6,7 @@ folds. This module performs no data loading, fitting or output writing.
 """
 
 import numpy as np
+import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
@@ -28,6 +29,53 @@ OUTCOME_COL = "OVERDUE"
 ID_COL = "MEPSID"
 YEAR_COL = "YEAR"
 DEVELOPMENT_YEARS = (2018, 2020, 2022)
+DEVELOPMENT_COUNTS = {2018: 3631, 2020: 2227, 2022: 2109}
+
+
+def validate_development_cohort(data, fold_assignments, development_keys):
+    """Validate canonical development inputs and snapshot their outcomes/fixed folds."""
+    keys = [ID_COL, YEAR_COL]
+    identity = keys + [OUTCOME_COL, "fold"]
+    expected_n = sum(DEVELOPMENT_COUNTS.values())
+    assert set(identity).issubset(data.columns), "Missing development identity fields."
+    assert fold_assignments.columns.tolist() == keys + ["fold"], "Unexpected fold schema."
+    for frame in (data, fold_assignments, development_keys):
+        assert len(frame) == expected_n, "Expected exactly 7,967 development women."
+        assert frame[keys].notna().all().all(), "Missing development identifiers."
+        assert frame[ID_COL].is_unique, "Duplicate development women or fold assignments."
+        pd.testing.assert_frame_equal(
+            frame[keys].sort_values(keys).reset_index(drop=True),
+            development_keys[keys].sort_values(keys).reset_index(drop=True),
+            check_dtype=False,
+        )
+    assert data.groupby(YEAR_COL).size().to_dict() == DEVELOPMENT_COUNTS
+    assert data[OUTCOME_COL].isin([0, 1]).all(), "Missing or invalid development outcomes."
+    assert fold_assignments["fold"].notna().all(), "Missing fold assignments."
+    assert set(fold_assignments["fold"]) == set(range(N_SPLITS)), "Expected folds 0–9."
+    reference = data[keys + [OUTCOME_COL]].merge(
+        fold_assignments, on=keys, how="left", sort=False, validate="one_to_one",
+    )
+    pd.testing.assert_frame_equal(
+        data[identity].reset_index(drop=True), reference[identity], check_dtype=False,
+    )
+    return reference.copy(deep=True)
+
+
+def validate_oof_predictions(predictions, reference, prediction_col="prediction"):
+    """Check the export's unique women, canonical outcomes/folds and probability schema."""
+    keys = [ID_COL, YEAR_COL]
+    identity = keys + [OUTCOME_COL, "fold"]
+    assert predictions.columns.is_unique
+    assert set(predictions.columns) == set(identity + [prediction_col]), "Unexpected OOF schema."
+    assert len(predictions) == len(reference) == sum(DEVELOPMENT_COUNTS.values())
+    assert predictions[identity].notna().all().all(), "Missing OOF identifiers/outcomes/folds."
+    assert predictions[ID_COL].is_unique, "Expected one OOF prediction per development woman."
+    pd.testing.assert_frame_equal(
+        predictions[identity].sort_values(keys).reset_index(drop=True),
+        reference[identity].sort_values(keys).reset_index(drop=True),
+        check_dtype=False,
+    )
+    assert predictions[prediction_col].between(0, 1).all(), "Missing or invalid OOF probabilities."
 
 
 # Existing predictor groups from Notebook 08; identifiers and survey weights are excluded.
