@@ -89,7 +89,6 @@ ordinal = [
     "NCHILD_GROUPED",
     "HEALTH",
     "K6SUM_GROUPED",
-    "USCTRVLTIM_GROUPED",
 ]
 
 binary = [
@@ -105,6 +104,7 @@ categorical = [
     "HIDEG",
     "COVERTYPE",
     "SPKENGWELL",
+    "USCTRVLTIM_GROUPED",
 ]
 
 predictor_cols = (
@@ -149,11 +149,6 @@ ordinal_categories = [
         "3–4",
         "5–8",
         "9–24",
-    ],
-    [
-        "Less than 15 minutes",
-        "15 to 30 minutes",
-        "31 minutes or more",
     ],
 ]
 
