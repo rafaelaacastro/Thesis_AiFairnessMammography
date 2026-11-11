@@ -21,7 +21,6 @@ from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
 
 RANDOM_STATE = 42
 N_SPLITS = 10
-N_CONFIGS = 30
 
 PRIMARY_METRIC = "AUROC"
 
