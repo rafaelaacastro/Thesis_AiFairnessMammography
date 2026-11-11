@@ -462,68 +462,151 @@ def run_self_checks(n_bootstrap=200, random_state=RANDOM_STATE):
     return pd.DataFrame(results)
 
 
-# Printed in Notebook 16 (OOF mode, raw predictions), rounded to 4 decimals.
-NOTEBOOK16_VALUES = {
-    ("logistic_regression", "Unweighted"): {"AUROC": (0.6910, 0.6779, 0.7050), "Top 20% cut-off": 0.2995},
-    ("logistic_regression", "Weighted"): {"AUROC": (0.6878, 0.6707, 0.7050), "Top 20% cut-off": 0.2828},
-    ("random_forest", "Unweighted"): {"AUROC": (0.6936, 0.6808, 0.7075)},
-    ("random_forest", "Weighted"): {"AUROC": (0.6905, 0.6730, 0.7089)},
-}
-
-
 def check_matches_notebook16(
     fairness_df=None, algorithms=("logistic_regression", "random_forest"),
     n_bootstrap=ev.N_BOOTSTRAP, random_state=RANDOM_STATE,
+    evaluation_data="oof", results_dir=None,
 ):
-    """Whole-sample results vs Notebook 16 for the given algorithms.
+    """Check raw whole-sample results against current saved Notebook 16 files.
 
-    Notebook 16 printed values exist for logistic regression and random forest
-    only. Needs the saved OOF files in evaluation.ARTIFACT_DIR; run it in the
-    project environment. If fairness_df is given (development years only), its
-    <algorithm>_prediction columns must also equal the saved OOF predictions.
+    The comparison is aligned by model, evaluation mode, weighting, raw
+    probability version and metric definition. Development fairness predictions
+    are also checked against the canonical OOF files. Notebook 16 calibration
+    intercepts are intentionally not compared with the group calibration error
+    (mean predicted risk minus observed rate), because they are different
+    estimands. When the mode-specific Notebook 16 files do not exist, the
+    returned table records that limitation instead of using hardcoded values.
     """
-    unknown = sorted(set(algorithms) - {algorithm for algorithm, _ in NOTEBOOK16_VALUES})
-    assert not unknown, f"No Notebook 16 values for: {unknown}"
+    assert evaluation_data in {"oof", "test"}
+    results_dir = ev.DATA_DIR / "t5" if results_dir is None else results_dir
+    algorithms = tuple(algorithms)
+    assert algorithms, "At least one algorithm is required."
     results = []
 
-    def record(check, passed, detail):
-        results.append({"Check": check, "Passed": bool(passed), "Detail": detail})
-        assert passed, f"{check}: {detail}"
+    def record(check, passed, detail, comparable=True):
+        results.append({
+            "Check": check,
+            "Comparable": bool(comparable),
+            "Passed": bool(passed) if comparable else pd.NA,
+            "Detail": detail,
+        })
+        if comparable:
+            assert passed, f"{check}: {detail}"
 
+    frames = {}
     for algorithm in algorithms:
-        oof = ev.add_weights(ev.load_oof(algorithm))
+        column = f"{algorithm}_prediction"
+        if evaluation_data == "oof":
+            canonical = ev.add_weights(ev.load_oof(algorithm))
+            if fairness_df is not None:
+                merged = canonical.merge(
+                    fairness_df[ev.KEYS + [OUTCOME_COL, ev.WEIGHT_COL, column]],
+                    on=ev.KEYS, how="outer", sort=False, validate="one_to_one",
+                    suffixes=("", "_fairness"), indicator=True,
+                )
+                aligned = (
+                    merged["_merge"].eq("both").all()
+                    and merged[OUTCOME_COL].equals(merged[f"{OUTCOME_COL}_fairness"])
+                    and np.array_equal(
+                        merged[ev.WEIGHT_COL].to_numpy(),
+                        merged[f"{ev.WEIGHT_COL}_fairness"].to_numpy(),
+                    )
+                    and np.array_equal(merged["prediction"].to_numpy(), merged[column].to_numpy())
+                )
+                record(
+                    f"{algorithm}: fairness dataset = canonical OOF",
+                    aligned,
+                    f"{len(merged):,} rows matched exactly on {ev.KEYS}",
+                )
+            frames[algorithm] = canonical
+        else:
+            frame = ev.predict_test(algorithm) if fairness_df is None else fairness_df[
+                ev.KEYS + [OUTCOME_COL, ev.WEIGHT_COL, column]
+            ].rename(columns={column: "prediction"})
+            assert frame[YEAR_COL].eq(ev.TEST_YEAR).all()
+            frames[algorithm] = frame
 
-        if fairness_df is not None:
-            column = f"{algorithm}_prediction"
-            merged = oof.merge(
-                fairness_df[ev.KEYS + [OUTCOME_COL, ev.WEIGHT_COL, column]],
-                on=ev.KEYS, how="outer", sort=False, validate="one_to_one",
-                suffixes=("", "_fairness"), indicator=True,
-            )
-            aligned = (
-                merged["_merge"].eq("both").all()
-                and merged[OUTCOME_COL].equals(merged[f"{OUTCOME_COL}_fairness"])
-                and np.allclose(merged[ev.WEIGHT_COL], merged[f"{ev.WEIGHT_COL}_fairness"])
-                and np.allclose(merged["prediction"], merged[column], rtol=0, atol=1e-12)
-            )
-            record(f"{algorithm}: fairness dataset = saved OOF", aligned,
-                   f"{len(merged):,} rows matched on {ev.KEYS}")
+    discrimination_path = results_dir / f"discrimination_{evaluation_data}.csv"
+    operating_path = results_dir / f"operating_points_{evaluation_data}.csv"
+    if not discrimination_path.is_file() or not operating_path.is_file():
+        missing = [
+            str(path.relative_to(ev.PROJECT_ROOT))
+            for path in (discrimination_path, operating_path) if not path.is_file()
+        ]
+        record(
+            f"Notebook 16 {evaluation_data} result files available",
+            False,
+            f"No direct saved-result comparison: missing {missing}",
+            comparable=False,
+        )
+        return pd.DataFrame(results)
 
+    saved_discrimination = pd.read_csv(discrimination_path)
+    saved_operating = pd.read_csv(operating_path)
+    discrimination_fields = [
+        "AUROC", "AUROC CI lower", "AUROC CI upper",
+        "AUPRC", "AUPRC CI lower", "AUPRC CI upper", "Prevalence",
+    ]
+    operating_fields = [
+        "Cutoff", "% flagged", "Sensitivity", "Specificity", "Precision", "F1", "FNR",
+    ]
+
+    for algorithm, frame in frames.items():
+        y_true = frame[OUTCOME_COL].to_numpy()
+        y_prob = frame["prediction"].to_numpy()
+        groups = frame[ID_COL].to_numpy()
         for weighting, weight_col in (("Unweighted", None), ("Weighted", ev.WEIGHT_COL)):
-            operating_diff, auroc_diff, whole = _compare_with_evaluation(
-                oof, "prediction", weight_col, n_bootstrap, random_state,
+            weights = None if weight_col is None else frame[weight_col].to_numpy()
+            current = ev.discrimination(
+                y_true, y_prob, sample_weight=weights, groups=groups,
+                n_bootstrap=n_bootstrap, random_state=random_state,
+            ).set_index("Metric")
+            current_discrimination = np.asarray([
+                current.loc["AUROC", "Estimate"],
+                current.loc["AUROC", "CI lower"],
+                current.loc["AUROC", "CI upper"],
+                current.loc["AUPRC", "Estimate"],
+                current.loc["AUPRC", "CI lower"],
+                current.loc["AUPRC", "CI upper"],
+                np.average(y_true, weights=weights),
+            ], dtype=float)
+            saved_row = saved_discrimination.loc[
+                saved_discrimination["Model"].eq(algorithm)
+                & saved_discrimination["Weighting"].eq(weighting)
+            ]
+            assert len(saved_row) == 1, f"Missing unique Notebook 16 discrimination row for {algorithm}, {weighting}."
+            saved_values = saved_row[discrimination_fields].apply(pd.to_numeric, errors="raise").to_numpy(dtype=float)[0]
+            max_difference = float(np.max(np.abs(current_discrimination - saved_values)))
+            record(
+                f"{algorithm} ({weighting}): raw discrimination = Notebook 16 {evaluation_data}",
+                np.allclose(current_discrimination, saved_values, rtol=0, atol=1e-12),
+                f"maximum absolute difference {max_difference:.2e}",
             )
-            record(f"{algorithm} ({weighting}): = evaluation.py", operating_diff < 1e-12 and auroc_diff == 0,
-                   f"operating points {operating_diff:.1e}; AUROC and CI {auroc_diff:.1e}")
 
-            printed = NOTEBOOK16_VALUES[(algorithm, weighting)]
-            ours = tuple(whole.loc["AUROC", ["Estimate", "CI lower", "CI upper"]].round(4))
-            matches = ours == printed["AUROC"]
-            detail = f"AUROC {ours} vs printed {printed['AUROC']}"
-            if "Top 20% cut-off" in printed:
-                cutoff = round(whole["Cutoff"].iloc[0], 4)
-                matches = matches and cutoff == printed["Top 20% cut-off"]
-                detail += f"; cut-off {cutoff} vs {printed['Top 20% cut-off']}"
-            record(f"{algorithm} ({weighting}): = Notebook 16 printed values", matches, detail)
+            current_operating = ev.operating_points(
+                y_true, y_prob, threshold=0.5, sample_weight=weights, top_fractions=(TOP_FRACTION,),
+            ).loc[lambda table: table["Rule"].eq("Top 20%")].copy()
+            current_operating["FNR"] = 1 - current_operating["Sensitivity"]
+            saved_row = saved_operating.loc[
+                saved_operating["Model"].eq(algorithm)
+                & saved_operating["Weighting"].eq(weighting)
+                & saved_operating["Version"].eq("Raw")
+                & saved_operating["Rule"].eq("Top 20%")
+            ]
+            assert len(current_operating) == len(saved_row) == 1, (
+                f"Missing unique Notebook 16 Top 20% row for {algorithm}, {weighting}."
+            )
+            current_values = current_operating[operating_fields].apply(
+                pd.to_numeric, errors="raise"
+            ).to_numpy(dtype=float)[0]
+            saved_values = saved_row[operating_fields].apply(
+                pd.to_numeric, errors="raise"
+            ).to_numpy(dtype=float)[0]
+            max_difference = float(np.max(np.abs(current_values - saved_values)))
+            record(
+                f"{algorithm} ({weighting}): raw Top 20% = Notebook 16 {evaluation_data}",
+                np.allclose(current_values, saved_values, rtol=0, atol=1e-12),
+                f"maximum absolute difference {max_difference:.2e}",
+            )
 
     return pd.DataFrame(results)
