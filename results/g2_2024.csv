@@ -1,0 +1,9 @@
+estimand,group,ref,min detectable FNR gap (G2)
+unweighted,65-74,50-64,0.13259921876520017
+unweighted,<200% FPL,≥200% FPL,0.12662993806864314
+unweighted,Hispanic,Non-Hispanic White,0.16177954927184365
+unweighted,Non-Hispanic Black,Non-Hispanic White,0.18688476273095214
+weighted,65-74,50-64,0.18258891175718456
+weighted,<200% FPL,≥200% FPL,0.1474624113242751
+weighted,Hispanic,Non-Hispanic White,0.2341678713435028
+weighted,Non-Hispanic Black,Non-Hispanic White,0.22299397463326984

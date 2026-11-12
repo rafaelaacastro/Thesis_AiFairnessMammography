@@ -1,0 +1,194 @@
+{
+ "unweighted": {
+  "age": {
+   "R3_prevalence": {
+    "50-64": 0.25112751127511274,
+    "65-74": 0.19294269990288118
+   },
+   "R4_shares": {
+    "50-64": 0.5863151286880101,
+    "65-74": 0.41368487131198994
+   },
+   "R4_f_star": 0.6163265306122441
+  },
+  "income": {
+   "R3_prevalence": {
+    "<200% FPL": 0.31892106307021023,
+    "\u2265200% FPL": 0.18674256334924716
+   },
+   "R4_shares": {
+    "<200% FPL": 0.36118090452261303,
+    "\u2265200% FPL": 0.6388190954773869
+   },
+   "R4_f_star": 0.6224188790560462
+  },
+  "race": {
+   "R3_prevalence": {
+    "Hispanic": 0.2919831223628692,
+    "Non-Hispanic Asian": 0.2646239554317549,
+    "Non-Hispanic Black": 0.21797004991680533,
+    "Non-Hispanic Other/Multiple": 0.29207920792079206,
+    "Non-Hispanic White": 0.2109982068141064
+   },
+   "R4_shares": {
+    "Hispanic": 0.15786163522012578,
+    "Non-Hispanic Asian": 0.04402515723270441,
+    "Non-Hispanic Black": 0.15849056603773584,
+    "Non-Hispanic Other/Multiple": 0.03018867924528302,
+    "Non-Hispanic White": 0.6094339622641509
+   },
+   "R4_f_star": 0.6118980169971662
+  },
+  "lambda_5": {
+   "status": "ok",
+   "lambda": 0.22,
+   "gap_train_base": 0.25367073003698126,
+   "gap_train_after": 0.2013381728530338,
+   "planned": -0.05
+  },
+  "expand_5": {
+   "status": "ok",
+   "share": 0.03949498219488508,
+   "n_extra_train": 122,
+   "gap_train_base": 0.25367073003698126,
+   "gap_train_after": 0.20333515956718262,
+   "planned": -0.05
+  },
+  "lambda_10": {
+   "status": "ok",
+   "lambda": 0.45,
+   "gap_train_base": 0.25367073003698126,
+   "gap_train_after": 0.15317764689768532,
+   "planned": -0.1
+  },
+  "expand_10": {
+   "status": "ok",
+   "share": 0.07057300097118809,
+   "n_extra_train": 218,
+   "gap_train_base": 0.25367073003698126,
+   "gap_train_after": 0.15299958909738398,
+   "planned": -0.1
+  },
+  "lambda_full": {
+   "status": "ok",
+   "lambda": 0.98,
+   "gap_train_base": 0.25367073003698126,
+   "gap_train_after": 0.0036173126968908065,
+   "planned": -0.24867073003698126
+  },
+  "expand_full": {
+   "status": "ok",
+   "share": 0.2010359339592101,
+   "n_extra_train": 621,
+   "gap_train_base": 0.25367073003698126,
+   "gap_train_after": 0.0036707300369812623,
+   "planned": -0.24867073003698126
+  },
+  "switch": {
+   "model": "random_forest",
+   "recall_G_train": {
+    "logistic_regression": 0.2197986577181208,
+    "lightgbm": 0.2365771812080537,
+    "xgboost": 0.22315436241610742,
+    "random_forest": 0.24832214765100669,
+    "catboost": 0.2348993288590604
+   }
+  }
+ },
+ "weighted": {
+  "age": {
+   "R3_prevalence": {
+    "50-64": 0.23737286203605454,
+    "65-74": 0.1924824884718143
+   },
+   "R4_shares": {
+    "50-64": 0.6137413706632098,
+    "65-74": 0.38625862933679017
+   },
+   "R4_f_star": 0.6120731303020677
+  },
+  "income": {
+   "R3_prevalence": {
+    "<200% FPL": 0.31735012965693354,
+    "\u2265200% FPL": 0.19263137412088777
+   },
+   "R4_shares": {
+    "<200% FPL": 0.2770601148000493,
+    "\u2265200% FPL": 0.7229398851999508
+   },
+   "R4_f_star": 0.6033445043184213
+  },
+  "race": {
+   "R3_prevalence": {
+    "Hispanic": 0.2684724070765938,
+    "Non-Hispanic Asian": 0.29454517383195533,
+    "Non-Hispanic Black": 0.18658057141529746,
+    "Non-Hispanic Other/Multiple": 0.294217596087379,
+    "Non-Hispanic White": 0.21145022806565336
+   },
+   "R4_shares": {
+    "Hispanic": 0.12682780482085912,
+    "Non-Hispanic Asian": 0.05279754445602183,
+    "Non-Hispanic Black": 0.12356045276013579,
+    "Non-Hispanic Other/Multiple": 0.032169077481234175,
+    "Non-Hispanic White": 0.6646451204817491
+   },
+   "R4_f_star": 0.6115747483567675
+  },
+  "lambda_5": {
+   "status": "ok",
+   "lambda": 0.23,
+   "gap_train_base": 0.23894026483492015,
+   "gap_train_after": 0.1877374096741644,
+   "planned": -0.05
+  },
+  "expand_5": {
+   "status": "ok",
+   "share": 0.03379929335619047,
+   "n_extra_train": 129,
+   "gap_train_base": 0.23894026483492015,
+   "gap_train_after": 0.18671446163167238,
+   "planned": -0.05
+  },
+  "lambda_10": {
+   "status": "ok",
+   "lambda": 0.4,
+   "gap_train_base": 0.23894026483492015,
+   "gap_train_after": 0.1363211419040371,
+   "planned": -0.1
+  },
+  "expand_10": {
+   "status": "ok",
+   "share": 0.06839739739729661,
+   "n_extra_train": 273,
+   "gap_train_base": 0.23894026483492015,
+   "gap_train_after": 0.13876451026334669,
+   "planned": -0.1
+  },
+  "lambda_full": {
+   "status": "ok",
+   "lambda": 0.99,
+   "gap_train_base": 0.23894026483492015,
+   "gap_train_after": 0.003524524657712802,
+   "planned": -0.23394026483492014
+  },
+  "expand_full": {
+   "status": "ok",
+   "share": 0.1867820030601033,
+   "n_extra_train": 676,
+   "gap_train_base": 0.23894026483492015,
+   "gap_train_after": 0.003691188016164859,
+   "planned": -0.23394026483492014
+  },
+  "switch": {
+   "model": "random_forest",
+   "recall_G_train": {
+    "logistic_regression": 0.22074654485131828,
+    "lightgbm": 0.23005788982567155,
+    "xgboost": 0.22134142723228578,
+    "random_forest": 0.23267974303226058,
+    "catboost": 0.2186314854848389
+   }
+  }
+ }
+}

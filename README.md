@@ -17,7 +17,7 @@ Women aged 50–74 (MEPS, self-administered questionnaire). The analysis asks wh
 | `21_fairness_policies_and_sensitivity` | group-aware policies and oracle options, endpoint validity, addenda, utility, label noise, capacity, ablation, representation | A |
 | `22_fairness_addenda_and_model_overlap` | LightGBM search edge, further addenda, levels and model overlap | A |
 | `23_fairness_other_models_and_claims` | other models as main model, the ten tests with five models, claims table, limitations | A |
-| `24_test_year_2024` | test year: **locked**, see below | A, C |
+| `24_test_year_2024` | test year 2024: evaluation against the expectations, see below | A, C |
 
 ## Other folders
 
@@ -33,9 +33,9 @@ Women aged 50–74 (MEPS, self-administered questionnaire). The analysis asks wh
 
 **`REPRODUCTION.md` says which files are needed to read, re-run and extend which notebook, what the registry and the library notebooks are, and what is not tracked.**
 
-## Test year 2024: locked
+## Test year 2024: evaluated
 
-The test year is not read by any notebook before `24_test_year_2024`. It runs once, after authorisation by B/P and with a release file `nested_cv_fairness_support/registry/stage6_release.json` written by the project lead. The final models (`saved_runs/final_models/`) exist and are not applied to 2024.
+The test year was read by no notebook before `24_test_year_2024`. It was evaluated with the release file `nested_cv_fairness_support/registry/stage6_release.json` (written by the project lead, B/P), after the expectations (`docs/stage6/21_expectations_2024.md`, hash in the release file) and the policy parameters (`results/stage6_artifacts/`, hash recorded) were fixed. The evaluation and its addendum are recorded in `results/results_long_2024.parquet`, `results_long_2024_addendum.parquet`, `access_log_2024*.json` and `stage6_release_used.json`; the release is closed. The final models (`saved_runs/final_models/`) were applied to 2024 once for this evaluation; nothing was changed afterwards.
 
 ## Data and environment
 
