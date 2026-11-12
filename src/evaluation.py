@@ -1,10 +1,17 @@
-"""Shared evaluation for the T3.1 models (roadmap T4.3 and T5.1-T5.5).
+"""Shared evaluation for the canonical nested-CV models.
 
-Loaders read the saved artifacts from Notebooks 10-14 and always align on
-MEPSID + YEAR, never on row order. Metric functions take y_true, y_prob and an
-optional sample_weight, and return tidy DataFrames. Bootstrap CIs use fixed
-seeds; pass groups (e.g. MEPSID) to resample whole women rather than rows and
-to make the CIs independent of row order.
+The OOF loader reads only ``results/models/oof_scores.parquet`` and validates
+it against the canonical manifest and modelling dataset through keyed joins.
+It never falls back to the ordinary post-selection OOF files. Test-year
+prediction likewise requires the nested-selected full-development pipeline.
+
+Metric functions take y_true, y_prob and an optional sample_weight, and return
+tidy DataFrames. Bootstrap CIs use fixed seeds; pass groups (e.g. MEPSID) to
+resample whole women rather than rows and to make the CIs independent of row
+order. The agreed primary downstream convention is 2,000 person-bootstrap
+draws with seed 20261104, conditional on fixed scores and a fixed contact
+allocation. Existing defaults remain unchanged here for compatibility. BRR is
+reserved for separately validated survey-design-aware inference.
 """
 
 from pathlib import Path
@@ -27,43 +34,79 @@ from src.modelling_utils import (
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data" / "processed"
 DATA_PATH = DATA_DIR / "model_ready_dataset.csv.gz"
-ARTIFACT_DIR = DATA_DIR / "model_development_results"
+NESTED_OOF_PATH = PROJECT_ROOT / "results" / "models" / "oof_scores.parquet"
+FOLD_MANIFEST_PATH = PROJECT_ROOT / "results" / "models" / "fold_manifest.parquet"
+FINAL_MODEL_DIR = PROJECT_ROOT / "nested_cv_fairness_support" / "saved_runs" / "final_models"
+
+# Compatibility alias for callers that inspect the model directory. It no
+# longer points to the ordinary post-selection artifacts.
+ARTIFACT_DIR = FINAL_MODEL_DIR
 
 KEYS = [ID_COL, YEAR_COL]
 WEIGHT_COL = "SAQWEIGHT"
 OOF_COLUMNS = [ID_COL, YEAR_COL, OUTCOME_COL, "fold", "prediction"]
+NESTED_OOF_COLUMNS = ["row_id", ID_COL, YEAR_COL, "outer_fold", "family", "score"]
+MANIFEST_COLUMNS = ["person_id", "row_id", "year", "outer_fold", "inner_fold"]
+MODEL_FAMILIES = (
+    "logistic_regression", "catboost", "xgboost", "random_forest", "lightgbm",
+)
+EXPECTED_DEVELOPMENT_N = 7_967
 
 N_BOOTSTRAP = 1000
+PRIMARY_BOOTSTRAP_DRAWS = 2000
+PRIMARY_BOOTSTRAP_RANDOM_STATE = 20261104
 CI_LEVEL = 0.95
 CLIP = 1e-6
 TOP_FRACTIONS = (0.10, 0.20, 0.30)
 DECISION_THRESHOLDS = np.round(np.arange(0.05, 0.50 + 1e-9, 0.01), 2)
 
-# Notebook 13 naming is the default; Notebook 10 saved the benchmark under its own names.
-ARTIFACT_FILES = {
-    "logistic_regression": (
-        "logistic_regression_benchmark.joblib",
-        "logistic_regression_benchmark_oof_predictions.csv.gz",
-    ),
-}
-
-
 # Loaders
 
+def _validate_algorithm(algorithm):
+    if algorithm not in MODEL_FAMILIES:
+        raise ValueError(
+            f"Unknown algorithm {algorithm!r}; expected one of {MODEL_FAMILIES}."
+        )
+
+
+def _person_id(values, label):
+    ids = pd.Series(values, copy=False).astype("string").str.strip()
+    if ids.isna().any() or not ids.str.fullmatch(r"\d+").all():
+        raise ValueError(f"{label} must contain non-missing numeric person identifiers.")
+    ids = ids.str.zfill(10)
+    if not ids.str.fullmatch(r"\d{10}").all():
+        raise ValueError(f"{label} must contain ten-character person identifiers.")
+    return ids
+
+
+def _final_model_path(algorithm):
+    _validate_algorithm(algorithm)
+    return FINAL_MODEL_DIR / f"{algorithm}.joblib"
+
+
 def _artifact_paths(algorithm):
-    """Return (model_path, oof_path) for an algorithm."""
-    model_file, oof_file = ARTIFACT_FILES.get(
-        algorithm,
-        (f"{algorithm}_model.joblib", f"{algorithm}_oof_predictions.csv.gz"),
-    )
-    return ARTIFACT_DIR / algorithm / model_file, ARTIFACT_DIR / algorithm / oof_file
+    """Compatibility helper returning the nested model and shared OOF paths."""
+    return _final_model_path(algorithm), NESTED_OOF_PATH
 
 
-def available_algorithms(candidates):
-    """Return the candidates whose model and OOF files both exist."""
+def available_algorithms(candidates=None, require_models=False):
+    """Return approved families with canonical OOF scores and, optionally, models."""
+    candidates = MODEL_FAMILIES if candidates is None else tuple(candidates)
+    unexpected = sorted(set(candidates) - set(MODEL_FAMILIES))
+    if unexpected:
+        raise ValueError(f"Unexpected model families: {unexpected}.")
+    if not NESTED_OOF_PATH.is_file():
+        print(f"Canonical nested OOF file is missing: {NESTED_OOF_PATH}")
+        return []
+
+    families = set(pd.read_parquet(NESTED_OOF_PATH, columns=["family"])["family"])
     available = []
     for algorithm in candidates:
-        missing = [path.name for path in _artifact_paths(algorithm) if not path.exists()]
+        missing = []
+        if algorithm not in families:
+            missing.append("nested OOF scores")
+        if require_models and not _final_model_path(algorithm).is_file():
+            missing.append(f"{algorithm}.joblib")
         if missing:
             print(f"Skipping {algorithm}: missing {', '.join(missing)}")
         else:
@@ -71,32 +114,95 @@ def available_algorithms(candidates):
     return available
 
 
-def load_oof(algorithm):
-    """Load saved out-of-fold predictions for the development years."""
-    _, oof_path = _artifact_paths(algorithm)
-    assert oof_path.exists(), f"Missing OOF predictions: {oof_path}"
+def load_oof(algorithm, include_row_id=False):
+    """Load one family's canonical nested OOF scores through keyed validation."""
+    _validate_algorithm(algorithm)
+    if not NESTED_OOF_PATH.is_file():
+        raise FileNotFoundError(f"Canonical nested OOF file not found: {NESTED_OOF_PATH}")
+    if not FOLD_MANIFEST_PATH.is_file():
+        raise FileNotFoundError(f"Canonical fold manifest not found: {FOLD_MANIFEST_PATH}")
 
-    oof = pd.read_csv(oof_path)
-    prediction_column_aliases = {
-        "catboost": {"predicted_probability": "prediction"},
-        "xgboost": {"p_oof": "prediction"},
-    }
-    oof = oof.rename(columns=prediction_column_aliases.get(algorithm, {}))
-    columns_are_unique = oof.columns.is_unique
-    if (
-        columns_are_unique
-        and len(oof.columns) == len(OOF_COLUMNS)
-        and set(oof.columns) == set(OOF_COLUMNS)
-    ):
-        oof = oof[OOF_COLUMNS]
-    assert oof.columns.tolist() == OOF_COLUMNS, f"Unexpected OOF columns for {algorithm}."
-    oof[YEAR_COL] = oof[YEAR_COL].astype(int)
+    all_oof = pd.read_parquet(NESTED_OOF_PATH)
+    if not all_oof.columns.is_unique or set(all_oof.columns) != set(NESTED_OOF_COLUMNS):
+        raise ValueError(
+            f"Unexpected nested OOF schema: {all_oof.columns.tolist()}; "
+            f"expected {NESTED_OOF_COLUMNS}."
+        )
+    all_oof = all_oof[NESTED_OOF_COLUMNS]
+    if set(all_oof["family"]) != set(MODEL_FAMILIES):
+        raise ValueError("Nested OOF file must contain exactly the five approved model families.")
+    counts = all_oof.groupby("family", sort=False).size().to_dict()
+    if counts != {family: EXPECTED_DEVELOPMENT_N for family in MODEL_FAMILIES}:
+        raise ValueError(f"Unexpected nested OOF family counts: {counts}.")
+    if all_oof.duplicated(["family", "row_id"]).any():
+        raise ValueError("Duplicate family-row_id entries in the nested OOF file.")
+    if all_oof.duplicated(["family", ID_COL, YEAR_COL]).any():
+        raise ValueError("Duplicate family-person-year entries in the nested OOF file.")
+    scores = pd.to_numeric(all_oof["score"], errors="coerce").to_numpy(dtype=float)
+    if not np.isfinite(scores).all() or not ((scores >= 0) & (scores <= 1)).all():
+        raise ValueError("Nested OOF scores must be finite probabilities in [0, 1].")
 
-    assert not oof.duplicated(KEYS).any(), "Duplicate woman-year observations."
-    assert oof[YEAR_COL].isin(DEVELOPMENT_YEARS).all(), "OOF predictions must exclude the test year."
-    assert oof[OUTCOME_COL].isin([0, 1]).all(), "The outcome must be non-missing and binary."
-    assert oof["prediction"].between(0, 1).all(), "Predictions must lie in [0, 1]."
-    return oof
+    manifest = pd.read_parquet(FOLD_MANIFEST_PATH)
+    if manifest.columns.tolist() != MANIFEST_COLUMNS:
+        raise ValueError(
+            f"Unexpected fold-manifest schema: {manifest.columns.tolist()}; "
+            f"expected {MANIFEST_COLUMNS}."
+        )
+    if len(manifest) != EXPECTED_DEVELOPMENT_N:
+        raise ValueError(f"Expected {EXPECTED_DEVELOPMENT_N:,} manifest rows; found {len(manifest):,}.")
+    if manifest["row_id"].duplicated().any() or manifest["person_id"].duplicated().any():
+        raise ValueError("The fold manifest must contain unique row_id and person_id values.")
+    manifest = manifest.copy()
+    manifest["_person_id"] = _person_id(manifest["person_id"], "manifest person_id")
+
+    family_oof = all_oof.loc[all_oof["family"].eq(algorithm)].copy()
+    family_oof["_person_id"] = _person_id(family_oof[ID_COL], "nested OOF MEPSID")
+    aligned = family_oof.merge(
+        manifest[["row_id", "_person_id", "year", "outer_fold"]],
+        on="row_id", how="outer", sort=False, validate="one_to_one",
+        suffixes=("_oof", "_manifest"), indicator=True,
+    )
+    if not aligned["_merge"].eq("both").all() or len(aligned) != EXPECTED_DEVELOPMENT_N:
+        raise ValueError("Nested OOF row_id coverage does not exactly match the fold manifest.")
+    if not aligned["_person_id_oof"].eq(aligned["_person_id_manifest"]).all():
+        raise ValueError("Nested OOF identifiers disagree with the fold manifest.")
+    if not aligned[YEAR_COL].eq(aligned["year"]).all():
+        raise ValueError("Nested OOF years disagree with the fold manifest.")
+    if not aligned["outer_fold_oof"].eq(aligned["outer_fold_manifest"]).all():
+        raise ValueError("Nested OOF outer folds disagree with the fold manifest.")
+    if aligned[YEAR_COL].eq(TEST_YEAR).any() or not aligned[YEAR_COL].isin(DEVELOPMENT_YEARS).all():
+        raise ValueError("Nested OOF predictions must contain development years only.")
+
+    model_data = _load_model_data()
+    development = model_data.loc[model_data[YEAR_COL].isin(DEVELOPMENT_YEARS)].copy()
+    if len(development) != EXPECTED_DEVELOPMENT_N or not development[ID_COL].is_unique:
+        raise ValueError("Canonical development data must contain exactly 7,967 unique women.")
+    development["_person_id"] = _person_id(development[ID_COL], "model-ready MEPSID")
+    development = development[["_person_id", YEAR_COL, OUTCOME_COL]]
+    aligned = aligned.merge(
+        development, left_on=["_person_id_oof", YEAR_COL],
+        right_on=["_person_id", YEAR_COL], how="outer", sort=False,
+        validate="one_to_one", indicator="_data_merge",
+    )
+    if not aligned["_data_merge"].eq("both").all() or len(aligned) != EXPECTED_DEVELOPMENT_N:
+        raise ValueError("Nested OOF identifiers and years do not exactly match the model-ready data.")
+    if not aligned[OUTCOME_COL].isin([0, 1]).all():
+        raise ValueError("Canonical development outcomes must be non-missing and binary.")
+
+    aligned = aligned.sort_values("row_id").reset_index(drop=True)
+    result = pd.DataFrame({
+        ID_COL: aligned[ID_COL],
+        YEAR_COL: aligned[YEAR_COL].astype(int),
+        OUTCOME_COL: aligned[OUTCOME_COL].astype(int),
+        "fold": aligned["outer_fold_oof"].astype(int),
+        "prediction": aligned["score"].astype(float),
+    })
+    if include_row_id:
+        result["row_id"] = aligned["row_id"].astype(int)
+    expected_columns = OOF_COLUMNS + (["row_id"] if include_row_id else [])
+    if result.columns.tolist() != expected_columns:
+        raise AssertionError("Internal error constructing the canonical OOF return schema.")
+    return result
 
 
 def _load_model_data():
@@ -107,9 +213,14 @@ def _load_model_data():
 
 
 def predict_test(algorithm):
-    """Score the 2024 held-out year with the saved pipeline."""
-    model_path, _ = _artifact_paths(algorithm)
-    assert model_path.exists(), f"Missing model: {model_path}"
+    """Score 2024 only with the nested-selected full-development pipeline."""
+    model_path = _final_model_path(algorithm)
+    if not model_path.is_file():
+        raise FileNotFoundError(
+            "Nested-selected final model is unavailable: "
+            f"{model_path}. Run the approved final-refit stage; ordinary model files "
+            "under data/processed/model_development_results are not accepted."
+        )
 
     test = _load_model_data()
     test = test.loc[test[YEAR_COL].eq(TEST_YEAR)].reset_index(drop=True)
@@ -286,8 +397,83 @@ def _confusion(y_true, flagged, weights):
     return tp, fp, fn, tn
 
 
+def capacity_k(n_rows, fraction):
+    """Return half-up ``fraction * n_rows``, matching the reference convention."""
+    if not isinstance(n_rows, (int, np.integer)) or n_rows < 0:
+        raise ValueError("n_rows must be a non-negative integer.")
+    if not np.isfinite(fraction) or not 0 <= fraction <= 1:
+        raise ValueError("fraction must be finite and lie in [0, 1].")
+    return int(np.floor(round(float(fraction) * int(n_rows), 9) + 0.5))
+
+
+def select_top_capacity(scores, row_ids, fraction, sample_weight=None):
+    """Select a deterministic highest-risk prefix under a global capacity.
+
+    Unweighted selection contains exactly ``capacity_k(N, fraction)`` rows.
+    Weighted selection contains the longest highest-risk prefix whose cumulative
+    weight does not exceed ``fraction * total_weight``. Scores are ordered
+    descending and ties are broken by ascending canonical ``row_id``.
+
+    The returned allocation is intended to remain fixed while uncertainty in
+    its performance is evaluated. BRR inference is handled separately.
+    """
+    scores = np.asarray(scores, dtype=float)
+    row_ids = np.asarray(row_ids)
+    if scores.ndim != 1 or row_ids.ndim != 1 or len(scores) != len(row_ids):
+        raise ValueError("scores and row_ids must be one-dimensional arrays of equal length.")
+    if not np.isfinite(scores).all():
+        raise ValueError("scores must be finite.")
+    if pd.isna(row_ids).any() or len(np.unique(row_ids)) != len(row_ids):
+        raise ValueError("row_ids must be non-missing and unique.")
+    if not np.isfinite(fraction) or not 0 <= fraction <= 1:
+        raise ValueError("fraction must be finite and lie in [0, 1].")
+
+    order = np.lexsort((row_ids, -scores))
+    selected = np.zeros(len(scores), dtype=bool)
+
+    if sample_weight is None:
+        n_selected = capacity_k(len(scores), fraction)
+        selected[order[:n_selected]] = True
+        total_weight = float(len(scores))
+        selected_weight = float(n_selected)
+        budget = float(fraction * total_weight)
+    else:
+        weights = np.asarray(sample_weight, dtype=float)
+        if weights.ndim != 1 or len(weights) != len(scores):
+            raise ValueError("sample_weight must be one-dimensional and match scores.")
+        if not np.isfinite(weights).all() or (weights <= 0).any():
+            raise ValueError("sample_weight must contain finite positive values.")
+        ranked_weights = weights[order]
+        total_weight = float(ranked_weights.sum())
+        budget = float(fraction * total_weight)
+        cumulative = np.cumsum(ranked_weights)
+        n_selected = int(np.searchsorted(cumulative, budget, side="right"))
+        selected[order[:n_selected]] = True
+        selected_weight = float(weights[selected].sum())
+        if selected_weight > budget:
+            raise AssertionError("Weighted capacity selection exceeded its budget.")
+
+    cutoff = float(scores[selected].min()) if selected.any() else np.nan
+    metadata = {
+        "requested_fraction": float(fraction),
+        "realized_fraction": selected_weight / total_weight if total_weight > 0 else np.nan,
+        "n_selected": int(selected.sum()),
+        "n_eligible": int(len(scores)),
+        "budget": budget,
+        "selected_weight": selected_weight,
+        "total_weight": total_weight,
+        "cutoff": cutoff,
+    }
+    return selected, metadata
+
+
 def weighted_top_cutoff(y_prob, weights, fraction):
-    """Smallest prediction among the top `fraction` of (weighted) predicted risk."""
+    """Legacy threshold helper; not used for deterministic capacity selection.
+
+    This function is retained for compatibility only. Thresholding its return
+    value can include all ties and the boundary row, so new code must use
+    :func:`select_top_capacity` instead.
+    """
     order = np.argsort(-y_prob, kind="stable")
     share = np.cumsum(weights[order]) / weights.sum()
     return y_prob[order][np.searchsorted(share, fraction)]
@@ -296,34 +482,53 @@ def weighted_top_cutoff(y_prob, weights, fraction):
 _weighted_top_cutoff = weighted_top_cutoff  # Original name, kept for existing callers.
 
 
-def operating_points(y_true, y_prob, threshold, sample_weight=None, top_fractions=TOP_FRACTIONS):
+def operating_points(
+    y_true, y_prob, threshold, sample_weight=None, top_fractions=TOP_FRACTIONS,
+    row_ids=None,
+):
     """Sensitivity, specificity, precision and F1 at top-k% rules and a fixed threshold.
 
-    Predictions tied at a cut-off are all flagged, so % flagged can exceed k slightly.
+    Capacity selections use one global ranking, deterministic ``row_id`` tie
+    breaking, and the conservative weighted boundary. ``row_ids`` is required
+    whenever ``top_fractions`` is non-empty; row position is never substituted.
     """
     y_true, y_prob = np.asarray(y_true), np.asarray(y_prob)
     weights = _as_weights(sample_weight, len(y_true))
-
-    rules = [
-        (f"Top {fraction:.0%}", _weighted_top_cutoff(y_prob, weights, fraction))
-        for fraction in top_fractions
-    ]
-    rules.append((f"Threshold {threshold:g}", threshold))
+    if len(y_true) != len(y_prob):
+        raise ValueError("y_true and y_prob must have equal length.")
+    if top_fractions and row_ids is None:
+        raise ValueError("row_ids is required for deterministic top-capacity selection.")
 
     rows = []
-    for rule, cutoff in rules:
-        flagged = y_prob >= cutoff
+    for fraction in top_fractions:
+        flagged, info = select_top_capacity(
+            y_prob, row_ids, fraction,
+            sample_weight=None if sample_weight is None else weights,
+        )
         tp, fp, fn, tn = _confusion(y_true, flagged, weights)
         precision = tp / (tp + fp) if tp + fp > 0 else np.nan
         rows.append({
-            "Rule": rule,
-            "Cutoff": cutoff,
+            "Rule": f"Top {fraction:.0%}",
+            "Cutoff": info["cutoff"],
             "% flagged": weights[flagged].sum() / weights.sum(),
             "Sensitivity": tp / (tp + fn),
             "Specificity": tn / (tn + fp),
             "Precision": precision,
             "F1": 2 * tp / (2 * tp + fp + fn),
         })
+
+    flagged = y_prob >= threshold
+    tp, fp, fn, tn = _confusion(y_true, flagged, weights)
+    precision = tp / (tp + fp) if tp + fp > 0 else np.nan
+    rows.append({
+        "Rule": f"Threshold {threshold:g}",
+        "Cutoff": threshold,
+        "% flagged": weights[flagged].sum() / weights.sum(),
+        "Sensitivity": tp / (tp + fn),
+        "Specificity": tn / (tn + fp),
+        "Precision": precision,
+        "F1": 2 * tp / (2 * tp + fp + fn),
+    })
     return pd.DataFrame(rows)
 
 
