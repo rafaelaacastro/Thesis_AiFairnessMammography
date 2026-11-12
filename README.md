@@ -1,50 +1,71 @@
 # MEPS_Thesis: fairness of an ML model that identifies overdue mammography screening
 
-Women aged 50–74 (MEPS, self-administered questionnaire). The analysis asks where a machine-learning model that selects the 20 % of women most likely to be overdue misses women (detection gaps by age, income and race/ethnicity), what group-aware selection rules change, and whether the endpoints measure what they should. Everything is written as notebooks. Wording is non-causal; both estimands (unweighted with a person bootstrap, weighted with BRR) are always shown side by side.
+This repository holds the analysis behind the thesis. It is written for team members who write about the methods or results and for the AI assistants they work with: it says what the repository contains, where a number comes from and what may and may not be claimed.
 
-**Main model:** the logistic regression is the fixed main (baseline) model of the whole analysis (rule M2); LightGBM, XGBoost, random forest and CatBoost are fitted in the same pipeline and analysed alongside it. The decision is recorded in `nested_cv_fairness_support/registry/CHANGELOG.md` (2026-11-11) and `results/model_selection.json`.
+**Question.** Women aged 50–74 in the MEPS self-administered questionnaire (SAQ). A model selects the 20 % of women most likely to be overdue for mammography screening. Where does it miss women (detection gaps by age, income and race/ethnicity), what do group-aware selection rules change, and do the endpoints measure what they should?
+
+## Ground rules for anyone writing about this work
+
+* **Numbers come from the results, never from memory.** Every number is a row of `results/results_long_v3.parquet` (development years 2018–2022) or `results/results_long_2024*.parquet` (test year 2024), or a table of the results document in the team's Notion (`Results for team`). Do not quote numbers from earlier analysis versions.
+* **Two estimands, always side by side.** *Unweighted*: the women in the sample, person bootstrap (2,000 draws). *Weighted*: the eligible US population with the MEPS SAQ weights, balanced repeated replication (BRR) intervals. Report both.
+* **Non-causal wording.** The analysis describes who is selected and missed; it does not say why. Each claim has a permitted and a forbidden wording in the claims table (`Results for team`, Table 2).
+* **Main model.** The logistic regression is the fixed main model (rule M2, `results/model_selection.json`, decision in `nested_cv_fairness_support/registry/CHANGELOG.md`). LightGBM, XGBoost, random forest and CatBoost are fitted in the same pipeline and reported alongside it. All out-of-fold fairness results are conditional on that choice.
+* **Test year 2024 is descriptive and retrospective**, not blind and not a replication; models, policy parameters and expectations were fixed on 2018–2022 before it was read. See below.
 
 ## Notebooks (`notebooks/`, in reading order)
 
-| Notebook(s) | Content | Owner |
-|---|---|---|
-| `01`–`04` | target population, EDA, features, quality check of the modelling dataset | C |
-| `05`–`14` | train/test split, preprocessing, folds, tuning, five models | C |
-| `15`, `16` | calibration; test evaluation (to be split into development and test year) | C |
-| **`16a_nested_models`** | nested cross-validation (10 outer / 5 inner folds, by woman) of the five families, model comparison, main model, cross-fit scores, final models. Its number is low because it belongs *before* the descriptive fairness notebooks that read its scores; the letter marks a notebook that A inserts after C's `16` | A |
-| `17`–`19` | descriptive fairness on the nested scores (to be rebuilt by C) | C |
-| `20_fairness_selection_and_detection` | cohort flow, selection before modelling, policy target, ranking gap of the other models, detection and location | A |
-| `21_fairness_policies_and_sensitivity` | group-aware policies and oracle options, endpoint validity, addenda, utility, label noise, capacity, ablation, representation | A |
-| `22_fairness_addenda_and_model_overlap` | LightGBM search edge, further addenda, levels and model overlap | A |
-| `23_fairness_other_models_and_claims` | other models as main model, the ten tests with five models, claims table, limitations | A |
-| `24_test_year_2024` | test year 2024: evaluation against the expectations, see below | A, C |
+Every notebook from `16a` on starts with an *At a glance* cell (question, what it reads and writes, how to read it, limits) and has *Reading the output* cells after the main outputs. Outputs are stored, so a notebook can be read without running it.
+
+| Notebook(s) | Content |
+|---|---|
+| `01`–`04` | target population, exploratory analysis, features, quality check of the modelling dataset |
+| `05`–`14` | train/test split, preprocessing, cross-validation folds, tuning, the five models |
+| `15`, `16` | calibration of the five models (overall and by group, both estimands); evaluation on the test split |
+| `16a_nested_models` | nested cross-validation (10 outer / 5 inner folds, grouped by woman) of the five families; model comparison; main model; out-of-fold scores that all fairness notebooks read |
+| `17`–`19` | descriptive fairness on the nested out-of-fold scores: setup, fold verification, performance by group |
+| `20_fairness_selection_and_detection` | cohort flow, selection before modelling, policy target, detection and location of the gaps |
+| `21_fairness_policies_and_sensitivity` | group-aware selection policies (R1–R4) and oracle options, endpoint validity, utility, label noise, capacity, ablation, representation |
+| `22_fairness_addenda_and_model_overlap` | further addenda, levels, overlap between models, LightGBM search edge |
+| `23_fairness_other_models_and_claims` | the other models as main model, the ten specified tests with five models, claims table, limitations |
+| `24_test_year_2024` | test year 2024: evaluation against the expectations written beforehand |
+
+## Where the results are
+
+| What | Where |
+|---|---|
+| All development result rows (one row per estimate) | `results/results_long_v3.parquet` |
+| Test year result rows | `results/results_long_2024.parquet`, `results_long_2024_addendum.parquet` |
+| Main model decision | `results/model_selection.json` |
+| Nested out-of-fold scores, folds, tuning | `results/models/` (`oof_scores.parquet`, `fold_manifest.parquet`, `tuning_configs.json`, `cohort_config.json`) |
+| Run manifests (which notebook wrote which rows) | `results/runs/` |
+| Claims, tables, figures, limitations for writing | the team's Notion (generated from the results by notebook 24; not tracked here) |
+
+**Reading `results_long`.** Columns: `analysis_id` (the analysis that wrote the row; the claims table and `results/runs/` link it to a notebook), `class` (`PS` pre-specified test, `D` descriptive, `E` exploratory), `family` (Holm family), `estimand` (`unweighted`/`weighted`), `inference` (`person_bootstrap`/`brr`), `period`, `model`, `group_dim` and `group` (`overall`, `age`, `income`, `race`), `ref_group`, `metric`, `value`, `ci_low`, `ci_high`, `status` (`ok` or why a row has no value, for example fewer than 30 overdue women), `n_rows`, `n_pos`. Every row carries `run_id`, `registry_hash` and `cohort_version`.
+
+## Key terms
+
+* **Overdue**: no mammography within the guideline interval, from the SAQ answer (target definition in notebook `01` and `nested_cv_fairness_support/lib/L08_cohort`).
+* **Operating point**: the 20 % of women with the highest score are selected (top-k). **FNR** = share of overdue women not selected; **FPR**, **PPV**, **selection rate** as usual; a *gap* is the difference between two groups.
+* **Groups**: age 50–64 / 65–74; income below / at or above 200 % of the federal poverty level; race/ethnicity Hispanic, non-Hispanic White, Black, Asian, Other/Multiple. Groups with fewer than 30 overdue women are not estimable.
+* **R1–R4**: selection rules. R1 is the global top-k; R4 uses group quotas that equalise the training FNR. Defined in notebook `21`.
+* **Cohort**: one row per woman (her first valid row), 7,967 women in 2018–2022, so no woman is in more than one fold.
+* **Nested out-of-fold scores**: every woman is scored by a model that never saw her; this is the basis of all development fairness results.
 
 ## Other folders
 
 | Folder | Content |
 |---|---|
-| `src/` | shared modules of C's notebooks (`modelling_utils`, `evaluation`, `fairness`) |
-| `nested_cv_fairness_support/` | everything that only *prepares* the nested CV and the fairness analysis: `lib/` (library notebooks `L01`–`L15`, loaded by name), `registry/` (specified hypotheses and change log), `reference_inputs/` (two reference files read by notebooks), `saved_runs/` (stored results that only save run time, one sub-folder per function, see below), `RUN_ALL.ipynb` (order of the notebooks), `checks.ipynb` (guard tests and result checks) |
-| `results/` | the results themselves: `results_long_v3.parquet` (all result rows), `model_selection.json`, `models/` (nested out-of-fold scores `oof_scores.parquet`, `fold_manifest.parquet`, `tuning_configs.json`, `cohort_config.json`), `runs/` (run manifests) |
-| `docs/` | generated documents (reports, csv tables, claims table); **not tracked by git**, the notebooks write them; the team document is kept in Notion |
-| `data/` | datasets as tracked in `main`; the HC-036BRR replicate flags (`data/interim/hc036brr_24.parquet`, 13.7 MB) are committed because the weighted BRR intervals need them |
+| `src/` | shared modules of notebooks `01`–`19` (`modelling_utils`, `evaluation`, `fairness`, `survey_inference`) |
+| `nested_cv_fairness_support/` | what prepares the nested CV and the fairness analysis, needed for reproducibility but not for the thesis text: `lib/` (library notebooks `L01`–`L15`), `registry/` (specified hypotheses, change log), `reference_inputs/`, `saved_runs/` (stored intermediate results that only save run time), `RUN_ALL.ipynb`, `checks.ipynb` (guard tests and result checks) |
+| `data/` | datasets as tracked in `main`; the HC-036BRR replicate flags `data/interim/hc036brr_24.parquet` are tracked because the weighted intervals need them |
+| `docs/` | generated documents; **not tracked** (the notebooks write them), except the expectations file for 2024 |
 
-`saved_runs/` sub-folders: `nested_cv_tasks/` (tuning and scores of each family and outer fold; without it `16a` runs 2.1 hours), `crossfit_scores/` (inner cross-fit scores), `final_models/` (final fits, never applied to 2024), `policy_allocations/` (allocation files of the policies), `other_models_as_main_model/` (the analysis with each tree family as main model), `lightgbm_search_extension/` (LightGBM with a lower search edge).
+`REPRODUCTION.md` says which files are needed to read, re-run and extend which notebook, and what is not tracked.
 
-**`REPRODUCTION.md` says which files are needed to read, re-run and extend which notebook, what the registry and the library notebooks are, and what is not tracked.**
+## Test year 2024
 
-## Test year 2024: evaluated
-
-The test year was read by no notebook before `24_test_year_2024`. It was evaluated with the release file `nested_cv_fairness_support/registry/stage6_release.json` (written by the project lead, B/P), after the expectations (`docs/stage6/21_expectations_2024.md`, hash in the release file) and the policy parameters (`results/stage6_artifacts/`, hash recorded) were fixed. The evaluation and its addendum are recorded in `results/results_long_2024.parquet`, `results_long_2024_addendum.parquet`, `access_log_2024*.json` and `stage6_release_used.json`; the release is closed. The final models (`saved_runs/final_models/`) were applied to 2024 once for this evaluation; nothing was changed afterwards.
+No notebook before `24_test_year_2024` reads a 2024 row. The test year was evaluated with the final models (fitted on all 2018–2022 rows), policy parameters fixed beforehand (hash recorded in `results/stage6_artifacts/`) and expectations written beforehand (`docs/stage6/21_expectations_2024.md`). The evaluation was run more than once during the project; only the third evaluation, after the main model was fixed (rule M2), is reported and the earlier ones are archived and not used. The accesses are recorded in `results/access_log_2024*.json`. Notebook `24` cannot be run again: the release is closed.
 
 ## Data and environment
 
-The analysis cohort is built from C's final dataset `data/processed/model_ready_dataset.csv.gz` (SHA-256 `fab2da770c170a40442880cf7cdb7a787d4f356510db8b281362c690ed5591af`, checked by `lib/L08_cohort`: 7,967 development women, one row per woman) and the design variables `STRATAPLD`/`PSUPLD` of the raw extract `data/raw/meps_00001.csv.gz`; no further dataset is needed. `conda env create -f environment.yml`, kernel `meps-thesis`; start Jupyter inside the project folder (the loader finds the library notebooks from the project root). Fixed seeds: folds 20261103, person bootstrap 20261104 (B = 2000), model fits 42.
-
-Registry SHA-256: `02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15` (unchanged; changes only as entries in `registry/CHANGELOG.md`). Binding specification: `fairness_storyline_v4_3_decisions.md` (in the team's Notion).
-
-## Status
-
-* `16a` is finished and delivers the nested scores to C: `results/models/oof_scores.parquet` (long form: `row_id`, `score`, `family`, `outer_fold`, `MEPSID`, `YEAR`), `fold_manifest.parquet`, `tuning_configs.json`.
-* `20`–`23` are finished with stored outputs.
-* Open at C: `15`/`16` (test year separated, weights and BRR, top-k rule), `17`–`19` on the nested scores. `checks.ipynb` (section 3, temporary) shows the remaining differences between C's evaluation functions and the library.
+The cohort is built from `data/processed/model_ready_dataset.csv.gz` (SHA-256 `fab2da770c170a40442880cf7cdb7a787d4f356510db8b281362c690ed5591af`, checked by `lib/L08_cohort`) and the design variables `STRATAPLD`/`PSUPLD` of the raw extract `data/raw/meps_00001.csv.gz`. `conda env create -f environment.yml`, kernel `meps-thesis`; start Jupyter inside the project folder (the loader finds the library notebooks from the project root). Fixed seeds: folds 20261103, person bootstrap 20261104 (B = 2000), model fits 42. Registry SHA-256 `02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15`; it changes only as entries in `registry/CHANGELOG.md`.
