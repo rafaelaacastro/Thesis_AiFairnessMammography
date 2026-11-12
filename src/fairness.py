@@ -3,7 +3,8 @@
 Capacity metrics use one deterministic global allocation per model. Allocation
 is fixed before the person bootstrap; it is never recomputed inside a resample.
 Unweighted intervals use 2,000 draws and seed 20261104. Survey-weighted results
-are point estimates only until the separate MEPS BRR implementation is validated.
+carry BRR intervals (``src/survey_inference``) when the replicate flags are passed
+(``brr_flags``); without flags they are point estimates only.
 """
 
 import warnings
@@ -12,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from src import evaluation as ev
+from src import survey_inference as si
 from src.modelling_utils import DEVELOPMENT_YEARS, ID_COL, OUTCOME_COL, YEAR_COL
 
 
@@ -120,13 +122,15 @@ def _allocation(y_prob, row_ids, top_fraction, weights, weighted):
 def group_metrics(
     df, prediction_col, group_col, reference=None, weight_col=None,
     top_fraction=TOP_FRACTION, n_bootstrap=PRIMARY_BOOTSTRAP_DRAWS,
-    random_state=PRIMARY_BOOTSTRAP_RANDOM_STATE, allow_test=False,
+    random_state=PRIMARY_BOOTSTRAP_RANDOM_STATE, allow_test=False, brr_flags=None,
 ):
     """Return per-group metrics and group-minus-reference differences.
 
     Unweighted CIs are clustered person-bootstrap intervals conditional on the
-    fixed model scores and fixed global contact allocation. Weighted rows are
-    point estimates only; their CI fields are missing pending validated BRR.
+    fixed model scores and fixed global contact allocation. Weighted rows carry
+    BRR intervals (same fixed allocation, evaluated under the 128 replicate
+    weights) when ``brr_flags`` (one row per row of ``df``) is given; otherwise
+    they are point estimates only.
     """
     reference = REFERENCE_GROUPS[group_col] if reference is None else reference
     y_true, (y_prob,), weights, codes, groups, ids, row_ids = _prepare(
@@ -144,6 +148,15 @@ def group_metrics(
         lower, upper, undefined = _interval(draws)
         diff_lower, diff_upper, diff_undefined = _interval(draws - draws[:, :1])
         uncertainty = f"Person bootstrap; fixed allocation; B={n_bootstrap}; seed={random_state}"
+    elif brr_flags is not None:
+        flags = si.align_flags(df, brr_flags)
+        draws = si.brr_replicates(
+            lambda w: _group_scores(y_true, y_prob, w, codes, n_groups, selected).ravel(),
+            weights, flags,
+        ).reshape(-1, n_groups, n_metrics)
+        lower, upper, undefined = si.brr_interval(estimate, draws)
+        diff_lower, diff_upper, diff_undefined = si.brr_interval(estimate - estimate[:1], draws - draws[:, :1])
+        uncertainty = f"BRR ({si.BRR_REPLICATES} replicates, df={si.DEVELOPMENT_DF}); fixed allocation"
     else:
         lower = upper = np.full_like(estimate, np.nan)
         undefined = np.zeros_like(estimate, dtype=int)
@@ -182,9 +195,9 @@ def compare_group_gaps(
     df, candidate_col, group_col, benchmark_col=BENCHMARK_COL, reference=None,
     weight_col=None, top_fraction=TOP_FRACTION,
     n_bootstrap=PRIMARY_BOOTSTRAP_DRAWS,
-    random_state=PRIMARY_BOOTSTRAP_RANDOM_STATE, allow_test=False,
+    random_state=PRIMARY_BOOTSTRAP_RANDOM_STATE, allow_test=False, brr_flags=None,
 ):
-    """Paired difference of group gaps: candidate minus benchmark."""
+    """Paired difference of group gaps: candidate minus benchmark (BRR intervals for weighted rows when ``brr_flags`` is given)."""
     reference = REFERENCE_GROUPS[group_col] if reference is None else reference
     y_true, (p_candidate, p_benchmark), weights, codes, groups, ids, row_ids = _prepare(
         df, [candidate_col, benchmark_col], group_col, reference, weight_col, allow_test,
@@ -206,6 +219,11 @@ def compare_group_gaps(
         ).reshape(-1, 2, n_groups, n_metrics)
         lower, upper, undefined = _interval(draws[:, 0] - draws[:, 1])
         uncertainty = f"Person bootstrap; fixed allocation; B={n_bootstrap}; seed={random_state}"
+    elif brr_flags is not None:
+        flags = si.align_flags(df, brr_flags)
+        draws = si.brr_replicates(lambda w: gaps(w).ravel(), weights, flags).reshape(-1, 2, n_groups, n_metrics)
+        lower, upper, undefined = si.brr_interval(difference, draws[:, 0] - draws[:, 1])
+        uncertainty = f"BRR ({si.BRR_REPLICATES} replicates, df={si.DEVELOPMENT_DF}); fixed allocation"
     else:
         lower = upper = np.full((n_groups, n_metrics), np.nan)
         undefined = np.zeros((n_groups, n_metrics), dtype=int)
