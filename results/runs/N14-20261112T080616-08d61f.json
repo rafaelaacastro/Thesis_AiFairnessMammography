@@ -1,0 +1,24 @@
+{
+  "run_id": "N14-20261112T080616-08d61f",
+  "git_commit": "d03bb3ff0643-dirty",
+  "registry_hash": "02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15",
+  "cohort_version": "one_row_per_woman_v1",
+  "timestamp": "2026-11-12T08:06:16+00:00",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10"
+  },
+  "rows_written": 222,
+  "analysis_ids": [
+    "B.a.12.a",
+    "B.a.12.b"
+  ],
+  "rows_in_table": 7550,
+  "notebook": "21_fairness_policies_and_sensitivity",
+  "label_draws": 50,
+  "scenario_inputs": "external, not MEPS error rates"
+}

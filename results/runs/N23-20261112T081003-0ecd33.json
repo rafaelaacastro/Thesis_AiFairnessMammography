@@ -1,0 +1,26 @@
+{
+  "run_id": "N23-20261112T081003-0ecd33",
+  "git_commit": "d03bb3ff0643-dirty",
+  "registry_hash": "02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15",
+  "cohort_version": "one_row_per_woman_v1",
+  "timestamp": "2026-11-12T08:10:03+00:00",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10"
+  },
+  "rows_written": 606,
+  "analysis_ids": [
+    "X.C_age_gap_origin",
+    "X.D_b_a_8_groups",
+    "X.E_logistic_regression"
+  ],
+  "rows_in_table": 8814,
+  "notebook": "22_fairness_addenda_and_model_overlap",
+  "class": "EXPLORATIV-NEU",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "runtime_s": 232
+}

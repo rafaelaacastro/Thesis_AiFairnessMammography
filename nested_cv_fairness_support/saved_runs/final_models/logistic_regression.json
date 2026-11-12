@@ -1,0 +1,26 @@
+{
+  "family": "logistic_regression",
+  "config_index": 1,
+  "params": {
+    "model__C": 0.03
+  },
+  "mean_inner_auroc_over_outer_folds": 0.6913377063691086,
+  "fitted_on_rows": 7967,
+  "years": [
+    2018,
+    2020,
+    2022
+  ],
+  "applied_to_2024": false,
+  "model_seed": 42,
+  "fit_seconds": 0.1,
+  "registry_hash": "02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10"
+  }
+}

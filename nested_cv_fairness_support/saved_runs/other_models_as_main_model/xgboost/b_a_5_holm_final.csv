@@ -1,0 +1,9 @@
+estimand,test,type,estimate,CI,raw p,Holm provisional (T-M3/4 at 1),Holm final,verdict provisional,verdict final
+unweighted,T-M1,equivalence (TOST p),-0.009335529928610642,[-0.024; 0.007],0.0045,0.013499999999999998,0.0045,equivalent,equivalent
+unweighted,T-M2,equivalence (TOST p),-0.00329489291598023,[-0.019; 0.013],0.001,0.004,0.002,equivalent,equivalent
+unweighted,T-M3,difference test (null 0),0.0660891706658448,[0.046; 0.087],0.0005,,0.002,,change shown
+unweighted,T-M4,difference test (null 0),-0.05150731140185694,[-0.076; -0.028],0.0005,,0.002,,change shown
+weighted,T-M1,equivalence (TOST p),-0.008931003975144791,[-0.028; 0.011],0.017301667537870845,0.06920667015148338,0.03460333507574169,not shown,equivalent
+weighted,T-M2,equivalence (TOST p),0.01021360369569485,[-0.013; 0.034],0.04793931944790425,0.14381795834371275,0.04793931944790425,not shown,not shown
+weighted,T-M3,difference test (null 0),0.07176041367606162,[0.048; 0.096],1.3074422810923634e-08,,5.2297691243694536e-08,,change shown
+weighted,T-M4,difference test (null 0),-0.053392933983936686,[-0.075; -0.032],2.441055341259268e-06,,7.323166023777804e-06,,change shown
