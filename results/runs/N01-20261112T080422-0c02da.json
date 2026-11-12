@@ -1,0 +1,55 @@
+{
+  "run_id": "N01-20261112T080422-0c02da",
+  "git_commit": "d03bb3ff0643-dirty",
+  "registry_hash": "02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15",
+  "cohort_version": "one_row_per_woman_v1",
+  "timestamp": "2026-11-12T08:04:22+00:00",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10"
+  },
+  "rows_written": 1824,
+  "analysis_ids": [
+    "B.a.1",
+    "B.a.1.year",
+    "B.a.2.a",
+    "B.a.2.b",
+    "B.a.2.b.year",
+    "B.a.2.desc_bands",
+    "B.a.2.desc_cells",
+    "B.a.2.desc_xauc",
+    "B.a.2.secondary",
+    "G2.detectable"
+  ],
+  "rows_in_table": 5214,
+  "notebook": "20_fairness_selection_and_detection",
+  "B": 2000,
+  "boot_seed": 20261104,
+  "df": {
+    "2018-2022": 283,
+    "2018": 140,
+    "2020": 176,
+    "2022": 259
+  },
+  "primary": "logistic_regression",
+  "bridge": "catboost",
+  "weighted_estimand": "SAQWEIGHT/3, boundary rule conservative, BRR 128",
+  "selection_realised_weighted": {
+    "catboost": {
+      "k": 1767,
+      "n": 7967,
+      "planned": 0.2,
+      "realised": 0.19991955237923062
+    },
+    "logistic_regression": {
+      "k": 1807,
+      "n": 7967,
+      "planned": 0.2,
+      "realised": 0.1997491288609347
+    }
+  }
+}

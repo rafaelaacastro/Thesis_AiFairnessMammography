@@ -1,0 +1,13 @@
+{
+ "cohort_version": "one_row_per_woman_v1",
+ "n_rows": 7967,
+ "n_women": 7967,
+ "rows_per_year": {
+  "2018": 3631,
+  "2020": 2227,
+  "2022": 2109
+ },
+ "k_capacity": 1593,
+ "team_dataset_sha256": "fab2da770c170a40442880cf7cdb7a787d4f356510db8b281362c690ed5591af",
+ "n_overdue": 1821
+}

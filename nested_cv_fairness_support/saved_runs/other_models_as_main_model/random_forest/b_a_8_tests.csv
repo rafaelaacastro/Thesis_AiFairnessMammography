@@ -1,0 +1,5 @@
+estimand,test,dAUROC_G,p AUROC falls,dFNR_G (fixed capacity),p FNR does not rise,p_IUT,Holm,rejected
+unweighted,"T-V1 (IUT, sigma 0.5)",-0.010887464767119692,< 1/B,-0.018288590604026843,< 1/B,< 1/B,≤ 0.0010,True
+unweighted,"T-V2 (permutation 0.25, FNR rises)",,,0.034395973154362394,< 1/B,,≤ 0.0010,True
+weighted,"T-V1 (IUT, sigma 0.5)",-0.009206810209300486,0.0019,-0.03051246135971002,< 1/B,0.0019,0.0019,True
+weighted,"T-V2 (permutation 0.25, FNR rises)",,,0.03348018864194986,< 1/B,,≤ 0.0010,True

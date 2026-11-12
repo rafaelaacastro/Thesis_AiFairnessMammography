@@ -1,0 +1,28 @@
+{
+  "run_id": "N16-20261112T080753-553dc6",
+  "git_commit": "d03bb3ff0643-dirty",
+  "registry_hash": "02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15",
+  "cohort_version": "one_row_per_woman_v1",
+  "timestamp": "2026-11-12T08:07:53+00:00",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10"
+  },
+  "rows_written": 244,
+  "analysis_ids": [
+    "B.a.5.black_white",
+    "B.a.5.changes",
+    "B.a.5.proxy",
+    "B.a.5.tests",
+    "C.1.inputs"
+  ],
+  "rows_in_table": 7878,
+  "notebook": "21_fairness_policies_and_sensitivity",
+  "draws": "results/bootstrap_draws",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "runtime_s": 16
+}

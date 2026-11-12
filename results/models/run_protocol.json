@@ -1,0 +1,76 @@
+{
+  "sessions": [
+    {
+      "started": "2026-11-11T21:14:51",
+      "tasks_to_run": 50,
+      "workers": 8,
+      "threads_per_fit": 1,
+      "finished": "2026-11-11T23:21:54",
+      "wall_seconds": 7623.3
+    },
+    {
+      "started": "2026-11-11T23:27:07",
+      "tasks_to_run": 0,
+      "workers": 8,
+      "threads_per_fit": 1,
+      "finished": "2026-11-11T23:27:07",
+      "wall_seconds": 0.0
+    },
+    {
+      "started": "2026-11-11T23:29:46",
+      "tasks_to_run": 0,
+      "workers": 8,
+      "threads_per_fit": 1,
+      "finished": "2026-11-11T23:29:46",
+      "wall_seconds": 0.0
+    },
+    {
+      "started": "2026-11-12T00:11:25",
+      "tasks_to_run": 0,
+      "workers": 8,
+      "threads_per_fit": 1,
+      "finished": "2026-11-12T00:11:25",
+      "wall_seconds": 0.0
+    },
+    {
+      "started": "2026-11-12T07:05:01",
+      "tasks_to_run": 0,
+      "workers": 8,
+      "threads_per_fit": 1,
+      "finished": "2026-11-12T07:05:01",
+      "wall_seconds": 0.0
+    },
+    {
+      "started": "2026-11-12T08:01:51",
+      "tasks_to_run": 0,
+      "workers": 8,
+      "threads_per_fit": 1,
+      "finished": "2026-11-12T08:01:51",
+      "wall_seconds": 0.0
+    }
+  ],
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10"
+  },
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "cpu_count": 8,
+  "workers": 8,
+  "threads_per_fit": 1,
+  "n_configs": 100,
+  "sampler_seeds": {
+    "lightgbm_ext": 20261109,
+    "lightgbm": 20261105,
+    "xgboost": 20261106,
+    "random_forest": 20261107,
+    "catboost": 20261108
+  },
+  "model_seed": 42,
+  "registry_hash": "02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15",
+  "fold_seed": 20261103,
+  "cohort_rows": 7967
+}

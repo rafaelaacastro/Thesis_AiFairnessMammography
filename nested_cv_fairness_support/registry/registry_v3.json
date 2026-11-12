@@ -1,0 +1,1355 @@
+{
+  "registry_version": "v3 (living document)",
+  "created": "2026-11-03",
+  "specification": "docs/spec/fairness_storyline_v4_3_decisions.md (v4.3)",
+  "status_note": "Living document (P decision 2026-11-03): no freezing step, no .sha256 file, no write protection. Changes after the first analysis run are entered in registry/CHANGELOG.md (date, what, why, results affected). Every results row carries the SHA-256 of this file as it was when the run started (column registry_hash). Amendment numbers AM-01 ... AM-22 are binding (P); AM-15 is withdrawn (duplicate of AM-14).",
+  "scope": {
+    "statement": "Full scope of v4.3 section 11; priority order unchanged.",
+    "priority_order": [
+      "Cohort flow + B.a.10",
+      "Models + B.a.1-B.a.3",
+      "B.a.4 + C.1",
+      "B.a.8 + C.2",
+      "B.a.9",
+      "B.a.5, B.a.11, C.3",
+      "B.a.6, B.a.7, B.a.12 (incl. E13b), capacity sweep"
+    ]
+  },
+  "data": {
+    "extract": "data/raw/meps_IPUMSExtract_29.9.csv.gz (+ SAQELIG from meps_00001.csv.gz)",
+    "development_years": [
+      2018,
+      2020,
+      2022
+    ],
+    "test_year": 2024,
+    "population": "women 50-74, BRSTCNRM != 2, CNBRES != 2, valid MMGR2YR (1/2); outcome OVERDUE = 1 iff MMGR2YR == 1",
+    "cohort_rows_2018_2022": 9324,
+    "cohort_women_2018_2022": 7968,
+    "after_RG_rows": 9322,
+    "after_RG_women": 7967,
+    "rule_RG": "exclude women whose race/ethnicity label is contradictory across years (MEPSID 2320938102 in the pilot)",
+    "overlap_2022_2024": 0,
+    "no_further_filtering": true,
+    "predictors": 16,
+    "predictor_list": [
+      "AGE",
+      "RACE_ETHNICITY",
+      "MARSTAT",
+      "REGIONMEPS",
+      "POVCAT",
+      "HIDEG",
+      "FAMSIZE_GROUPED",
+      "NCHILD_GROUPED",
+      "COVERTYPE",
+      "HEALTH",
+      "K6SUM_GROUPED",
+      "USUALPL",
+      "USCTRVLTIM_GROUPED",
+      "SPKENGWELL",
+      "ANYLMT",
+      "EXERMODVIG5D"
+    ],
+    "open": [],
+    "canonical_extract": {
+      "file": "data/raw/meps_00001.csv.gz",
+      "sha256": "abd032e50b2c39fd197a78f3bd1884ccc0d143b210f5251d060dc666e268ba81",
+      "bytes": 14502069,
+      "columns": 161,
+      "rows": 207484,
+      "years": "2017-2024",
+      "complete": "reproduces the pilot cohort keys (9,324 rows) and all 16 predictors from the extract alone (docs/gate_a/12, notebook V01 section 3)",
+      "derivations": {
+        "POVCAT": "from POVLEV (% FPL), thresholds 100/125/200/400 (POVCATMEPS is NOT equivalent)",
+        "RACE_ETHNICITY": "RACEA + HISPETH (10 = not Hispanic, 20-70 Hispanic)",
+        "FAMSIZE_GROUPED": "1,2,3,4,5+",
+        "NCHILD_GROUPED": "0,1,2,3+",
+        "K6SUM_GROUPED": "0-2,3-4,5-8,9-24 (96/98 missing)",
+        "USCTRVLTIM_GROUPED": "1, 2, 3-6 (0/7/9 missing)",
+        "other_predictors": "raw code -> label table in L08_cohort"
+      },
+      "ids": "DUPERSID = MEPSID for 2018-2024 (verified); PANEL present",
+      "code": "notebooks/v3/lib/L08_cohort.ipynb",
+      "documentation_pdf": "docs/external/h36brr23doc.pdf"
+    },
+    "spkengwell": {
+      "pilot_rule": "raw code 0 -> missing only in 2018 panel 22 (1,817 rows, 19.5 %), otherwise 'English only at home'; then most-frequent imputation inside each training fold",
+      "v3_decision": "explicit category 'not collected (2018 panel 22)' (P)",
+      "amendment": "AM-18"
+    },
+    "outcome_coverage_note": "code 8 among SAQ respondents: 5.4 % (2018), 5.9 % (2020), 1.3 % (2022), 0.45 % (2024); comparability limitation, B.a.10 per year",
+    "bundled_raw_files": {
+      "canonical_extract": {
+        "file": "data/raw/meps_00001.csv.gz",
+        "sha256": "abd032e50b2c39fd197a78f3bd1884ccc0d143b210f5251d060dc666e268ba81"
+      },
+      "hc036brr_xlsx": {
+        "file": "data/raw/h36brr24.xlsx",
+        "sha256": "ac0c246ebc1be80b88eff6fea707481f9f9ab850cd929c180907d3a591145530",
+        "tracked_in_git": false
+      },
+      "hc036brr_dta": {
+        "file": "data/raw/h36brr24.dta",
+        "sha256": "44f1e5a864c1d318327a0fbd3a0ff48a583c74c3a104aae357032cfbfaa5a32e",
+        "tracked_in_git": false,
+        "used": "no (same content in Stata format; the xlsx is converted to data/interim/hc036brr_24.parquet)"
+      },
+      "documentation": "docs/external/h36brr23doc.pdf"
+    }
+  },
+  "estimands": {
+    "unweighted": {
+      "definition": "sample = population; capacity k = round(0.20 N) rows (half-up, float guard)",
+      "weights": null
+    },
+    "weighted": {
+      "definition": "weighted eligible population; capacity = 20 % of the SAQWEIGHT mass",
+      "weights": "SAQWEIGHT; pooled weights divided by the number of pooled years (3) for totals (rates unchanged)",
+      "weighted_boundary_rule": "conservative",
+      "amendment": "AM-01"
+    }
+  },
+  "folds": {
+    "outer": 10,
+    "inner": 5,
+    "method": "StratifiedGroupKFold on ever-overdue, group = woman; inner StratifiedKFold within outer fold",
+    "seed": 20261103,
+    "pilot_folds": "only mode v2_compat",
+    "amendment": "AM-08"
+  },
+  "models": {
+    "families": [
+      "lightgbm",
+      "xgboost",
+      "random_forest",
+      "catboost"
+    ],
+    "primary_rule_M1": "highest pooled out-of-fold AUROC 2018-2022 (v4.3 section 4.1); never decided on 2024. Decided on the development AUROC before any group metric: XGBoost 0.6943 (LightGBM 0.6908, CatBoost 0.6931, RF 0.6905); decision file results/model_selection.json. The earlier margin rule (AM-05, LightGBM unless another family is >= 0.005 above) is withdrawn; LightGBM is reported as a bridge (B.a.1/B.a.2, descriptive)",
+    "tuning": {
+      "design": "nested CV, 10 outer x 5 inner",
+      "metric": "AUROC",
+      "configurations_per_family": 100,
+      "budget_rule": "equal number of random configurations for all four families",
+      "search_spaces": {
+        "lightgbm": [
+          {
+            "n_estimators": [
+              100,
+              200,
+              400
+            ],
+            "learning_rate": [
+              0.02,
+              0.05,
+              0.1
+            ],
+            "max_depth": [
+              3
+            ],
+            "num_leaves": [
+              7
+            ],
+            "min_child_samples": [
+              20,
+              50,
+              100
+            ]
+          },
+          {
+            "n_estimators": [
+              100,
+              200,
+              400
+            ],
+            "learning_rate": [
+              0.02,
+              0.05,
+              0.1
+            ],
+            "max_depth": [
+              5
+            ],
+            "num_leaves": [
+              7,
+              15,
+              31
+            ],
+            "min_child_samples": [
+              20,
+              50,
+              100
+            ]
+          },
+          {
+            "n_estimators": [
+              100,
+              200,
+              400
+            ],
+            "learning_rate": [
+              0.02,
+              0.05,
+              0.1
+            ],
+            "max_depth": [
+              7
+            ],
+            "num_leaves": [
+              15,
+              31,
+              63
+            ],
+            "min_child_samples": [
+              20,
+              50,
+              100
+            ]
+          }
+        ],
+        "xgboost": {
+          "n_estimators": "randint(200, 1001), i.e. 200-1000 inclusive",
+          "max_depth": "randint(2, 9), i.e. 2-8 inclusive",
+          "learning_rate": "loguniform(0.005, 0.15)",
+          "min_child_weight": "loguniform(0.5, 30)",
+          "subsample": [
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "colsample_bytree": [
+            0.5,
+            0.6,
+            0.7,
+            0.8,
+            0.9,
+            1.0
+          ],
+          "gamma": [
+            0,
+            0.01,
+            0.1,
+            0.3,
+            0.5,
+            1,
+            2
+          ],
+          "reg_lambda": "loguniform(0.01, 100)",
+          "reg_alpha": "loguniform(0.001, 10)",
+          "max_delta_step": [
+            0,
+            1,
+            3,
+            5
+          ]
+        },
+        "random_forest": {
+          "n_estimators": [
+            300,
+            500,
+            800
+          ],
+          "max_depth": [
+            null,
+            6,
+            10,
+            15
+          ],
+          "min_samples_leaf": [
+            1,
+            5,
+            10,
+            20,
+            50
+          ],
+          "max_features": [
+            "sqrt",
+            0.3,
+            0.5
+          ],
+          "min_samples_split": [
+            2,
+            10,
+            20
+          ]
+        },
+        "catboost": {
+          "iterations": [
+            300,
+            500,
+            800,
+            1000
+          ],
+          "depth": [
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "learning_rate": [
+            0.02,
+            0.03,
+            0.05,
+            0.08,
+            0.1
+          ],
+          "l2_leaf_reg": [
+            1,
+            3,
+            5,
+            7,
+            9
+          ],
+          "random_strength": [
+            0.1,
+            0.5,
+            1,
+            2,
+            5
+          ],
+          "bagging_temperature": [
+            0,
+            0.25,
+            0.5,
+            1,
+            2,
+            5
+          ]
+        }
+      },
+      "hyperparameters_stored": "json per family and outer fold",
+      "runtime_estimate": "docs/gate_a/10_margin_and_runtime.md",
+      "decided_by": "P/B 2026-11-03 (TB closed)",
+      "selection": "mean inner-fold AUROC (5 inner folds), highest wins; ties -> lower config index",
+      "sampling": "random configurations without replacement from the search space; the same inner folds for all families; fixed seed",
+      "search_space_note": "LightGBM space has 189 distinct combinations, Random Forest 540: C = 100 samples without replacement; spaces are those of the pilot notebooks 11-14 (read-only archive)",
+      "runtime_estimate_hours_C100_all_families": {
+        "threaded_sequential": 9.5,
+        "eight_fits_in_parallel": 1.3,
+        "planning_value": 2.0
+      },
+      "amendment": "AM-20"
+    },
+    "artifacts": {
+      "per_family_and_outer_fold": [
+        "hyperparameters.json",
+        "oof_scores"
+      ],
+      "primary_model_extra": "inner cross-fit scores: 5 fits per outer fold with that fold's hyperparameters",
+      "per_family": "one final model on 2018-2022 for 2024"
+    },
+    "policy_scores": {
+      "source": "inner cross-fit scores of the outer fold (primary model)",
+      "assertion": "Policy.fit for fold f receives only scores of models without any row of fold f",
+      "implemented_in": "L04_guard.assert_scores_unseen",
+      "amendment": "AM-07"
+    },
+    "ablation_estimand": "controlled ablation (fold hyperparameters of the full model)",
+    "selection_conditioning": "All fairness results are conditional on the chosen model family (section 4.1); the honest estimate of its performance is the retrospective 2024 evaluation"
+  },
+  "policies": {
+    "R1": "global top-k on evaluation scores",
+    "R2": "equal share per group",
+    "R3": "share proportional to training prevalence",
+    "R4": "quotas that equalise group FNR on TRAINING rows (assertion on training and oracle only)",
+    "quota_mechanics": "quotas = shares of k learned on training data; filled by within-group ranking; largest-remainder rounding; ties by score desc then row_id asc",
+    "missing_group_rule": "count missing group values per dimension; 0 -> assertion; else own layer 'missing', never a policy target, quota by training share, reported (implemented: L03_rules, test)",
+    "expansion": "learn the additional share of G (relative to the group size) on training data for the targets -5 pp / -10 pp / full closure of the training gap; apply it to the evaluation group size (largest remainder); fill by score; report the realised result and a status if the target is not reached",
+    "oracle": "oracle_* policies on identical rows, never deployable",
+    "dimensions": "age, income, race run one dimension at a time",
+    "capacity_sweep": "10 / 20 / 30 %, class D",
+    "missing_group_counts_cohort": {
+      "race": 0,
+      "income": 0,
+      "age": 0,
+      "note": "all zero -> assertion; docs/gate_a/csv/missing_groups_by_dimension.csv"
+    }
+  },
+  "inference": {
+    "person_bootstrap": {
+      "B_dev": 200,
+      "B_final": 2000,
+      "unit": "woman",
+      "one_shared_draw": true,
+      "ci": "percentile 95 %"
+    },
+    "brr": {
+      "status": "VERIFIED on the real file (docs/gate_a/15_brr_validation.md): flags 0/1, 483,346 records, merge rate 100 % (all 2018/2020/2022 rows and all 19,140 rows of 2024 by ID), BRR SE 0.006220 vs Taylor SE 0.006250",
+      "replicates": 128,
+      "flags": "BRR1..BRR128 coded 0/1",
+      "merge_key": "DUPERSID (= MEPSID for 2018+) + PANEL, one-to-one; panel 22 persons are in the file twice (2017 and 2018 format): use the 2018 format",
+      "replicate_weight": "2 x BRR_r x (SAQWEIGHT / 3); allocation fixed (CO/S closed)",
+      "coverage": "HC-036BRR (Aug 2025) covers 1996-2023; 2024 is not in this release",
+      "domain_estimation": "full file with a cohort flag",
+      "primary_in_v4_3": true,
+      "open": [
+        "CO/S closed",
+        "BRR-KEY answered: DUPERSID = MEPSID, confirm on the real file"
+      ],
+      "one_step_shortcut": "SAQWEIGHT is treated as the analysis weight in each replicate; the non-response adjustment and raking behind it are not repeated, so their uncertainty is not represented",
+      "to_verify_on_real_file": [],
+      "data_file": {
+        "source_file": "data/raw/h36brr24.xlsx",
+        "sha256": "ac0c246ebc1be80b88eff6fea707481f9f9ab850cd929c180907d3a591145530",
+        "converted_to": "data/interim/hc036brr_24.parquet (not tracked)",
+        "records": 483346,
+        "columns": "DUID, PID, DUPERSID, PANEL, BRR1..BRR128",
+        "flag_coding": "0/1; share of ones per replicate 0.476-0.517; no person with all flags equal",
+        "duplicates": "22,254 duplicated 8-digit DUPERSID (old format, reused across panels, e.g. panels 15 and 21); no duplicate among the 95,074 10-digit IDs; (DUPERSID, PANEL) unique; panel 22 persons appear in both formats (15,770 with an 8-digit and a 10-digit record) -> merge on the 10-digit format = str(MEPSID)",
+        "coverage": "includes 2024 IDs (panels 28, 29): 19,140 of 19,140 rows matched; the documentation PDF describes the previous release (1996-2023)"
+      },
+      "validation": {
+        "rate": "weighted share with a mammogram in the last two years, women 50-74, valid answer, pooled 2018+2020+2022",
+        "estimate": 0.781847,
+        "se_brr": 0.00622,
+        "se_brr_fay_0.5": 0.006222,
+        "se_taylor": 0.00625,
+        "se_jkn": 0.006258,
+        "rel_diff_brr_taylor": -0.0048,
+        "second_domain_65_74": {
+          "se_brr": 0.008513,
+          "se_taylor": 0.008844,
+          "rel_diff": -0.0374
+        }
+      }
+    },
+    "conditional_on": {
+      "BRR": "fitted_system_and_allocation",
+      "bootstrap": "fitted_system_and_allocation unless allocation is recomputed (then fitted_system)",
+      "vocabulary": [
+        "fitted_system_and_allocation",
+        "fitted_system",
+        "none"
+      ],
+      "amendment": "AM-02 / confirmed decision c",
+      "sensitivity": "R1 allocation recomputed in each replicate without refitting (fitted_system)"
+    },
+    "p_value_definition": "unweighted: p = 2 x min(share <= 0, share >= 0) (percentile bootstrap, as in v2); weighted: t = estimate / SE_BRR with df = 283 (pooled 2018-2022; single years see df_by_period) (SE_JKn if AM-16 applies); TOST analogously against +-0.03",
+    "min_cell": {
+      "value": 30,
+      "rule": "fewer than 30 overdue women in a cell -> status not_estimable for group metrics",
+      "status_below": "not_estimable"
+    },
+    "taylor_validation": {
+      "structure": "IPUMS STRATAPLD / PSUPLD (pooled linkage structure, mandatory when pooled years include 2019+); STRATANN/PSUANN only for a single year",
+      "result": {
+        "estimate": 0.7819,
+        "se_taylor": 0.00625,
+        "se_jkn": 0.00626,
+        "se_srs": 0.00428,
+        "se_kish": 0.00541,
+        "design_effect": 2.14,
+        "strata": 117,
+        "psu_cells": 400,
+        "df": 283
+      },
+      "report": "docs/gate_a/11_survey_design_taylor.md"
+    },
+    "jkn_fallback": {
+      "status": "conditional rule specified in the registry (AM-16), implemented in L07_survey, evaluated when the weighted analysis runs",
+      "primary_if": [
+        "HC-036BRR unavailable when the weighted analysis runs",
+        "|SE_BRR - SE_Taylor| / SE_Taylor > 0.10 at the validation rate"
+      ],
+      "structure": "STRATAPLD / PSUPLD (2018-2022)",
+      "current_state": "NOT triggered: the file is available (condition 1 false) and |SE_BRR - SE_Taylor| / SE_Taylor = 0.48 % (condition 2 false) -> BRR is the primary design-based method for the weighted estimand 2018-2022",
+      "amendment": "AM-16"
+    },
+    "weighted_2024": {
+      "method": "BRR, 128 replicates, replicate weight = 2 x flag x SAQWEIGHT (no division by 3: single year); allocation fixed (fitted_system_and_allocation)",
+      "control": "JKn on STRATANN/PSUANN (annual structure, valid for a single year)",
+      "p_value": "t = estimate / SE_BRR with df = 159 (264 PSU cells - 105 strata; confirmed on meps_00001.csv.gz for STRATANN/PSUANN and STRATAPLD/PSUPLD, 2026-11-03)",
+      "amendment": "AM-22",
+      "infrastructure_check": {
+        "rows_2024": 19140,
+        "rows_matched": 19140,
+        "domain_rows": 2466,
+        "domain_matched": 2466,
+        "flags": "0/1",
+        "non_outcome_rate_check": "share of domain women aged 65-74 0.3674: BRR SE 0.010537, Taylor annual 0.010941 (+3.8 %), JKn annual 0.010942 (+3.8 %)",
+        "report": "docs/gate_a/15_brr_validation.md"
+      },
+      "df": {
+        "value": 159,
+        "psu_cells": 264,
+        "strata": 105,
+        "source": "data/raw/meps_00001.csv.gz, year 2024; annual and pooled-linkage structure give the same numbers"
+      }
+    },
+    "stage3b_bootstrap": {
+      "report": "docs/gate_a/14_stage3b_bootstrap.md",
+      "result": "all five v2 confirmatory tests reproduced exactly with the stored v2 draws (limits, p_boot, Holm; max difference 0.0)"
+    },
+    "df_by_period": {
+      "2018": 140,
+      "2020": 176,
+      "2022": 259,
+      "2024": 159,
+      "2018-2022 pooled": 283,
+      "rule": "df = number of (stratum, PSU) cells - number of strata; annual STRATANN/PSUANN for single years, STRATAPLD/PSUPLD for the pooled years"
+    }
+  },
+  "multiplicity": {
+    "method": "Holm",
+    "sets": "per family and per estimand (6 Holm sets); unweighted sets use person-bootstrap p-values, weighted sets use BRR p-values (BRR blocked, see inference)",
+    "families": {
+      "Detection": [
+        "T-D1",
+        "T-D2",
+        "T-D3",
+        "T-D4"
+      ],
+      "Mitigation": [
+        "T-M1",
+        "T-M2",
+        "T-M3",
+        "T-M4"
+      ],
+      "Measurement validity": [
+        "T-V1",
+        "T-V2"
+      ]
+    },
+    "amendment": "AM-04 (modified by P/B, d)",
+    "note": "Equivalence tests enter Holm via their one-sided TOST p-values (the larger of the two); confirmed by P (d)."
+  },
+  "equivalence_rule": {
+    "margin": 0.03,
+    "metric": "overall sensitivity R4 - R1 (absolute)",
+    "decision": "'equivalent' only if the 95 % interval lies inside [-0.03, +0.03] AND the Holm-adjusted TOST p-value is < 0.05; 'not equivalent' if the 95 % interval lies entirely outside one margin; otherwise 'not shown'",
+    "tost": "two one-sided tests at alpha 0.05 against -0.03 and +0.03, p = max of the two; Holm over the equivalence tests of the same family and estimand",
+    "pilot_divergence": "v2 judged 'negligible' from the 95 % interval alone (F-GAP-3/4); the additional TOST condition is new in v3 and is disclosed",
+    "margin_translation": {
+      "per_1000_eligible": 6.77,
+      "per_1000_overdue": 30.0,
+      "prevalence_2018_2022": 0.2256,
+      "share_of_women_reached_by_R1": 0.078,
+      "source": "docs/gate_a/10_margin_and_runtime.md"
+    },
+    "amendment": "AM-03 / AM-21"
+  },
+  "confirmatory_tests": [
+    {
+      "test_id": "T-D1",
+      "hypothesis": "B.a.1",
+      "family": "Detection"
+    },
+    {
+      "test_id": "T-D2",
+      "hypothesis": "B.a.1",
+      "family": "Detection"
+    },
+    {
+      "test_id": "T-D3",
+      "hypothesis": "B.a.1",
+      "family": "Detection"
+    },
+    {
+      "test_id": "T-D4",
+      "hypothesis": "B.a.2(b)",
+      "family": "Detection"
+    },
+    {
+      "test_id": "T-M1",
+      "hypothesis": "B.a.4",
+      "family": "Mitigation"
+    },
+    {
+      "test_id": "T-M2",
+      "hypothesis": "B.a.4",
+      "family": "Mitigation"
+    },
+    {
+      "test_id": "T-M3",
+      "hypothesis": "B.a.5",
+      "family": "Mitigation"
+    },
+    {
+      "test_id": "T-M4",
+      "hypothesis": "B.a.5",
+      "family": "Mitigation"
+    },
+    {
+      "test_id": "T-V1",
+      "hypothesis": "B.a.8",
+      "family": "Measurement validity"
+    },
+    {
+      "test_id": "T-V2",
+      "hypothesis": "B.a.8",
+      "family": "Measurement validity"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "B.a.1",
+      "title": "The gap under global top-20 %",
+      "level": "core",
+      "class": "PS",
+      "family": "Detection",
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Under global top-20 % selection (R1), women 65-74 have a higher FNR than 50-64; women <200 % FPL and Hispanic women have a lower FNR but a higher FPR than their references (>=200 % FPL, NH White).",
+      "tests": [
+        {
+          "test_id": "T-D1",
+          "comparison": "age 65-74 minus 50-64",
+          "metric": "FNR_GAP",
+          "null": "0",
+          "direction": "> 0"
+        },
+        {
+          "test_id": "T-D2",
+          "comparison": "income <200 % minus >=200 % FPL",
+          "metric": "FNR_GAP",
+          "null": "0",
+          "direction": "< 0"
+        },
+        {
+          "test_id": "T-D3",
+          "comparison": "Hispanic minus NH White",
+          "metric": "FNR_GAP",
+          "null": "0",
+          "direction": "< 0"
+        }
+      ],
+      "expectation_v2_pilot": {
+        "age": "+0.26",
+        "income": "-0.22",
+        "hispanic": "-0.17 (FPR 0.29 vs 0.12)"
+      },
+      "note": "Detection limits (G2) are computed first. NH Asian and Other are descriptive only."
+    },
+    {
+      "id": "B.a.2",
+      "title": "Where the gap sits",
+      "level": "core",
+      "class": "D (a) / PS (b)",
+      "family": "Detection",
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "(a) At the observed selection rates the capacity floor max(0, 1 - q/p) accounts for part of the FNR of women 65-74 (accounting only, no causal reading). (b) The model ranks women 65-74 less well than 50-64 (within-group AUROC).",
+      "tests": [
+        {
+          "test_id": "T-D4",
+          "part": "b",
+          "comparison": "within-group AUROC 65-74 minus 50-64",
+          "metric": "AUROC_GAP",
+          "null": "0",
+          "direction": "< 0"
+        }
+      ],
+      "expectation_v2_pilot": {
+        "auroc_65_74": "0.656",
+        "auroc_50_64": "0.704",
+        "step_at_65": "yes"
+      },
+      "note": "primary: AUROC inside the group; secondary: recall/precision at 20 % and standardised partial AUC (McClish, FPR in [0, 0.2]); descriptive: xAUC"
+    },
+    {
+      "id": "B.a.3",
+      "title": "Model choice",
+      "level": "core",
+      "class": "E",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "None of the four model families closes the ranking gap of women 65-74, neither overall nor in the operating region.",
+      "note": "Group-specific model with a size-matched control; paired differences against the primary model."
+    },
+    {
+      "id": "B.a.4",
+      "title": "Redistribution",
+      "level": "core",
+      "class": "PS",
+      "family": "Mitigation",
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Group quotas that equalise FNR at fixed capacity change overall sensitivity by less than +-0.03, but raise the FPR of women 65-74 and widen the PPV gap.",
+      "tests": [
+        {
+          "test_id": "T-M1",
+          "comparison": "R4 minus R1, age quotas",
+          "metric": "SENS_DELTA",
+          "margin": 0.03,
+          "rule": "equivalence (see equivalence_rule)"
+        },
+        {
+          "test_id": "T-M2",
+          "comparison": "R4 minus R1, income quotas",
+          "metric": "SENS_DELTA",
+          "margin": 0.03,
+          "rule": "equivalence (see equivalence_rule)"
+        }
+      ],
+      "expectation_v2_pilot": {
+        "age": "-0.010 [-0.024, +0.003]",
+        "income": "-0.006 [-0.019, +0.006]"
+      },
+      "note": "Same objective and structure as Stern et al. 2026. Deployable rules primary, oracle R4 as benchmark on identical rows."
+    },
+    {
+      "id": "B.a.5",
+      "title": "Leaving variables out",
+      "level": "support",
+      "class": "PS (two named tests)",
+      "family": "Mitigation",
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Removing income reduces the selection rate and raises the FNR of low-income women; removing race/ethnicity does not establish a reduction in the Hispanic gap.",
+      "tests": [
+        {
+          "test_id": "T-M3",
+          "comparison": "income gap, no-POVCAT minus base_refit",
+          "metric": "FNR_DELTA (group label: gap; the schema allows one suffix, former name FNR_GAP_DELTA)",
+          "null": "0"
+        },
+        {
+          "test_id": "T-M4",
+          "comparison": "Hispanic gap, no-RACE minus base_refit",
+          "metric": "FNR_DELTA (group label: gap; the schema allows one suffix, former name FNR_GAP_DELTA)",
+          "null": "0",
+          "note": "registered because the hypothesis states a non-finding; the p-value tests 'no change' only as a difference test"
+        }
+      ],
+      "expectation_v2_pilot": {
+        "income": "+0.068 [+0.045, +0.096]",
+        "hispanic_noBOTH": "-0.033 [-0.066, +0.002]"
+      },
+      "note": "Controlled ablation with fold-specific hyperparameters; proxy AUC; split by age (A3-1 logic)."
+    },
+    {
+      "id": "B.a.6",
+      "title": "Income x age",
+      "level": "support",
+      "class": "D",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Inside B.a.2, plus the appendix table: the income advantage in FNR sits almost only at 50-64."
+    },
+    {
+      "id": "B.a.7",
+      "title": "Representation",
+      "level": "appendix",
+      "class": "E",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "25 % of the target group's women stay in training; FNR, selection rate, FPR and AUROC of the target group versus a size-matched control. Positive-control logic is in B.a.8.",
+      "note": "Full scope; run in the priority order of v4.3 section 11. Not confirmatory (F-DATA-1 is dropped)."
+    },
+    {
+      "id": "B.a.8",
+      "title": "Endpoint validity (positive controls)",
+      "level": "core",
+      "class": "PS-new",
+      "family": "Measurement validity",
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Expectation (not a theorem): under capacity-constrained prioritisation, ranking damage in women 65-74 lowers within-group discrimination; because the group's share of selections can change, the FNR at fixed capacity may fall, stay or rise. Within-group AUROC is expected to detect both damage types; the FNR at fixed capacity is expected to rise under within-group permutation but not under logit noise.",
+      "tests": [
+        {
+          "test_id": "T-V1",
+          "type": "intersection-union",
+          "damage": "logit noise, sigma = 0.5 x SD(group logits)",
+          "components": [
+            "AUROC inside the group falls (one-sided 95 % upper bound of the change < 0)",
+            "FNR at fixed capacity does not rise (one-sided 95 % upper bound of the change < 0)"
+          ],
+          "rule": "reject only if both components hold; alpha = 0.05 each, no multiplicity correction inside the IUT",
+          "power": "docs/gate_a/09_power_ba8.md, addendum (sigma 0.5: 1.00 with 10 seeds)",
+          "provisional": "accepted by P; primary dose sigma = 0.5"
+        },
+        {
+          "test_id": "T-V2",
+          "damage": "within-group permutation p = 0.25",
+          "endpoint": "group FNR at fixed capacity",
+          "direction": "> 0"
+        }
+      ],
+      "note": "Doses: permutation p in {0.10, 0.25, 0.50}; logit noise sigma in {0.25, 0.5, 1.0}; label flip with refit as realism check. 10 paired seeds. Each damage at fixed capacity and at fixed threshold; for the permutation they coincide by construction (design property, not two results). Power simulation: docs/gate_a/09_power_ba8.md.",
+      "amendment": "AM-14 (IUT) / AM-11 (wording)",
+      "descriptive_result": {
+        "id": "D-V1",
+        "statement": "selection-share component of the A1 split of dFNR under logit noise sigma = 0.5 is negative",
+        "power": "1.00 (10 seeds)"
+      }
+    },
+    {
+      "id": "B.a.9",
+      "title": "Weighted-unweighted contrast as a diagnostic",
+      "level": "core",
+      "class": "D",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Weighted and unweighted estimates of the named verdicts differ; the contrast is read as a diagnostic of sample selection and effect heterogeneity.",
+      "note": "SAQWEIGHT is raked on region, MSA status, age, sex, race/ethnicity and (last step) poverty status (IPUMS), so the contrast is partly by construction along income and race (docs/gate_a/05_saqweight_raking.md)."
+    },
+    {
+      "id": "B.a.10",
+      "title": "Selection before modelling",
+      "level": "core",
+      "class": "D",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Whether a valid outcome is available differs by group before any model runs.",
+      "note": "Reported per year (P decision); code-8 frequency changes sharply from 2022 (5.4/5.9 % -> 1.3 % -> 0.45 %) and is stated as a limitation for comparability across years. | Weighted estimand: PERWEIGHT (SAQWEIGHT is 0 for everybody without SAQ data, so SAQWEIGHT-weighted coverage would be 100 % by construction); pooled 2018-2022 divided by 3; BRR with df by period (140/176/259/159/283). Periods 2018, 2020, 2022, 2024, pooled 2018-2022; 2024 enters only as code status of the outcome (valid / 0 / 7 / 8 / 9 / missing). Cells with < 30 rows: not_estimable. Reasons: code 0 with SAQWEIGHT = 0, code 0 with SAQWEIGHT > 0, code 8, code 7/9, empty.",
+      "amendment": "AM-09"
+    },
+    {
+      "id": "B.a.11",
+      "title": "Oracle vs. deployable",
+      "level": "core",
+      "class": "D",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Policies learned without evaluation outcomes fall short of oracle benchmarks on the same rows."
+    },
+    {
+      "id": "B.a.12",
+      "title": "Label noise",
+      "level": "support",
+      "class": "D",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "(a) A plausible amount of training-label noise could account for the ranking gap of women 65-74. (b) Plausible differential over-reporting in the evaluation labels could change the named verdicts.",
+      "note": "(b) = E13b: included, class D. External rates are scenario inputs."
+    },
+    {
+      "id": "C.1",
+      "title": "Comparison of the four options",
+      "level": "core",
+      "class": "D",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "At common improvement targets for the policy target group G, redistribute / expand / switch model / change inputs differ in additional contacts, true positives lost elsewhere, effects on other groups' gaps, and feasibility."
+    },
+    {
+      "id": "C.2",
+      "title": "Stress test",
+      "level": "core",
+      "class": "D",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Under the B.a.8 damages, the contacts needed per additional true positive in G rise for both damage types, while the FNR at fixed capacity rises only under permutation. Diagnostic only; monotonicity is not guaranteed."
+    },
+    {
+      "id": "C.3",
+      "title": "Assumption-based utility analysis",
+      "level": "support",
+      "class": "D",
+      "family": null,
+      "estimands": [
+        "unweighted",
+        "weighted"
+      ],
+      "statement": "Which option is preferable depends on stated values; the analysis shows where the preference switches. Not decision-curve analysis."
+    }
+  ],
+  "b_a_8": {
+    "permutation_share": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "logit_sigma_times_group_logit_sd": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "label_flip": "realism check, training folds only",
+    "seeds": 10,
+    "paired": true,
+    "settings": [
+      "fixed capacity",
+      "fixed threshold (undamaged model's 20 % cut-off)"
+    ],
+    "design_property": "permutation: group score multiset, group selection count and global cut-off unchanged, so fixed capacity = fixed threshold in the full sample",
+    "labels": "evaluation always on unaltered labels",
+    "endpoints": [
+      "AUROC within group",
+      "FNR",
+      "selection count",
+      "TP",
+      "FPR",
+      "global cut-off",
+      "A1 split of dFNR"
+    ],
+    "power_simulation": "docs/gate_a/09_power_ba8.md",
+    "tests_note": "T-V1 is an intersection-union test (AUROC falls AND FNR at fixed capacity does not rise); the earlier selection-share statement is kept as descriptive D-V1."
+  },
+  "c_framework": {
+    "targets_pp_of_FNR_gap_of_G": [
+      -5,
+      -10,
+      "full closure"
+    ],
+    "options": [
+      "redistribute",
+      "expand",
+      "switch model",
+      "change inputs"
+    ],
+    "vector": [
+      "dTP_G",
+      "dFNR_G",
+      "d selection_G",
+      "dTP_rest",
+      "dTP_total",
+      "extra contacts",
+      "FP contacts",
+      "PPV overall and per group",
+      "gap of G to each other group"
+    ],
+    "states": [
+      "ok",
+      "undefined",
+      "not_estimable",
+      "infeasible",
+      "already_attained",
+      "not_beneficial"
+    ],
+    "units": "per 1,000 women and absolute",
+    "ratios": "only with positive estimable denominator",
+    "policy_target": "group with highest FNR in the training fold; logged; descriptive",
+    "c3_parameters": [
+      "value per identified overdue woman",
+      "cost per contact",
+      "cost per false-positive contact",
+      "response rate"
+    ],
+    "c3_values": {
+      "v": 1,
+      "c": [
+        0.05,
+        0.1,
+        0.2,
+        0.4
+      ],
+      "c_FP": [
+        0,
+        0.1,
+        0.3
+      ],
+      "r": [
+        0.1,
+        0.2,
+        0.4
+      ],
+      "formula": "U = r*v*TP - c*contacts - c_FP*FP",
+      "note": "scenario assumptions, not estimates; no FN term"
+    },
+    "expansion_rule": "learn the additional share of G (relative to the group size) on training data for the targets -5 pp / -10 pp / full closure of the training gap; apply it to the evaluation group size (largest remainder); fill by score; report the realised result and a status if the target is not reached"
+  },
+  "disclosure_sentences": {
+    "primary_analyses": "These are pre-specified primary analyses, informed by a pilot on overlapping data (2018-2022).",
+    "pilot": "A pilot (v2) with the same cohort was run and inspected before this registry was written; pilot numbers are marked v2.",
+    "model_selection": "The primary model is chosen by overall out-of-fold AUROC on 2018-2022 (a fairness-agnostic criterion); the rule was written after seeing pilot performance (LightGBM 0.693, XGBoost 0.696 in plain CV).",
+    "test_year": "2024 is a retrospective temporal evaluation: earlier (v1) analyses used 2024 outcomes (test AUROC, downsampling experiments). In v3 no choice depends on 2024; it is unlocked only by two keys (recorded registry hash and a separate release file) and evaluated once.",
+    "weights": "Weighted estimates target the eligible US population as defined by MEPS weights; they correct for nonresponse on observed variables only; SAQWEIGHT is raked on variables that include race/ethnicity and poverty status.",
+    "guideline": "Our age range follows the recommendation in force during the development years (biennial screening 50-74); the 2024 update extended screening to age 40.",
+    "positive_controls": "Following established positive-control practice (Schuemie et al. 2018; Akpinar et al. 2022), we inject ranking damage of known size.",
+    "coverage": "Valid-outcome availability differs by group and year (code 0 outside the SAQ universe; code 8 falls from 2022); differences in coverage are differential analytic coverage, not a signed bias.",
+    "inference": "Intervals condition on the fitted models and allocations; training instability is not included.",
+    "conditional_on_family": "All out-of-fold fairness results are conditional on the selected model family (post-selection); the honest performance estimate of that family is the retrospective 2024 evaluation (AM-13).",
+    "weighted_inference": "Unweighted intervals come from the person bootstrap, weighted intervals from balanced repeated replication with the AHRQ HC-036BRR flags (replicate weight 2 x flag x SAQWEIGHT / 3 for the pooled development years, undivided for 2024). Replicate weights reuse the SAQ weight (one-step shortcut): non-response adjustment and raking are not repeated per replicate.",
+    "equivalence": "'Equivalent' requires the 95 % interval inside +-0.03 and a Holm-adjusted TOST p < 0.05; v2 judged negligibility from the 95 % interval alone (F-GAP-3/4), so v3 is stricter.",
+    "registry": "The registry is a living document: it specifies the analyses; changes after the first analysis run are logged in registry/CHANGELOG.md and every result row carries the SHA-256 of the registry version used."
+  },
+  "chronology": {
+    "document": "docs/gate_a/06_chronology.md",
+    "entries": [
+      "2026-10-16 v1 test evaluation on 2024 (AUROC, AUPRC; LR 0.691, RF 0.694; prevalence 0.226)",
+      "2026-10-21 top-20 % operating point written down as pre-specified in T8.1 (before the first group-level FNR notebooks 10-22 / 10-24)",
+      "2026-10-24..26 v1 downsampling/representation experiments on a 2024 holdout (notebooks 20, T11_1)",
+      "v2 pilot H00-H06, H99 (2018-2022 OOF only, FINAL B = 2000); archived as git tag v2-pilot-final",
+      "2026-11-03 Gate A: code 8 change 2022 confirmed as data pattern; 2022/2024 overlap 0; HC-036BRR not available"
+    ]
+  },
+  "amendments": [
+    {
+      "id": "AM-01",
+      "topic": "Weighted capacity boundary rule",
+      "v4_3": "F3: weighted capacity = 20 % of weighted persons; boundary handling not fixed.",
+      "draft": "weighted_boundary_rule = conservative (take women in score order while cumulative SAQWEIGHT <= 20 % of the weight mass; unused mass reported).",
+      "source": "P decision, stage 2b order",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-02",
+      "topic": "conditional_on vocabulary and BRR labelling",
+      "v4_3": "E12 / methodology review: intervals condition on the fitted system.",
+      "draft": "conditional_on in {fitted_system_and_allocation, fitted_system, none}; BRR intervals carry fitted_system_and_allocation (models and quotas fixed inside each replicate).",
+      "source": "P decision, stage 1 reply and 2b order",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-03",
+      "topic": "Equivalence decision: three states",
+      "v4_3": "E5: 95 % CI within +-0.03 decides; TOST reported; margin justification required.",
+      "draft": "Equivalence: 'equivalent' only if the 95 % interval is inside +-0.03 AND the Holm-adjusted TOST p < 0.05; 'not equivalent' if the interval is entirely outside one margin; otherwise 'not shown'.",
+      "source": "P decision, 2b order",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-04",
+      "topic": "Holm per family and per estimand",
+      "v4_3": "Section 7: Holm within each family.",
+      "draft": "Holm separately per family AND per estimand (6 sets); unweighted: person-bootstrap p, weighted: BRR p.",
+      "source": "P decision, 2b order",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-05",
+      "topic": "Primary-model rule M1",
+      "v4_3": "4.1: best overall OOF AUROC 2018-2022 (likely XGBoost); say so if the difference is small.",
+      "draft": "Primary model = highest mean nested-CV OOF AUROC on 2018-2022; if the best exceeds LightGBM by less than 0.005, LightGBM is primary (pilot continuity). Never decided on 2024. v1 reference: XGBoost 0.6955, RF 0.6943, LightGBM 0.6926 (plain 10-fold CV, 30 configurations, pilot notebooks 12-14): the rule would pick LightGBM on these numbers.",
+      "source": "handover section 6 and P decision",
+      "status": "WITHDRAWN (B, P, 2026-11-04, before any group metric): the v4.3 rule (highest OOF AUROC) applies; the 0.005 margin existed only in the handover. The first decision (LightGBM) is kept in results/model_selection.json as superseded."
+    },
+    {
+      "id": "AM-23",
+      "topic": "Operational definitions of step 2b (G2, within-group top-20 % measures, RANK_SHARE, per-year convention)",
+      "draft": "G2 = (z_0.975 + z_0.80) x SE of the FNR gap (80 % power, two-sided 5 %); RECALL_AT_K / PRECISION_AT_K = top 20 % inside the group (not a global threshold), precision always reported with the group prevalence; RANK_SHARE = FNR - capacity floor; per-year numbers use the pooled selection (fixed allocation) and the single-year df.",
+      "source": "P decision 2026-11-04 (implementer proposal AM-PENDING-1 accepted)",
+      "status": "accepted"
+    },
+    {
+      "id": "AM-24",
+      "topic": "Inner cross-fit scores for all four families",
+      "draft": "Inner cross-fit scores (5 fits per outer fold with the fold's hyper-parameters, no new tuning) are also produced for RF, CatBoost and LightGBM; they are used only for the model-switch option of C.1 and its training-based choice.",
+      "source": "P decision 2026-11-04",
+      "status": "accepted"
+    },
+    {
+      "id": "AM-25",
+      "topic": "Metric CUTOFF_DELTA",
+      "draft": "New metric base CUTOFF (score of the last selected woman); CUTOFF_DELTA = change versus the undamaged model (B.a.8 endpoint, point estimate, not resampled).",
+      "source": "P decision 2026-11-04 (implementer proposal AM-PENDING-2 accepted)",
+      "status": "accepted"
+    },
+    {
+      "id": "AM-26",
+      "topic": "Capacity convention",
+      "draft": "Pooled global top-k (k = round(0.20 N) = 1,864; weighted conservative) for B.a.1, B.a.2 and B.a.8; capacity per evaluation fold (k_f = round(0.20 n_f), sum 1,865) for the policies R1-R4 and for C.1; R1 gaps under both conventions are shown side by side (N15).",
+      "source": "P decision 2026-11-04",
+      "status": "accepted"
+    },
+    {
+      "id": "AM-27",
+      "topic": "Conventions of B.a.12 (class D)",
+      "draft": "Definition of r* (symmetric label-noise rate in the labels of women 65-74 alone, 50-64 noise-free with the same noise-free AUROC, that reproduces the observed age AUROC gap; analytic attenuation formula and training-label simulation) and the E13b scenario multipliers (q_65-74 = 2q / q/2; NH Black 1.5q, NH White q, Hispanic 0.5q, Asian/Other q; q in {0.05, 0.10, 0.20}); the literature rates are external scenario inputs, not MEPS error rates. Fallback: the step-5 contract docs/stage5/11_contract_5.md.",
+      "source": "P decision 2026-11-04 (implementer proposal AM-PENDING-3 accepted)",
+      "status": "accepted"
+    },
+    {
+      "id": "AM-06",
+      "topic": "Tuning protocol",
+      "v4_3": "E4: nested CV, hyperparameters per outer fold.",
+      "draft": "Nested CV 10 outer x 5 inner, equal budget C = 100 random configurations for all four families, selection by mean inner AUROC, search spaces in the registry.",
+      "source": "P decision, 2b order and correction",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-07",
+      "topic": "Score source for Policy.fit",
+      "v4_3": "4.2: policies learned only on training folds.",
+      "draft": "For the primary model, Policy.fit of outer fold f uses inner cross-fit scores (5 fits per outer fold with that fold's hyperparameters); OOF scores of other outer folds are not used. Assertion: every model that produced training scores has no row of fold f in its training set (guard.assert_scores_unseen). Artifacts per family and fold: hyperparameters (json), OOF scores; per family one final model on 2018-2022 for 2024.",
+      "source": "P decision, 2b order",
+      "status": "number binding (P 2026-11-03)",
+      "implemented_in": "L04_guard.assert_scores_unseen, test_policy_scores_must_come_from_models_that_never_saw_the_fold"
+    },
+    {
+      "id": "AM-08",
+      "topic": "Fold construction",
+      "v4_3": "4.2: OOF, 10 folds by woman; repeated women stay in one fold.",
+      "draft": "New v3 folds: StratifiedGroupKFold (10 outer, group = woman, stratum = ever overdue, fixed seed 20261103), 5 inner folds (StratifiedKFold inside each outer fold). Pilot folds only in mode v2_compat (stage 3 reproduction).",
+      "source": "P decision, stage 1 reply (pending confirmation by B)",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-09",
+      "topic": "Cohort, outcome coverage and 2024 comparability",
+      "v4_3": "Section 2/9: cohort re-filtered; 2024 retrospective evaluation; MMGR2YR comparability open.",
+      "draft": "v3 cohort = pilot cohort S7 (9,324 rows / 7,968 women in 2018-2022; no further filtering); the woman with contradictory race labels across years is excluded (rule RG, 9,322 / 7,967); overlap 2022/2024 = 0, no exclusion. MMGR2YR is the same item in all years (wording unchanged per B), but code 8 falls from 5.4/5.9 % (2018/2020) to 1.3 % (2022) and 0.45 % (2024) among SAQ respondents: stated as a limitation, B.a.10 reported per year, 2024 stays a retrospective evaluation.",
+      "source": "P decision on 2a",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-10",
+      "topic": "R4 assertions",
+      "v4_3": "Gate B: 'R4 equalises FNR' (unit test).",
+      "draft": "R4 equal-FNR is asserted on the training rows it was fitted on and for the oracle on its evaluation rows; never required on evaluation folds.",
+      "source": "P decision, stage 1 reply; methodology review",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-11",
+      "topic": "B.a.8 hypothesis wording and endpoints",
+      "v4_3": "B.a.8: 'FNR responds ... only when the distribution is unchanged'; pre-specified tests 1 and 2.",
+      "draft": "Neutral wording (selection share can offset or amplify dFNR; AUROC is the damage detector); the two tests are kept with endpoints as in v4.3 (selection-share component of the A1 split; FNR at fixed capacity). Under permutation fixed capacity = fixed threshold by construction (design property). Power simulation on v2 base_refit scores: see 09_power_ba8.md.",
+      "source": "methodology review section 5; power simulation",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-12",
+      "topic": "Dropped or demoted analyses",
+      "v4_3": "(not stated)",
+      "draft": "N1 (normalised ranking loss) and the Medicare/COVERTYPE test A3-2(iii) are dropped; F-DATA-1 is no longer a confirmatory test; A1 is capacity accounting only.",
+      "source": "handover prompt section 1 table",
+      "status": "number binding (P 2026-11-03)"
+    },
+    {
+      "id": "AM-13",
+      "topic": "Section 4.1: OOF fairness is conditional on the chosen model family",
+      "v4_3": "4.1: primary model = best OOF AUROC; selection only biases the winner's performance estimate.",
+      "draft": "All OOF fairness estimates are conditional on the selected model family (post-selection); the honest performance estimate is the retrospective 2024 evaluation. Wording changed accordingly.",
+      "source": "P decision 2026-11-03; methodology review sections 2-3",
+      "status": "number binding (P)"
+    },
+    {
+      "id": "AM-14",
+      "topic": "T-V1 as intersection-union test",
+      "v4_3": "B.a.8 test 1: selection-share component of the A1 split of dFNR under logit noise sigma = 0.5 is negative.",
+      "draft": "T-V1: AUROC inside the group falls AND FNR at fixed capacity does not rise, both one-sided 95 % (logit noise sigma = 0.5, primary dose); the old statement is kept as descriptive D-V1.",
+      "source": "P decision; power docs/gate_a/09",
+      "status": "number binding (P)"
+    },
+    {
+      "id": "AM-15",
+      "topic": "B.a.8 test T-V1 as intersection-union test",
+      "v4_3": "(not stated)",
+      "draft": "Same content as AM-14 (IUT version of T-V1), kept under the number P assigned to former AM-PENDING-1; P may merge AM-14 and AM-15.",
+      "source": "was AM-PENDING-1",
+      "status": "withdrawn - duplicate of AM-14 (number not reused)"
+    },
+    {
+      "id": "AM-16",
+      "topic": "JKn fallback for the weighted estimand (conditional, specified in the registry)",
+      "v4_3": "(not stated)",
+      "draft": "Rule: if HC-036BRR is not available when the weighted analysis runs, or if |SE_BRR - SE_Taylor| / SE_Taylor > 10 % at the validation rate (weighted screening rate 2018-2022: Taylor SE 0.00625), the stratified delete-one-PSU jackknife (JKn) on STRATAPLD/PSUPLD is the primary design-based method for the weighted estimand. The rule is evaluated when the weighted analysis runs; the implementer reports the check and does not switch the method on his own.",
+      "source": "was AM-PENDING-2",
+      "status": "number binding (P)"
+    },
+    {
+      "id": "AM-17",
+      "topic": "Canonical raw extract and derivations",
+      "v4_3": "(not stated)",
+      "draft": "meps_00001.csv.gz (sha256 in the registry) is the only raw source; POVCAT from POVLEV, race from RACEA+HISPETH.",
+      "source": "was AM-PENDING-3",
+      "status": "number binding (P)"
+    },
+    {
+      "id": "AM-18",
+      "topic": "SPKENGWELL gap",
+      "v4_3": "(not stated)",
+      "draft": "SPKENGWELL: in v3 the gap (code 0 in 2018 panel 22, 1,817 rows) is an explicit category 'not collected (2018 panel 22)'; mode v2_compat keeps the pilot rule (missing, then fold-internal most-frequent imputation).",
+      "source": "was AM-PENDING-4",
+      "status": "number binding (P)"
+    },
+    {
+      "id": "AM-19",
+      "topic": "Sensitivity: allocation recomputed per replicate",
+      "v4_3": "(not stated)",
+      "draft": "Second set of intervals with R1 recomputed in each replicate (fitted_system), without refit.",
+      "source": "was AM-PENDING-5",
+      "status": "number binding (P)"
+    },
+    {
+      "id": "AM-20",
+      "topic": "Tuning budget and selection",
+      "v4_3": "(not stated)",
+      "draft": "C = 100 random configurations per family, selection by mean inner AUROC, search spaces listed in the registry (closes TB).",
+      "source": "was AM-PENDING-6",
+      "status": "number binding (P)"
+    },
+    {
+      "id": "AM-21",
+      "topic": "Equivalence needs the TOST condition",
+      "v4_3": "(not stated)",
+      "draft": "'equivalent' only if the 95 % interval is inside +-0.03 AND Holm-adjusted TOST p < 0.05 (modifies AM-03).",
+      "source": "was AM-PENDING-7",
+      "status": "number binding (P)"
+    },
+    {
+      "id": "AM-22",
+      "topic": "Weighted inference for 2024: BRR with the HC-036BRR file",
+      "v4_3": "(not stated)",
+      "draft": "The weighted 2024 evaluation uses BRR with the same HC-036BRR file (replicate weight 2 x flag x SAQWEIGHT, no division by 3 because 2024 is a single year); JKn on STRATANN/PSUANN is the control. Replaces AM-PENDING-8. Degrees of freedom 159 (264 PSU cells - 105 strata).",
+      "source": "P decision 2026-11-03 (stage 4 review)",
+      "status": "number binding (P); infrastructure checked: 2,466 of 2,466 domain rows merged, flags 0/1"
+    }
+  ],
+  "open_decisions": [],
+  "confirmed_decisions_B_2026-11-03": {
+    "a": "R4 FNR equality is tested on training data and in the oracle only, never on test folds",
+    "b": "weighted boundary rule = conservative; planned versus realised budget always reported",
+    "c": "BRR / bootstrap with fixed model, quotas and allocation; conditional_on = fitted_system_and_allocation; sensitivity: R1 allocation recomputed in each replicate (no refit)",
+    "d": "equivalence = 95 % interval inside +-0.03 AND Holm-adjusted TOST p < 0.05; three states; Holm families per estimand (unweighted: person bootstrap; weighted: BRR); pilot divergence disclosed",
+    "e": "section 4.1 wording 'conditional on the chosen model family'; B.a.8 formulated as an expectation",
+    "f": "validation in two stages, mode v2_compat (stage 3)",
+    "M1": "highest pooled OOF AUROC (v4.3 4.1); the 0.005 margin (AM-05) is withdrawn; v1 hint disclosed",
+    "margin": "+-0.03 stays; translation 6.8 overdue women per 1,000 eligible (30 per 1,000 overdue) in the registry",
+    "cohort": "v3 cohort = pilot cohort, no further filtering; rule RG stays",
+    "folds": "10 outer StratifiedGroupKFold, 5 inner; pilot folds only in v2_compat",
+    "policy_fit": "Policy.fit only on inner cross-fit scores",
+    "canonical_extract": "data/raw/meps_00001.csv.gz (hash below), complete (checked)"
+  },
+  "limitations": [
+    "B.a.8 power was simulated on fixed v2 scores: it contains cohort sampling but no model-training noise and no separate type-I-error check; unweighted only.",
+    "BRR one-step shortcut: replicate weights are formed from SAQWEIGHT without repeating non-response adjustment and raking; their uncertainty is not represented.",
+    "SAQWEIGHT is raked to CPS margins that include race/ethnicity and poverty status: the weighted-unweighted contrast along these groups reflects marginal distributions, not error rates.",
+    "Intervals condition on the fitted models and allocations; training instability is not included.",
+    "Outcome coverage differs by group and year; code 8 falls sharply from 2022; the mammography item itself is unchanged (wording confirmed by B).",
+    "SPKENGWELL is not collected in 2018 panel 22 (19.5 % of development rows).",
+    "Search-space edges: in the nested-CV tuning many chosen values lie at the lower edge of the 100-configuration random search space (LightGBM num_leaves = 7 and min_child_samples = 20 in 10 of 10 folds; RF min_samples_split = 2 in 10 of 10; CatBoost depth 4 in 9 of 10; XGBoost hardly). The primary run is unchanged; a sensitivity with an extended lower edge (LightGBM) is planned in N10.",
+    "The BRR/Taylor/JKn agreement was validated on one rate and one subdomain (65-74: BRR 3.7 % below Taylor); it does not cover AUROC or policy quantities.",
+    "The 2024 weighted evaluation uses BRR on a single year with undivided weights; the BRR/JKn agreement for 2024 was checked on a non-outcome proportion only."
+  ],
+  "stage3": {
+    "report": "docs/gate_a/13_stage3_reproduction.md",
+    "level1": "v2 point estimates reproduced exactly (max abs difference 0.0) for H01, H02, H03 blocks",
+    "level2": "refit with the fixed pilot hyperparameters on pilot folds reproduces the stored base_refit scores exactly"
+  },
+  "decisions_P_2026-11-03": {
+    "IUT": "accepted; primary dose sigma = 0.5",
+    "SPK": "v3 explicit category; v2_compat keeps the pilot rule (AM-18)",
+    "weighted_2024": "JKn on STRATANN/PSUANN (AM-PENDING-8)",
+    "jkn_fallback": "conditional rule specified in the registry (AM-16)",
+    "CO/S": "closed: replicate weight = 2 x BRR_r x (SAQWEIGHT / 3), allocation fixed; to be checked on the real file",
+    "MG": "count missing group values per dimension; 0 -> assertion; else own layer 'missing', never a policy target, quota by training share, reported (implemented: L03_rules, test)",
+    "EXP": "learn the additional share of G (relative to the group size) on training data for the targets -5 pp / -10 pp / full closure of the training gap; apply it to the evaluation group size (largest remainder); fill by score; report the realised result and a status if the target is not reached",
+    "E2": "primary: AUROC inside the group; secondary: recall/precision at 20 % and standardised partial AUC (McClish, FPR in [0, 0.2]); descriptive: xAUC",
+    "E3": "B.a.3 is class E",
+    "E13b": "included, class D",
+    "CAP": "capacity sweep 10 / 20 / 30 %, class D",
+    "P-def": "unweighted: p = 2 x min(share <= 0, share >= 0) (percentile bootstrap, as in v2); weighted: t = estimate / SE_BRR with df = 283 (SE_JKn if AM-16 applies); TOST analogously against +-0.03",
+    "MC": "fewer than 30 overdue women in a cell -> status not_estimable for group metrics",
+    "C3-GRID": "U = r x v x TP - c x contacts - c_FP x FP; v = 1; c in {0.05, 0.1, 0.2, 0.4}; c_FP in {0, 0.1, 0.3}; r in {0.1, 0.2, 0.4}; no separate FN term (coupled with TP)",
+    "margin": "+-0.03 decided (value judgement named as such)"
+  },
+  "ranking_measures": "primary: AUROC inside the group; secondary: recall/precision at 20 % and standardised partial AUC (McClish, FPR in [0, 0.2]); descriptive: xAUC",
+  "stage3b": {
+    "bootstrap_report": "docs/gate_a/14_stage3b_bootstrap.md",
+    "brr_report": "docs/gate_a/15_brr_validation.md",
+    "brr": "verified on the real file"
+  },
+  "value_judgements_named": [
+    "Margin +-0.03 is a value judgement: it is stored with its translation (6.8 overdue women per 1,000 eligible), not derived from data."
+  ],
+  "verify_on_real_file_only": [],
+  "hash_convention": "Each results row stores the SHA-256 of registry/registry_v3.json as it was when the run started. The registry is edited in place; there is no frozen version. Which rows used which version is traceable through registry_hash and registry/CHANGELOG.md.",
+  "stage6_lock": {
+    "keys": [
+      "(a) the SHA-256 of the registry used by the run, recorded with guard.set_registry_hash at the start of the run",
+      "(b) registry/stage6_release.json written by B with {\"STAGE6_RELEASE\": true, \"registry_hash\": \"<SHA-256 of the registry B released>\"}, loaded with guard.load_stage6_release"
+    ],
+    "rule": "2024 stays locked unless both keys are present; the hash alone does not unlock 2024; if the registry changed after B's release, the hashes differ and 2024 stays locked (B releases a specific registry version)",
+    "test": "tests/T01_status.md: test_2024_lock_needs_hash_and_stage6_release",
+    "sanctioned_exception": "guard.test_year_codes_only (IDs and code status only, no outcome value) - used for coverage counts and the flag-file check"
+  },
+  "dropped_or_downgraded": [
+    {
+      "item": "N1 normalised ranking loss",
+      "reason": "weak evidence, mixes two different quantities (handover)"
+    },
+    {
+      "item": "A3-2(iii) COVERTYPE/Medicare test",
+      "reason": "no Medicare class; question not testable (handover)"
+    },
+    {
+      "item": "F-DATA-1 as confirmatory test",
+      "reason": "positive control failed in v2; B.a.7 is exploratory"
+    },
+    {
+      "item": "'Hispanic gap flips under group-specific top-20 %'",
+      "reason": "withdrawn in v2"
+    },
+    {
+      "item": "'less data redistributes instead of harming'",
+      "reason": "withdrawn in v2"
+    },
+    {
+      "item": "'lever 3 changes the gaps most'",
+      "reason": "trivial by construction (R4)"
+    },
+    {
+      "item": "A1 as a decomposition finding",
+      "reason": "downgraded to capacity accounting (class D); no causal split"
+    },
+    {
+      "item": "B.a.7 as confirmatory (F-DATA-1)",
+      "reason": "class E; positive control failed in v2; full scope kept"
+    },
+    {
+      "item": "B.a.3 as a pre-specified test",
+      "reason": "class E (P decision E3)"
+    },
+    {
+      "item": "Original B.a.8 test 1 (selection-share component)",
+      "reason": "kept as descriptive D-V1; the test is the IUT (AM-14)"
+    },
+    {
+      "item": "D4 calibration by group-ECE for small groups",
+      "reason": "summary measures only for small groups (v2 limitation)"
+    }
+  ],
+  "execution_order_stage5": [
+    "1. Cohort flow + B.a.10",
+    "2. Models (nested) + B.a.1-B.a.3",
+    "3. B.a.4 + C.1",
+    "4. B.a.8 + C.2",
+    "5. B.a.9 (runs over all results)",
+    "6. B.a.5, B.a.11, C.3",
+    "7. B.a.6, B.a.7, B.a.12 (incl. E13b), capacity sweep",
+    "Stage 6: 2024, once, after both keys"
+  ],
+  "drafts": {
+    "draft2": "registry/drafts/registry_v3_draft2.json",
+    "draft3": "registry/drafts/registry_v3_draft3.json"
+  },
+  "workflow": {
+    "living_document": true,
+    "changelog": "registry/CHANGELOG.md",
+    "rule": "edit this file directly; after the first analysis run every change gets a CHANGELOG entry; no amendment files, no tag, no commit by the implementer",
+    "hash_in_results": "column registry_hash = SHA-256 of registry/registry_v3.json at run start (schema.registry_sha256); a different hash between runs is reported, never an abort",
+    "wording": "reports and notebooks say 'specified', not 'frozen' or 'pre-registered'"
+  }
+}

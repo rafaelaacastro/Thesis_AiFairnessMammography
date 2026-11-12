@@ -1,0 +1,30 @@
+{
+  "family": "catboost",
+  "outer_fold": 1,
+  "best_config_index": 87,
+  "best_params": {
+    "model__random_strength": 5,
+    "model__learning_rate": 0.05,
+    "model__l2_leaf_reg": 3,
+    "model__iterations": 300,
+    "model__depth": 4,
+    "model__bagging_temperature": 0
+  },
+  "best_inner_auroc_mean": 0.6975488968037609,
+  "n_configs": 100,
+  "sampler_seed": 20261108,
+  "model_seed": 42,
+  "n_train_rows": 7170,
+  "n_eval_rows": 797,
+  "threads_per_fit": 1,
+  "seconds": 1625.1,
+  "packages": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10"
+  },
+  "finished": "2026-11-11T22:36:32"
+}

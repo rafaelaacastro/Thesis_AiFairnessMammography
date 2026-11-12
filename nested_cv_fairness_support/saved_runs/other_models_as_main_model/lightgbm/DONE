@@ -1,0 +1,11 @@
+{
+ "model": "lightgbm",
+ "main_model": "logistic_regression",
+ "steps": [
+  "notebooks/part6_fairness_analysis/p06_01_selection_policy_detection.ipynb",
+  "notebooks/part6_fairness_analysis/p06_02_policies_endpoint_validity.ipynb",
+  "notebooks/part6_fairness_analysis/p06_04_ablation_representation.ipynb"
+ ],
+ "seconds": 239,
+ "finished": "2026-11-12T00:37:04"
+}

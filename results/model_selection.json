@@ -1,0 +1,36 @@
+{
+  "rule": "M2 (team decision): the logistic regression is the fixed main (baseline) model of the whole analysis; the four tree families are fitted and analysed alongside it. Replaces rule M1 (highest pooled out-of-fold AUROC), which had selected CatBoost (XGBoost tied). The decision was taken after the out-of-fold AUROCs and the group results under rule M1 were known (registry/CHANGELOG.md). The bridge is the tree family with the highest pooled AUROC.",
+  "status": "current",
+  "pooled_oof_auroc": {
+    "logistic_regression": 0.6926649675755588,
+    "lightgbm": 0.6910067096943442,
+    "xgboost": 0.6937856922161149,
+    "random_forest": 0.6927463659768622,
+    "catboost": 0.6941294239941758
+  },
+  "difference_to_lightgbm": {
+    "logistic_regression": 0.0016582578812146531,
+    "lightgbm": 0.0,
+    "xgboost": 0.0027789825217706676,
+    "random_forest": 0.0017396562825180428,
+    "catboost": 0.003122714299831575
+  },
+  "primary": "logistic_regression",
+  "bridge": "catboost",
+  "cohort_version": "one_row_per_woman_v1",
+  "decided_before_any_group_metric": true,
+  "uses_year_2024": false,
+  "registry_hash": "02011ef22d9d3129eea1fa74fbd99570e65b4040fdfc975cc1422efe97aa5f15",
+  "decided_at": "2026-11-12T08:01:51",
+  "packages": {
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "sklearn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10"
+  },
+  "cohort_rows": 7967,
+  "n_configs_per_family": 100,
+  "superseded": []
+}
