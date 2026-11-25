@@ -7,7 +7,7 @@ For the project team. It answers: What do I need to **read** the results? What d
 | Goal | What to do | Needs |
 |---|---|---|
 | Read the results | Open the notebook: outputs and explanations are stored | the notebook |
-| Re-run a notebook with the saved runs | Jupyter inside the project folder, kernel `meps-thesis`, Run All | the files of section 2 |
+| Re-run a notebook with the saved runs | Jupyter inside the project folder, kernel of the project environment (`meps-thesis`), Run All | the files of section 2 |
 | Recompute from scratch | Delete the folder named in the notebook's *At a glance* cell (for example `saved_runs/nested_cv_tasks/`) and run again | same files and compute time |
 
 Every notebook from `16a` on starts with *At a glance* (question, what it reads and writes, how to read it, limits) and has *Reading the output* cells after the main outputs.
@@ -27,6 +27,8 @@ Always: `data/processed/model_ready_dataset.csv.gz` (C's dataset), `data/raw/mep
 | `nested_cv_fairness_support/checks` | results of `16a`–`23` | L01–L04, L08, L12, L13 | `docs/checks/` | minutes |
 
 **Order.** `16a` → `20` → `21` → `22` → `23` → `checks`. `nested_cv_fairness_support/RUN_ALL.ipynb` runs the same order. `22` needs the allocation files that `21` writes.
+
+**All notebooks in one pass (stored runs).** `nested_cv_fairness_support/RUN_ALL.ipynb` (Run All, kernel of the project environment) runs, in this order: `01`, `02`, `03`, `04`, `05`, `07`, `06` (07 before 06) → `16a` → `15`, `17`, `18`, `19` → `20` → `21` → `22` → `23` → `checks` → `24` (skipped with the message "Test year closed" when `results/results_long_2024.parquet` exists). It uses the stored runs in `saved_runs/`. **Not run:** `09` to `14` (training the models from scratch, hours; the stored runs replace them) and `16_test_evaluation` (evaluates the test year, superseded by `24`). Needed raw files: `data/raw/meps_00001.csv.gz` (the two `meps_IPUMSExtract*` files are older extracts and not used). Files that the notebooks re-write (`data/processed/*.csv.gz`, parquet files in `results/models/`) keep their values; only the bytes can change (gzip time stamp, parquet serialisation). The checks therefore compare **content hashes** (`lib/L08_cohort.content_sha256`, notebook `07`), not file bytes.
 
 ## 3. Registry, specification, contracts
 
