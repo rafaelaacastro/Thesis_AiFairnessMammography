@@ -1,0 +1,42 @@
+{
+  "analysis": "Logistic Regression permutation importance using final nested-CV outer folds",
+  "primary_model": "logistic_regression",
+  "cohort_rows": 7967,
+  "cohort_unique_women": 7967,
+  "years": [
+    2018,
+    2020,
+    2022
+  ],
+  "outer_folds": 10,
+  "predictors": [
+    "AGE",
+    "POVCAT",
+    "FAMSIZE_GROUPED",
+    "NCHILD_GROUPED",
+    "HEALTH",
+    "K6SUM_GROUPED",
+    "USCTRVLTIM_GROUPED",
+    "USUALPL",
+    "ANYLMT",
+    "EXERMODVIG5D",
+    "RACE_ETHNICITY",
+    "MARSTAT",
+    "REGIONMEPS",
+    "HIDEG",
+    "COVERTYPE",
+    "SPKENGWELL"
+  ],
+  "permutations_per_predictor_per_fold": 10,
+  "importance_definition": "unpermuted validation AUROC minus permuted validation AUROC",
+  "permutation_seed_base": 20261112,
+  "fold_sd_note": "sd_across_outer_folds is sample SD of fold-level mean AUROC decreases, not a confidence interval",
+  "existing_oof_reproduction_atol": 1e-10,
+  "outputs": [
+    "importance_summary.csv",
+    "importance_by_outer_fold.csv",
+    "importance_by_permutation.csv",
+    "fold_configurations_and_baselines.csv"
+  ],
+  "python_version": "3.11.16"
+}
