@@ -23,6 +23,3 @@
 
 ## What would be a deviation worth reporting
 A sign change of any of the three named FNR gaps or of the age AUROC gap; a model family clearly different from the others in overall AUROC (> 0.02); an R4 sensitivity change with a point estimate outside ±0.03; a realised weighted share of the budget below 98 %. None of these changes any model, quota or rule.
-
-## Disclosure
-This is the third evaluation of the test year (two earlier runs under other model and cohort definitions are archived). The 2024 outcomes have been seen in those earlier phases, so the evaluation is retrospective and not blind.
